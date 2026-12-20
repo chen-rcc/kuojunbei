@@ -1326,6 +1326,14 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   async function syncStateToSupabase(){
     if(!sb() || !currentTournament) return;
+   const finished = (playoffStage === 'done') || (!playoffEnabled && currentRound === TOTAL_ROUNDS && rounds.some(r => r.round === TOTAL_ROUNDS && r.completed));
+   const payload = {
+     format, rule, totalRounds: TOTAL_ROUNDS, currentRound,
+     playoffEnabled, playoffStage, playoffData, rounds,
+     players: PLAYERS.map(p => ({ id: p.id, account: p.account, name: p.name })),
+     standings,
+     finishedAt: finished ? new Date().toISOString() : null
+   };
     const standings = getSwissRanking().map(p => ({ id: p.id, account: p.account, name: p.name, points: p.points, gamePoints: p.gamePoints }));
     const payload = { format, rule, totalRounds: TOTAL_ROUNDS, currentRound, playoffEnabled, playoffStage, playoffData, rounds, players: PLAYERS.map(p => ({ id: p.id, account: p.account, name: p.name })), standings };
     await sb().from('rounds').upsert({ tournament_id: currentTournament.id, round_number: currentRound, data: payload, updated_at: new Date().toISOString() }, { onConflict: 'tournament_id,round_number' });

@@ -144,7 +144,6 @@
   .color-choice-btn.white-choice{border-color:#94a3b8;color:#475569}
   .color-choice-btn.white-choice:hover{background:#f1f5f9;border-color:#64748b}
   @media(max-width:750px){
-    .container{padding:1rem}
     .player-inputs{grid-template-columns:1fr}
     .standings-table th,.standings-table td{padding:.5rem .7rem}
     .bracket-round{gap:1rem}
@@ -183,7 +182,7 @@
     </div>
   </div>
 
-  <div class="subhead">多届赛事 · 报名开关 · 瑞士 / 瑞士+前4单败 · 反黑白棋 / 黑白棋 · 报名导入 · Supabase Auth</div>
+  <div class="subhead">多届赛事 · 报名开关 · 赛前可改赛制 · 删除当前届 · 瑞士 / 瑞士+前4单败 · 反黑白棋 / 黑白棋</div>
 
   <div class="setup-panel" id="editionPanel">
     <h2>🏆 赛事届次</h2>
@@ -194,8 +193,30 @@
       <button id="refreshTournamentsBtn">🔄 刷新届次</button>
       <button id="newTournamentBtn" class="primary">＋ 新建一届</button>
       <button id="toggleRegBtn" class="warning">⏸ 关闭报名</button>
+      <button id="deleteTournamentBtn" class="danger">🗑 删除当前届</button>
     </div>
     <div id="editionInfo" style="font-size:.85rem;color:#334155;"></div>
+
+    <!-- 报名截止前可编辑赛制 -->
+    <div id="editSettingsRow" style="margin-top:1rem;padding-top:1rem;border-top:1px dashed #cbd5e1;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;">
+      <label style="font-size:.85rem;color:#334155;">编辑当前届（报名截止前可用）：
+        <select id="editFormat" style="margin-left:.35rem">
+          <option value="swiss">瑞士轮</option>
+          <option value="swiss_single">瑞士 + 前4单败</option>
+        </select>
+      </label>
+      <label style="font-size:.85rem;color:#334155;">规则
+        <select id="editRule">
+          <option value="anti">反黑白棋（分少者胜）</option>
+          <option value="normal">黑白棋（分大者胜）</option>
+        </select>
+      </label>
+      <label style="font-size:.85rem;color:#334155;">瑞士轮数
+        <input id="editSwissRounds" type="number" min="1" max="9" value="3" style="width:4rem">
+      </label>
+      <button id="saveSettingsBtn" class="primary">保存设置</button>
+      <span id="editSettingsHint" style="font-size:.75rem;color:#94a3b8;"></span>
+    </div>
   </div>
 
   <div class="setup-panel" id="createPanel">
@@ -228,7 +249,7 @@
       <button id="addPlayerBtn" class="primary">＋ 添加选手</button>
       <button id="importRegBtn" class="primary">📥 从报名表导入</button>
       <button id="startTournamentBtn" class="success">▶ 开始比赛</button>
-      <span class="hint" id="ruleHint">至少 2 人；瑞士+前4单败需 ≥4 人</span>
+      <span class="hint" id="ruleHint">至少 2 人；瑞士+前4单败需 ≥4 人；需先关闭报名</span>
     </div>
   </div>
 
@@ -274,7 +295,7 @@
 <div id="modalRoot"></div>
 
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/+esm';
 const SUPABASE_URL = 'https://vyixmoddzcxahmjzsahw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_HXrlt_3XdvSLo1HRdx8Lyg_NBcN04B9';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -370,15 +391,17 @@ window.dispatchEvent(new Event('supabase-ready'));
     sel.innerHTML = '';
     if(allTournaments.length === 0){
       sel.innerHTML = '<option value="">暂无比赛，请先创建</option>';
+      currentTournament = null;
     } else {
       allTournaments.forEach(t => {
         const opt = document.createElement('option');
         opt.value = t.id;
-        opt.textContent = `${t.edition || ''} ${t.name}（${fmtLabel(t.format)} / ${ruleLabel(t.rule)}）${t.status === 'finished' ? ' · 已结束' : ''}${t.registration_open ? ' · 报名开放' : ' · 报名关闭'}`;
+        opt.textContent = `${t.edition || ''} ${t.name}（${fmtLabel(t.format)} / ${ruleLabel(t.rule)}）${t.status === 'finished' ? ' · 已结束' : ''}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}`;
         sel.appendChild(opt);
       });
-      if(currentTournament){ sel.value = currentTournament.id; }
-      else {
+      if(currentTournament && allTournaments.some(x => x.id === currentTournament.id)){
+        sel.value = currentTournament.id;
+      } else {
         currentTournament = allTournaments[0];
         sel.value = currentTournament.id;
         await loadTournamentById(currentTournament.id);
@@ -386,6 +409,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     }
     updateEditionInfo();
     updateToggleRegButton();
+    updateEditSettingsUI();
   }
 
   function updateEditionInfo(){
@@ -393,7 +417,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     if(!currentTournament){ el.textContent = '尚未选择届次。请先创建或选择一届比赛。'; return; }
     const regBadge = currentTournament.registration_open
       ? '<span class="badge-success">报名开放</span>'
-      : '<span class="badge-danger">报名关闭</span>';
+      : '<span class="badge-danger">报名截止</span>';
     el.innerHTML = `当前届：<strong>${currentTournament.edition || ''} ${currentTournament.name}</strong> · 赛制：${fmtLabel(currentTournament.format)} · 规则：${ruleLabel(currentTournament.rule)} · 瑞士轮数：${currentTournament.swiss_rounds} · 状态：${currentTournament.status} ${regBadge}`;
   }
 
@@ -402,12 +426,76 @@ window.dispatchEvent(new Event('supabase-ready'));
     if(!btn) return;
     if(!currentTournament){ btn.disabled = true; btn.textContent = '⏸ 关闭报名'; return; }
     btn.disabled = false;
-    btn.textContent = currentTournament.registration_open ? '⏸ 关闭报名' : '▶ 开放报名';
-    btn.className = currentTournament.registration_open ? 'danger' : 'success';
+    btn.textContent = currentTournament.registration_open ? '⏸ 关闭报名（截止）' : '▶ 开放报名';
+    btn.className = currentTournament.registration_open ? 'warning' : 'success';
+  }
+
+  function updateEditSettingsUI(){
+    const row = document.getElementById('editSettingsRow');
+    const hint = document.getElementById('editSettingsHint');
+    const saveBtn = document.getElementById('saveSettingsBtn');
+    if(!currentTournament){
+      if(row) row.style.display = 'none';
+      return;
+    }
+    if(row) row.style.display = 'flex';
+
+    const canEdit = !!currentTournament.registration_open && !tournamentStarted;
+    document.getElementById('editFormat').value = currentTournament.format;
+    document.getElementById('editRule').value = currentTournament.rule;
+    document.getElementById('editSwissRounds').value = currentTournament.swiss_rounds;
+
+    ['editFormat','editRule','editSwissRounds','saveSettingsBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.disabled = !canEdit;
+    });
+
+    if(hint){
+      if(tournamentStarted){
+        hint.textContent = '比赛已开始，无法修改赛制。';
+      } else if(!currentTournament.registration_open){
+        hint.textContent = '报名已截止，赛制已锁定；如需修改请先开放报名。';
+      } else {
+        hint.textContent = '报名截止前可修改赛制、规则和瑞士轮数。';
+      }
+    }
+  }
+
+  async function saveSettings(){
+    if(!sb() || !currentTournament) return;
+    if(!currentTournament.registration_open){ alert('报名已截止，赛制已锁定。'); return; }
+    if(tournamentStarted){ alert('比赛已开始，无法修改赛制。'); return; }
+
+    const newFormat = document.getElementById('editFormat').value;
+    const newRule = document.getElementById('editRule').value;
+    const newRounds = parseInt(document.getElementById('editSwissRounds').value) || 3;
+
+    const { error } = await sb().from('tournaments').update({
+      format: newFormat,
+      rule: newRule,
+      swiss_rounds: newRounds
+    }).eq('id', currentTournament.id);
+
+    if(error){ alert('保存失败：' + error.message); return; }
+
+    currentTournament.format = newFormat;
+    currentTournament.rule = newRule;
+    currentTournament.swiss_rounds = newRounds;
+    format = newFormat;
+    rule = newRule;
+    TOTAL_ROUNDS = newRounds;
+    BYE_GAME_POINTS = (rule === 'anti') ? 31 : 33;
+
+    await loadTournaments();
+    updateEditionInfo();
+    updateEditSettingsUI();
+    updateRuleHint();
+    alert('✅ 赛制设置已保存');
   }
 
   async function toggleRegistration(){
     if(!sb() || !currentTournament) return;
+    if(tournamentStarted){ alert('比赛已开始，无法切换报名状态。'); return; }
     const newVal = !currentTournament.registration_open;
     const { error } = await sb().from('tournaments')
       .update({ registration_open: newVal })
@@ -417,7 +505,28 @@ window.dispatchEvent(new Event('supabase-ready'));
     await loadTournaments();
     updateEditionInfo();
     updateToggleRegButton();
-    alert(newVal ? '✅ 已开放报名' : '⏸ 已关闭报名');
+    updateEditSettingsUI();
+    alert(newVal ? '✅ 已重新开放报名，可修改赛制' : '⏸ 已关闭报名（截止），现在可以开始比赛，赛制已锁定');
+  }
+
+  async function deleteCurrentTournament(){
+    if(!sb() || !currentTournament) return;
+    const name = `${currentTournament.edition || ''} ${currentTournament.name}`;
+    if(!confirm(`确定删除当前届「${name}」吗？\n\n会同时删除该届的报名、轮次同步数据和历史结果，且无法恢复！`)) return;
+    const check = prompt('请输入 DELETE 确认删除');
+    if(check !== 'DELETE'){ alert('已取消删除'); return; }
+
+    const { error } = await sb().from('tournaments').delete().eq('id', currentTournament.id);
+    if(error){ alert('删除失败：' + error.message); return; }
+
+    currentTournament = null;
+    tournamentStarted = false;
+    await loadTournaments();
+    resetTournamentState(true);
+    updateEditionInfo();
+    updateToggleRegButton();
+    updateEditSettingsUI();
+    alert('🗑 已删除该届比赛');
   }
 
   async function loadTournamentById(id){
@@ -436,6 +545,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     else { resetTournamentState(true); }
     updateEditionInfo();
     updateToggleRegButton();
+    updateEditSettingsUI();
     updateRuleHint();
     render();
   }
@@ -487,6 +597,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     document.getElementById('footerNote').style.display = tournamentStarted ? 'block' : 'none';
     document.getElementById('playoffInfoBanner').style.display = tournamentStarted ? 'block' : 'none';
     renderPlayerInputs();
+    updateEditSettingsUI();
   }
 
   async function createTournament(){
@@ -509,7 +620,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     await loadTournaments();
     document.getElementById('tournamentSelect').value = data.id;
     resetTournamentState(true);
-    updateEditionInfo(); updateToggleRegButton(); updateRuleHint();
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updateRuleHint();
     alert('✅ 已创建：' + name);
   }
 
@@ -574,6 +685,10 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   function startTournament(){
     if(!currentTournament){ alert('请先创建或选择一届比赛！'); return; }
+    if(currentTournament.registration_open){
+      alert('请先点击“关闭报名（截止）”，报名截止后才能开始比赛。');
+      return;
+    }
     const valid = PLAYERS.filter(p => (p.name||'').trim() !== '');
     const min = (format === 'swiss_single') ? 4 : 2;
     if(valid.length < min){ alert(`至少需要 ${min} 名有效选手！`); return; }
@@ -601,6 +716,7 @@ window.dispatchEvent(new Event('supabase-ready'));
 
     updateFooterNote();
     generateRound(1);
+    updateEditSettingsUI();
     render();
     syncStateToSupabase();
   }
@@ -608,7 +724,9 @@ window.dispatchEvent(new Event('supabase-ready'));
   function updateRuleHint(){
     const h = document.getElementById('ruleHint');
     if(!h) return;
-    h.textContent = (format === 'swiss_single') ? '至少 4 人；比分和参考 64，不强制，不能超 64' : '至少 2 人；比分和参考 64，不强制，不能超 64';
+    h.textContent = (format === 'swiss_single')
+      ? '至少 4 人；瑞士+前4单败；需先关闭报名；比分和参考 64，不超 64'
+      : '至少 2 人；瑞士轮；需先关闭报名；比分和参考 64，不超 64';
   }
 
   function updateFooterNote(){
@@ -1238,6 +1356,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     PLAYERS = [];
     for(let i = 0; i < 4; i++) PLAYERS.push({ id: 'init_'+i, account:'', name:'' });
     renderPlayerInputs();
+    updateEditSettingsUI();
   }
 
   document.getElementById('loginBtn').addEventListener('click', login);
@@ -1262,6 +1381,8 @@ window.dispatchEvent(new Event('supabase-ready'));
   document.getElementById('refreshTournamentsBtn').addEventListener('click', loadTournaments);
   document.getElementById('newTournamentBtn').addEventListener('click', () => { document.getElementById('createPanel').scrollIntoView({ behavior: 'smooth' }); });
   document.getElementById('toggleRegBtn').addEventListener('click', toggleRegistration);
+  document.getElementById('deleteTournamentBtn').addEventListener('click', deleteCurrentTournament);
+  document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
   document.getElementById('tournamentSelect').addEventListener('change', async function(){ const id = parseInt(this.value); if(!id) return; await loadTournamentById(id); });
 
   for(let i = 0; i < 4; i++) PLAYERS.push({ id: 'init_'+i, account:'', name:'' });

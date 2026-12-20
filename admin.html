@@ -1,57 +1,139 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>“扩军杯”编排系统 · 后台</title>
 <style>
+  :root, html[data-theme="light"] {
+    --bg:#eef3fb; --bg1:#dbeafe; --bg2:#e0e7ff;
+    --card:#fff; --card-soft:#f8fafc; --text:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --brand:#1e3a8a; --brand2:#2563eb;
+    --btn-bg:#fff; --btn-hover:#f1f5f9; --btn-border:#cbd5e1;
+    --badge-info-bg:#dbeafe; --badge-info-text:#1e40af;
+    --badge-success-bg:#dcfce7; --badge-success-text:#166534;
+    --badge-warning-bg:#fef3c7; --badge-warning-text:#92400e;
+    --badge-danger-bg:#fee2e2; --badge-danger-text:#b91c1c;
+    --table-head:#f9fcff; --row-border:#f1f5f9;
+    --bye-bg:#fef9e7; --bye-border:#eab308; --bye-text:#854d0e;
+    --champ-bg:#fef9e7; --champ-border:#eab308;
+    --shadow:0 24px 50px -20px rgba(30,58,138,.25);
+    --card-shadow:0 14px 30px -22px rgba(15,23,42,.25);
+  }
+  html[data-theme="sakura"] {
+    --bg:#fff5f8; --bg1:#ffe4ef; --bg2:#ffd6e7;
+    --card:#fff; --card-soft:#fff9fb; --text:#3b1f2b; --muted:#9d6b7d;
+    --line:#f7d7e3; --brand:#be185d; --brand2:#ec4899;
+    --btn-bg:#fff; --btn-hover:#fff0f5; --btn-border:#f3b8ce;
+    --badge-info-bg:#fce7f3; --badge-info-text:#9d174d;
+    --badge-success-bg:#dcfce7; --badge-success-text:#166534;
+    --badge-warning-bg:#fef3c7; --badge-warning-text:#92400e;
+    --badge-danger-bg:#fee2e2; --badge-danger-text:#b91c1c;
+    --table-head:#fff8fb; --row-border:#fbe7ef;
+    --bye-bg:#fff7e6; --bye-border:#f59e0b; --bye-text:#92400e;
+    --champ-bg:#fff7e6; --champ-border:#f59e0b;
+    --shadow:0 24px 50px -20px rgba(190,24,93,.22);
+    --card-shadow:0 14px 30px -22px rgba(190,24,93,.22);
+  }
+  html[data-theme="dark"] {
+    --bg:#0b1220; --bg1:#13203a; --bg2:#1a1633;
+    --card:#111827; --card-soft:#0f172a; --text:#e5edf7; --muted:#94a3b8;
+    --line:#263244; --brand:#60a5fa; --brand2:#818cf8;
+    --btn-bg:#0f172a; --btn-hover:#1e293b; --btn-border:#334155;
+    --badge-info-bg:#1e3a5f; --badge-info-text:#93c5fd;
+    --badge-success-bg:#143a2a; --badge-success-text:#86efac;
+    --badge-warning-bg:#4a3413; --badge-warning-text:#fcd34d;
+    --badge-danger-bg:#4a1d1d; --badge-danger-text:#fca5a5;
+    --table-head:#0f172a; --row-border:#1e293b;
+    --bye-bg:#2b2410; --bye-border:#d97706; --bye-text:#fcd34d;
+    --champ-bg:#2b2410; --champ-border:#d97706;
+    --shadow:0 24px 50px -20px rgba(0,0,0,.55);
+    --card-shadow:0 14px 30px -22px rgba(0,0,0,.65);
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;background:#f0f4fa;color:#1e293b;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
-  .login-wrapper{width:100%;max-width:420px;background:#fff;border-radius:28px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);padding:2.2rem 2rem}
-  .login-wrapper h1{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;color:#0f172a}
-  .login-wrapper h1 span{background:#1e3a8a;color:#fff;font-size:.8rem;font-weight:500;padding:.2rem .7rem;border-radius:40px}
-  .login-sub{color:#64748b;font-size:.9rem;margin-bottom:1.6rem}
+  body{
+    font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+    background:radial-gradient(1200px 500px at 10% -10%,var(--bg1) 0%,transparent 60%),
+               radial-gradient(900px 400px at 100% 0%,var(--bg2) 0%,transparent 55%),
+               var(--bg);
+    color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;
+    transition:background .25s ease,color .25s ease;
+  }
+  .theme-switch{
+    position:fixed;top:1rem;right:1rem;z-index:300;
+    display:flex;gap:.35rem;align-items:center;
+    background:var(--card);border:1px solid var(--line);padding:.25rem;border-radius:40px;
+    box-shadow:var(--card-shadow);
+  }
+  .theme-switch button{
+    border:none;background:transparent;padding:.35rem .75rem;border-radius:30px;
+    font-size:.78rem;font-weight:700;cursor:pointer;color:var(--muted);
+  }
+  .theme-switch button.active{
+    background:var(--btn-bg);color:var(--text);
+    box-shadow:0 4px 10px -6px rgba(0,0,0,.25);
+  }
+
+  .login-wrapper{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:2.2rem 2rem}
+  .login-wrapper h1{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;color:var(--text)}
+  .login-wrapper h1 span{background:var(--brand);color:#fff;font-size:.8rem;font-weight:500;padding:.2rem .7rem;border-radius:40px}
+  .login-sub{color:var(--muted);font-size:.9rem;margin-bottom:1.6rem}
   .form-group{margin-bottom:1rem}
-  .form-group label{display:block;font-size:.85rem;font-weight:600;color:#334155;margin-bottom:.35rem}
-  .form-group input{width:100%;padding:.7rem .9rem;border:1.5px solid #e2e8f0;border-radius:14px;font-size:.95rem;background:#f8fafc;transition:all .15s}
-  .form-group input:focus{outline:none;border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
-  .login-btn{width:100%;padding:.75rem;border:none;border-radius:40px;background:#1e3a8a;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:all .15s;margin-top:.5rem;box-shadow:0 4px 12px rgba(30,58,138,.3)}
-  .login-btn:hover{background:#1e40af}
+  .form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:.35rem}
+  .form-group input{width:100%;padding:.7rem .9rem;border:1.5px solid var(--line);border-radius:14px;font-size:.95rem;background:var(--card-soft);color:var(--text);transition:all .15s}
+  .form-group input:focus{outline:none;border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  .login-btn{width:100%;padding:.75rem;border:none;border-radius:40px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:all .15s;margin-top:.5rem;box-shadow:0 4px 12px rgba(30,58,138,.3)}
+  .login-btn:hover{filter:brightness(1.05)}
   .login-btn:active{transform:scale(.98)}
   .login-error{color:#dc2626;font-size:.85rem;margin-top:.5rem;min-height:1.2em;font-weight:500}
-  .login-hint{margin-top:1.2rem;font-size:.78rem;color:#94a3b8;text-align:center;line-height:1.6;border-top:1px solid #e9eef3;padding-top:1rem}
-  .login-hint code{background:#f1f5f9;padding:.1rem .4rem;border-radius:6px;font-size:.78rem;color:#334155}
-  #appContainer{display:none;width:100%;max-width:1280px;background:#fff;border-radius:28px;box-shadow:0 20px 35px -8px rgba(0,0,0,.15);padding:2rem;margin:2rem auto}
+  .login-hint{margin-top:1.2rem;font-size:.78rem;color:var(--muted);text-align:center;line-height:1.6;border-top:1px solid var(--line);padding-top:1rem}
+
+  #appContainer{display:none;width:100%;max-width:1280px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:2rem;margin:2rem auto}
   .app-header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.2rem}
-  .app-header-bar h1{font-size:1.8rem;font-weight:600;display:flex;align-items:center;gap:.75rem;margin:0}
-  .app-header-bar h1 span{background:#1e3a8a;color:#fff;font-size:.95rem;font-weight:500;padding:.25rem .9rem;border-radius:40px}
-  .user-bar{display:flex;align-items:center;gap:.6rem;background:#f8fafc;padding:.4rem .9rem;border-radius:40px;font-size:.85rem;color:#334155}
-  .user-bar .avatar{width:28px;height:28px;border-radius:50%;background:#1e3a8a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
-  .logout-btn{background:#fff;border:1px solid #cbd5e1;padding:.35rem .9rem;border-radius:40px;font-size:.8rem;font-weight:500;cursor:pointer;color:#475569}
+  .app-header-bar h1{font-size:1.8rem;font-weight:600;display:flex;align-items:center;gap:.75rem;margin:0;color:var(--text)}
+  .app-header-bar h1 span{background:var(--brand);color:#fff;font-size:.95rem;font-weight:500;padding:.25rem .9rem;border-radius:40px}
+
+  .user-bar{display:flex;align-items:center;gap:.6rem;background:var(--card-soft);padding:.35rem .7rem .35rem .4rem;border-radius:40px;font-size:.85rem;color:var(--text);border:1px solid var(--line)}
+  .user-bar .avatar{
+    width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;
+    overflow:hidden;flex-shrink:0;
+  }
+  .user-bar .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .user-bar .user-meta{display:flex;flex-direction:column;line-height:1.15}
+  .user-bar .user-name{font-weight:700;font-size:.82rem}
+  .user-bar .user-role{font-size:.65rem;color:var(--muted)}
+  .user-bar .edit-profile-btn{
+    background:var(--btn-bg);border:1px solid var(--btn-border);padding:.3rem .7rem;
+    border-radius:40px;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text);
+  }
+  .user-bar .edit-profile-btn:hover{background:var(--btn-hover)}
+  .logout-btn{background:var(--btn-bg);border:1px solid var(--btn-border);padding:.35rem .8rem;border-radius:40px;font-size:.78rem;font-weight:500;cursor:pointer;color:var(--muted)}
   .logout-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
-  .subhead{color:#475569;margin-bottom:1.2rem;border-left:4px solid #3b82f6;padding-left:1rem;font-size:1rem}
-  .setup-panel{background:#f8fafc;border-radius:20px;border:1px solid #e2e8f0;padding:1.5rem;margin-bottom:1.5rem}
-  .setup-panel h2{font-size:1.05rem;font-weight:600;margin-bottom:.9rem;color:#0f172a;display:flex;align-items:center;gap:.5rem}
+
+  .subhead{color:var(--muted);margin-bottom:1.2rem;border-left:4px solid var(--brand2);padding-left:1rem;font-size:1rem}
+  .setup-panel{background:var(--card-soft);border-radius:20px;border:1px solid var(--line);padding:1.5rem;margin-bottom:1.5rem}
+  .setup-panel h2{font-size:1.05rem;font-weight:600;margin-bottom:.9rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
   .create-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
-  .create-row label{display:flex;align-items:center;gap:.35rem;font-size:.85rem;color:#334155}
-  .create-row input,.create-row select{padding:.4rem .6rem;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:.85rem}
+  .create-row label{display:flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--muted)}
+  .create-row input,.create-row select{padding:.4rem .6rem;border-radius:10px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text);font-size:.85rem}
   .player-inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.75rem;margin-bottom:1rem}
-  .player-input-row{display:flex;align-items:center;gap:.5rem;background:#fff;padding:.5rem .75rem;border-radius:12px;border:1px solid #e2e8f0}
-  .player-input-row .idx{font-weight:600;color:#64748b;font-size:.8rem;width:1.5rem;flex-shrink:0}
-  .player-input-row input{border:none;border-bottom:1px solid #cbd5e1;padding:.3rem .2rem;font-size:.85rem;background:transparent;flex:1;min-width:0}
-  .player-input-row input:focus{outline:none;border-bottom-color:#3b82f6}
+  .player-input-row{display:flex;align-items:center;gap:.5rem;background:var(--card);padding:.5rem .75rem;border-radius:12px;border:1px solid var(--line)}
+  .player-input-row .idx{font-weight:600;color:var(--muted);font-size:.8rem;width:1.5rem;flex-shrink:0}
+  .player-input-row input{border:none;border-bottom:1px solid var(--line);padding:.3rem .2rem;font-size:.85rem;background:transparent;flex:1;min-width:0;color:var(--text)}
+  .player-input-row input:focus{outline:none;border-bottom-color:var(--brand2)}
   .player-input-row input.account-input{flex:0 0 6.5rem;width:6.5rem;text-align:center}
   .player-input-row .remove-btn{background:none;border:none;color:#ef4444;cursor:pointer;font-size:1rem;padding:.2rem;line-height:1;flex-shrink:0}
   .setup-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.5rem}
-  .setup-actions .hint{font-size:.8rem;color:#64748b;margin-left:auto}
-  .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;background:#f8fafc;padding:1rem 1.5rem;border-radius:60px}
+  .setup-actions .hint{font-size:.8rem;color:var(--muted);margin-left:auto}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;background:var(--card-soft);padding:1rem 1.5rem;border-radius:60px;border:1px solid var(--line)}
   .round-info{display:flex;align-items:center;gap:1rem}
-  .round-badge{background:#dbeafe;color:#1e40af;padding:.4rem 1.1rem;border-radius:30px;font-weight:600;font-size:.9rem;white-space:nowrap}
+  .round-badge{background:var(--badge-info-bg);color:var(--badge-info-text);padding:.4rem 1.1rem;border-radius:30px;font-weight:600;font-size:.9rem;white-space:nowrap}
   .btn-group{display:flex;gap:.6rem;flex-wrap:wrap}
-  button{background:#fff;border:1px solid #cbd5e1;padding:.55rem 1.2rem;border-radius:40px;font-weight:500;font-size:.85rem;cursor:pointer;transition:all .15s ease;color:#1e293b;display:inline-flex;align-items:center;gap:.4rem;box-shadow:0 1px 2px rgba(0,0,0,.02)}
-  button:hover{background:#f1f5f9;border-color:#94a3b8}
-  button.primary{background:#1e3a8a;border-color:#1e3a8a;color:#fff;box-shadow:0 4px 8px rgba(30,58,138,.2)}
-  button.primary:hover{background:#1e40af;border-color:#1e40af}
+  button{background:var(--btn-bg);border:1px solid var(--btn-border);padding:.55rem 1.2rem;border-radius:40px;font-weight:500;font-size:.85rem;cursor:pointer;transition:all .15s ease;color:var(--text);display:inline-flex;align-items:center;gap:.4rem;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+  button:hover{background:var(--btn-hover);border-color:#94a3b8}
+  button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;box-shadow:0 4px 8px rgba(30,58,138,.2)}
+  button.primary:hover{filter:brightness(1.05)}
   button.success{background:#16a34a;border-color:#16a34a;color:#fff;box-shadow:0 4px 8px rgba(22,163,74,.2)}
   button.success:hover{background:#15803d;border-color:#15803d}
   button.warning{background:#d97706;border-color:#d97706;color:#fff}
@@ -59,106 +141,137 @@
   button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
   button.danger:hover{background:#b91c1c;border-color:#b91c1c}
   button:disabled{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+
   .tournament-grid{display:flex;flex-direction:column;gap:1.8rem}
-  .section-card{background:#fff;border-radius:20px;border:1px solid #e9eef3;overflow:hidden}
-  .section-title{padding:.9rem 1.3rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:.5rem;color:#0f172a}
+  .section-card{background:var(--card);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+  .section-title{padding:.9rem 1.3rem;background:var(--table-head);border-bottom:1px solid var(--line);font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:.5rem;color:var(--text)}
   .pairings-list{padding:.25rem 0}
-  .pairing-row{display:flex;align-items:center;padding:.7rem 1.3rem;border-bottom:1px solid #f1f5f9;gap:.5rem;flex-wrap:wrap}
+  .pairing-row{display:flex;align-items:center;padding:.7rem 1.3rem;border-bottom:1px solid var(--row-border);gap:.5rem;flex-wrap:wrap}
   .pairing-row:last-child{border-bottom:none}
-  .pairing-row:hover{background:#fafcff}
-  .board-number{width:2rem;font-weight:600;color:#64748b;font-size:.85rem;flex-shrink:0}
+  .pairing-row:hover{background:var(--card-soft)}
+  .board-number{width:2rem;font-weight:600;color:var(--muted);font-size:.85rem;flex-shrink:0}
   .player-cell{flex:1;display:flex;align-items:center;gap:.45rem;font-weight:500;min-width:0}
   .player-cell.black{justify-content:flex-start}
   .player-cell.white{justify-content:flex-end;text-align:right}
   .player-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .player-account{font-size:.7rem;color:#64748b;margin-left:.2rem}
-  .color-badge{font-size:.6rem;background:#e2e8f0;padding:.05rem .4rem;border-radius:12px;color:#334155;flex-shrink:0}
-  .vs-badge{color:#94a3b8;font-weight:400;font-size:.75rem;background:#f1f5f9;padding:.1rem .5rem;border-radius:20px;flex-shrink:0}
+  .player-account{font-size:.7rem;color:var(--muted);margin-left:.2rem}
+  .color-badge{font-size:.6rem;background:var(--badge-info-bg);padding:.05rem .4rem;border-radius:12px;color:var(--badge-info-text);flex-shrink:0}
+  .vs-badge{color:var(--muted);font-weight:400;font-size:.75rem;background:var(--card-soft);padding:.1rem .5rem;border-radius:20px;flex-shrink:0}
   .score-inputs{display:flex;align-items:center;gap:.25rem;margin-left:.4rem;flex-shrink:0}
-  .score-inputs input{width:3rem;padding:.25rem .15rem;border:1px solid #cbd5e1;border-radius:8px;text-align:center;font-size:.85rem;font-weight:500;background:#fff}
-  .score-inputs input:focus{outline:2px solid #3b82f6;border-color:transparent}
-  .score-inputs input:disabled{background:#f1f5f9;color:#64748b}
-  .score-sep{color:#94a3b8;font-weight:500}
-  .bye-row{background:#fef9e7;border-left:4px solid #eab308;padding:.7rem 1.3rem;color:#854d0e;display:flex;align-items:center;gap:.8rem;font-weight:500;flex-wrap:wrap}
-  .bye-row .player-name{font-weight:700;color:#92400e}
-  .bye-badge{margin-left:auto;background:#fde68a;color:#92400e;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600;white-space:nowrap}
+  .score-inputs input{width:3rem;padding:.25rem .15rem;border:1px solid var(--btn-border);border-radius:8px;text-align:center;font-size:.85rem;font-weight:500;background:var(--btn-bg);color:var(--text)}
+  .score-inputs input:focus{outline:2px solid var(--brand2);border-color:transparent}
+  .score-inputs input:disabled{background:var(--card-soft);color:var(--muted)}
+  .score-sep{color:var(--muted);font-weight:500}
+  .bye-row{background:var(--bye-bg);border-left:4px solid var(--bye-border);padding:.7rem 1.3rem;color:var(--bye-text);display:flex;align-items:center;gap:.8rem;font-weight:500;flex-wrap:wrap}
+  .bye-row .player-name{font-weight:700}
+  .bye-badge{margin-left:auto;background:var(--badge-warning-bg);color:var(--badge-warning-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600;white-space:nowrap}
+
   .standings-table{width:100%;border-collapse:collapse;font-size:.9rem}
-  .standings-table th{text-align:left;padding:.8rem 1rem .55rem 1rem;font-weight:600;color:#334155;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-size:.75rem;text-transform:uppercase;letter-spacing:.3px}
-  .standings-table td{padding:.7rem 1rem;border-bottom:1px solid #f1f5f9;color:#1e293b}
+  .standings-table th{text-align:left;padding:.8rem 1rem .55rem;font-weight:600;color:var(--muted);background:var(--table-head);border-bottom:1px solid var(--line);font-size:.75rem;text-transform:uppercase;letter-spacing:.3px}
+  .standings-table td{padding:.7rem 1rem;border-bottom:1px solid var(--row-border);color:var(--text)}
   .standings-table tr:last-child td{border-bottom:none}
-  .standings-table .rank{font-weight:600;color:#1e3a8a}
-  .standings-table .points{font-weight:700;color:#0f172a}
-  .standings-table .game-points{font-weight:600;color:#1e40af}
-  .standings-table .opponents{font-size:.75rem;color:#64748b;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tiebreak-note{font-size:.65rem;color:#94a3b8;margin-left:.2rem}
+  .standings-table .rank{font-weight:600;color:var(--brand)}
+  .standings-table .points{font-weight:700;color:var(--text)}
+  .standings-table .game-points{font-weight:600;color:var(--brand2)}
+  .standings-table .opponents{font-size:.75rem;color:var(--muted);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tiebreak-note{font-size:.65rem;color:var(--muted);margin-left:.2rem}
   .tiebreak-pending{font-size:.65rem;color:#d97706;margin-left:.2rem;font-weight:600}
-  .empty-message{padding:1.3rem;color:#64748b;text-align:center;font-style:italic}
-  .footer-note{margin-top:1.3rem;color:#94a3b8;font-size:.8rem;text-align:center;border-top:1px solid #e9eef3;padding-top:1rem}
-  .badge-warning{background:#fef3c7;color:#92400e;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500;margin-left:.4rem}
-  .badge-info{background:#dbeafe;color:#1e40af;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
-  .badge-success{background:#dcfce7;color:#166534;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
-  .badge-danger{background:#fee2e2;color:#b91c1c;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
+  .empty-message{padding:1.3rem;color:var(--muted);text-align:center;font-style:italic}
+  .footer-note{margin-top:1.3rem;color:var(--muted);font-size:.8rem;text-align:center;border-top:1px solid var(--line);padding-top:1rem}
+  .badge-warning{background:var(--badge-warning-bg);color:var(--badge-warning-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500;margin-left:.4rem}
+  .badge-info{background:var(--badge-info-bg);color:var(--badge-info-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
+  .badge-success{background:var(--badge-success-bg);color:var(--badge-success-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
+  .badge-danger{background:var(--badge-danger-bg);color:var(--badge-danger-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
+
   .bracket{display:flex;flex-direction:column;gap:1.3rem;padding:1.3rem}
   .bracket-round{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap}
-  .bracket-match{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:.9rem 1rem;min-width:280px;text-align:center}
-  .bracket-match .match-label{font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.45rem}
+  .bracket-match{background:var(--card-soft);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;min-width:280px;text-align:center}
+  .bracket-match .match-label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.45rem}
   .bracket-match .bracket-player{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-weight:500;gap:.4rem}
   .bracket-match .winner{color:#16a34a;font-weight:700}
-  .bracket-match .loser{color:#94a3b8}
-  .bracket-vs{font-size:.75rem;color:#94a3b8;margin:.2rem 0}
-  .bracket-match input.playoff-score{width:3rem;padding:.25rem .15rem;border:1px solid #cbd5e1;border-radius:8px;text-align:center;font-size:.85rem;font-weight:500;background:#fff}
-  .bracket-match input.playoff-score:focus{outline:2px solid #3b82f6;border-color:transparent}
-  .bracket-match input.playoff-score:disabled{background:#f1f5f9;color:#64748b}
+  .bracket-match .loser{color:var(--muted)}
+  .bracket-vs{font-size:.75rem;color:var(--muted);margin:.2rem 0}
+  .bracket-match input.playoff-score{width:3rem;padding:.25rem .15rem;border:1px solid var(--btn-border);border-radius:8px;text-align:center;font-size:.85rem;font-weight:500;background:var(--btn-bg);color:var(--text)}
+  .bracket-match input.playoff-score:focus{outline:2px solid var(--brand2);border-color:transparent}
+  .bracket-match input.playoff-score:disabled{background:var(--card-soft);color:var(--muted)}
   .bracket-match .confirm-row{margin-top:.5rem;display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap}
   .bracket-match .confirm-row button{padding:.35rem .9rem;font-size:.8rem}
-  .color-picker-hint{font-size:.7rem;color:#64748b;margin-top:.25rem}
-  .champion-box{text-align:center;padding:1.3rem;background:#fef9e7;border-radius:16px;border:2px solid #eab308;margin-top:.9rem}
-  .champion-box .title{font-size:.85rem;color:#92400e;font-weight:600}
-  .champion-box .name{font-size:1.4rem;font-weight:700;color:#0f172a;margin-top:.2rem}
+  .color-picker-hint{font-size:.7rem;color:var(--muted);margin-top:.25rem}
+  .champion-box{text-align:center;padding:1.3rem;background:var(--champ-bg);border-radius:16px;border:2px solid var(--champ-border);margin-top:.9rem}
+  .champion-box .title{font-size:.85rem;color:var(--bye-text);font-weight:600}
+  .champion-box .name{font-size:1.4rem;font-weight:700;color:var(--text);margin-top:.2rem}
+
   .swiss-detail-table{width:100%;border-collapse:collapse;font-size:.8rem}
-  .swiss-detail-table th{text-align:left;padding:.6rem .8rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;color:#334155;font-size:.7rem;text-transform:uppercase;white-space:nowrap}
-  .swiss-detail-table td{padding:.5rem .8rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+  .swiss-detail-table th{text-align:left;padding:.6rem .8rem;background:var(--table-head);border-bottom:1px solid var(--line);font-weight:600;color:var(--muted);font-size:.7rem;text-transform:uppercase;white-space:nowrap}
+  .swiss-detail-table td{padding:.5rem .8rem;border-bottom:1px solid var(--row-border);vertical-align:middle}
   .swiss-detail-table tr:last-child td{border-bottom:none}
   .swiss-detail-table .result-win{color:#16a34a;font-weight:600}
   .swiss-detail-table .result-loss{color:#dc2626;font-weight:600}
   .swiss-detail-table .result-draw{color:#d97706;font-weight:600}
-  .swiss-detail-table .result-bye{color:#92400e;font-weight:600}
-  .swiss-detail-table .rank-cell{font-weight:700;color:#1e3a8a;font-size:.85rem}
-  .swiss-detail-table .playoff-cell{font-size:.75rem;color:#334155;line-height:1.5}
-  .swiss-detail-table .final-rank-cell{font-weight:700;color:#0f172a}
-  .info-banner{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:.75rem 1rem;border-radius:14px;font-size:.85rem;margin-bottom:.9rem}
+  .swiss-detail-table .result-bye{color:var(--bye-text);font-weight:600}
+  .swiss-detail-table .rank-cell{font-weight:700;color:var(--brand);font-size:.85rem}
+  .swiss-detail-table .playoff-cell{font-size:.75rem;color:var(--muted);line-height:1.5}
+  .swiss-detail-table .final-rank-cell{font-weight:700;color:var(--text)}
+
+  .info-banner{background:var(--badge-info-bg);border:1px solid var(--line);color:var(--badge-info-text);padding:.75rem 1rem;border-radius:14px;font-size:.85rem;margin-bottom:.9rem}
+
   .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem}
-  .modal-box{background:#fff;border-radius:24px;max-width:460px;width:100%;padding:1.4rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.35)}
-  .modal-box h3{font-size:1.05rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
-  .modal-box p{color:#475569;font-size:.85rem;margin-bottom:.9rem}
+  .modal-box{background:var(--card);border-radius:24px;max-width:460px;width:100%;padding:1.4rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);border:1px solid var(--line)}
+  .modal-box h3{font-size:1.05rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem;color:var(--text)}
+  .modal-box p{color:var(--muted);font-size:.85rem;margin-bottom:.9rem}
   .modal-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.4rem}
+
+  .profile-avatar-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+  .profile-avatar-preview{
+    width:72px;height:72px;border-radius:50%;overflow:hidden;
+    background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;font-weight:800;flex-shrink:0;border:2px solid var(--line);
+  }
+  .profile-avatar-preview img{width:100%;height:100%;object-fit:cover;display:block}
+  .profile-file-btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:var(--btn-bg);border:1px solid var(--btn-border);padding:.45rem .9rem;
+    border-radius:40px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--text);
+  }
+  .profile-file-btn:hover{background:var(--btn-hover)}
+  .profile-file-input{display:none}
+
   .tiebreak-options{display:flex;flex-wrap:wrap;gap:.4rem}
-  .tiebreak-options button{background:#fff;border:1.5px solid #cbd5e1;padding:.5rem .9rem;border-radius:14px;font-weight:600;font-size:.85rem}
-  .tiebreak-options button.selected{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
-  .tiebreak-options button:hover{border-color:#3b82f6}
-  .tiebreak-note-text{font-size:.72rem;color:#94a3b8;margin-top:.4rem}
+  .tiebreak-options button{background:var(--btn-bg);border:1.5px solid var(--btn-border);padding:.5rem .9rem;border-radius:14px;font-weight:600;font-size:.85rem}
+  .tiebreak-options button.selected{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .tiebreak-note-text{font-size:.72rem;color:var(--muted);margin-top:.4rem}
   .color-choice-btns{display:flex;gap:.7rem;justify-content:center;margin:.9rem 0}
-  .color-choice-btn{flex:1;padding:.9rem;border-radius:16px;font-weight:700;font-size:.95rem;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
+  .color-choice-btn{flex:1;padding:.9rem;border-radius:16px;font-weight:700;font-size:.95rem;border:2px solid var(--btn-border);background:var(--btn-bg);cursor:pointer;color:var(--text)}
   .color-choice-btn.black-choice{border-color:#1e293b;color:#1e293b}
+  html[data-theme="dark"] .color-choice-btn.black-choice{border-color:#e5edf7;color:#e5edf7}
   .color-choice-btn.black-choice:hover{background:#1e293b;color:#fff}
-  .color-choice-btn.white-choice{border-color:#94a3b8;color:#475569}
-  .color-choice-btn.white-choice:hover{background:#f1f5f9;border-color:#64748b}
+  .color-choice-btn.white-choice{border-color:#94a3b8;color:var(--muted)}
+  .color-choice-btn.white-choice:hover{background:var(--btn-hover)}
+
   @media(max-width:750px){
     .player-inputs{grid-template-columns:1fr}
     .standings-table th,.standings-table td{padding:.5rem .7rem}
     .bracket-round{gap:1rem}
     .swiss-detail-table th,.swiss-detail-table td{padding:.4rem .45rem}
+    .app-header-bar h1{font-size:1.35rem}
   }
 </style>
 </head>
 <body>
 
+<div class="theme-switch" id="themeSwitch">
+  <button data-theme="light" class="active">浅色</button>
+  <button data-theme="sakura">樱粉</button>
+  <button data-theme="dark">深色</button>
+</div>
+
+<!-- 登录页：不显示邮箱 -->
 <div class="login-wrapper" id="loginPage">
   <h1>🏆 “扩军杯”编排系统 <span>管理员登录</span></h1>
-  <div class="login-sub">使用 Supabase Auth 邮箱与密码登录</div>
+  <div class="login-sub">请输入管理员账号和密码</div>
   <div class="form-group">
-    <label>邮箱</label>
-    <input type="email" id="loginEmail" placeholder="chenrcc@126.com" autocomplete="username">
+    <label>管理员账号</label>
+    <input type="text" id="loginAccount" placeholder="请输入管理员账号" autocomplete="username">
   </div>
   <div class="form-group">
     <label>密码</label>
@@ -167,17 +280,21 @@
   <button class="login-btn" id="loginBtn">登录</button>
   <div class="login-error" id="loginError"></div>
   <div class="login-hint">
-    管理员邮箱：<code>chenrcc@126.com</code><br>
-    登录状态由 Supabase Auth 维护。
+    管理员账号由系统维护，登录状态由 Supabase Auth 管理。
   </div>
 </div>
 
+<!-- 后台主界面 -->
 <div id="appContainer">
   <div class="app-header-bar">
     <h1>🏆 “扩军杯”编排系统 <span>后台</span></h1>
-    <div class="user-bar">
+    <div class="user-bar" id="userBar">
       <div class="avatar" id="userAvatar">C</div>
-      <span id="userNameDisplay">chenrcc</span>
+      <div class="user-meta">
+        <span class="user-name" id="userNameDisplay">管理员</span>
+        <span class="user-role">管理员</span>
+      </div>
+      <button class="edit-profile-btn" id="editProfileBtn">编辑资料</button>
       <button class="logout-btn" id="logoutBtn">退出登录</button>
     </div>
   </div>
@@ -195,27 +312,26 @@
       <button id="toggleRegBtn" class="warning">⏸ 关闭报名</button>
       <button id="deleteTournamentBtn" class="danger">🗑 删除当前届</button>
     </div>
-    <div id="editionInfo" style="font-size:.85rem;color:#334155;"></div>
+    <div id="editionInfo" style="font-size:.85rem;color:var(--muted);"></div>
 
-    <!-- 报名截止前可编辑赛制 -->
-    <div id="editSettingsRow" style="margin-top:1rem;padding-top:1rem;border-top:1px dashed #cbd5e1;display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;">
-      <label style="font-size:.85rem;color:#334155;">编辑当前届（报名截止前可用）：
+    <div id="editSettingsRow" style="margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;">
+      <label style="font-size:.85rem;color:var(--muted);">编辑当前届（报名截止前可用）：
         <select id="editFormat" style="margin-left:.35rem">
           <option value="swiss">瑞士轮</option>
           <option value="swiss_single">瑞士 + 前4单败</option>
         </select>
       </label>
-      <label style="font-size:.85rem;color:#334155;">规则
+      <label style="font-size:.85rem;color:var(--muted);">规则
         <select id="editRule">
           <option value="anti">反黑白棋（分少者胜）</option>
           <option value="normal">黑白棋（分大者胜）</option>
         </select>
       </label>
-      <label style="font-size:.85rem;color:#334155;">瑞士轮数
+      <label style="font-size:.85rem;color:var(--muted);">瑞士轮数
         <input id="editSwissRounds" type="number" min="1" max="9" value="3" style="width:4rem">
       </label>
       <button id="saveSettingsBtn" class="primary">保存设置</button>
-      <span id="editSettingsHint" style="font-size:.75rem;color:#94a3b8;"></span>
+      <span id="editSettingsHint" style="font-size:.75rem;color:var(--muted);"></span>
     </div>
   </div>
 
@@ -305,6 +421,29 @@ window.dispatchEvent(new Event('supabase-ready'));
 
 <script>
 (function(){
+  // ==================== 主题 ====================
+  const THEME_KEY = 'kuojunbei_admin_theme';
+  const themeButtons = document.querySelectorAll('#themeSwitch button[data-theme]');
+  function setTheme(theme){
+    if(!['light','sakura','dark'].includes(theme)) theme = 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
+    themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+  }
+  themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+  setTheme(localStorage.getItem(THEME_KEY) || 'light');
+
+  // ==================== 管理员账号 → Auth 邮箱映射 ====================
+  // 界面只展示管理员账号，内部映射到 Supabase Auth 邮箱，不在页面暴露邮箱。
+  const ADMIN_ACCOUNT_MAP = {
+    'chen-rcc': 'chenrcc@126.com'
+  };
+  function resolveAdminEmail(account){
+    const key = (account || '').trim().toLowerCase();
+    return ADMIN_ACCOUNT_MAP[key] || null;
+  }
+
+  // ==================== 全局状态 ====================
   let PLAYERS = [];
   let TOTAL_ROUNDS = 3;
   let currentRound = 1;
@@ -332,24 +471,58 @@ window.dispatchEvent(new Event('supabase-ready'));
   function fmtLabel(f){ return f === 'swiss_single' ? '瑞士+前4单败' : '瑞士轮'; }
   function ruleLabel(r){ return r === 'anti' ? '反黑白棋' : '黑白棋'; }
 
+  // ==================== 用户资料显示 ====================
+  function getUserProfile(user){
+    const meta = user?.user_metadata || {};
+    const displayName = meta.display_name || meta.name || '管理员';
+    const avatarUrl = meta.avatar_url || '';
+    return { displayName, avatarUrl };
+  }
+
+  function renderUserBar(){
+    const avatarEl = document.getElementById('userAvatar');
+    const nameEl = document.getElementById('userNameDisplay');
+    if(!currentUser){
+      avatarEl.textContent = 'C';
+      nameEl.textContent = '管理员';
+      return;
+    }
+    const { displayName, avatarUrl } = getUserProfile(currentUser);
+    if(avatarUrl){
+      avatarEl.innerHTML = `<img src="${avatarUrl}" alt="avatar">`;
+    } else {
+      avatarEl.textContent = displayName.charAt(0).toUpperCase();
+    }
+    nameEl.textContent = displayName;
+  }
+
+  // ==================== 登录 / 登出 ====================
   async function checkSession(){
     if(!sb()){ setTimeout(checkSession, 300); return; }
     const { data: { session } } = await sb().auth.getSession();
-    if(session && session.user){ currentUser = session.user; showApp(session.user.email); }
-    else { showLoginPage(); }
+    if(session && session.user){
+      currentUser = session.user;
+      showApp();
+    } else {
+      showLoginPage();
+    }
   }
 
   async function login(){
-    const email = document.getElementById('loginEmail').value.trim();
+    const account = document.getElementById('loginAccount').value.trim();
     const password = document.getElementById('loginPassword').value;
     const errEl = document.getElementById('loginError');
-    if(!email || !password){ errEl.textContent = '请输入邮箱和密码'; return; }
+    if(!account || !password){ errEl.textContent = '请输入管理员账号和密码'; return; }
     if(!sb()){ errEl.textContent = 'Supabase 尚未初始化'; return; }
+
+    const email = resolveAdminEmail(account);
+    if(!email){ errEl.textContent = '管理员账号或密码错误'; return; }
+
     errEl.textContent = '';
     const { data, error } = await sb().auth.signInWithPassword({ email, password });
-    if(error){ errEl.textContent = error.message; return; }
+    if(error){ errEl.textContent = '管理员账号或密码错误'; return; }
     currentUser = data.user;
-    showApp(data.user.email);
+    showApp();
   }
 
   async function logout(){
@@ -363,16 +536,14 @@ window.dispatchEvent(new Event('supabase-ready'));
     document.getElementById('loginPage').style.display = 'block';
     document.getElementById('appContainer').style.display = 'none';
     document.getElementById('loginError').textContent = '';
-    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginAccount').value = '';
     document.getElementById('loginPassword').value = '';
   }
 
-  function showApp(email){
+  function showApp(){
     document.getElementById('loginPage').style.display = 'none';
     document.getElementById('appContainer').style.display = 'block';
-    const name = email ? email.split('@')[0] : 'admin';
-    document.getElementById('userNameDisplay').textContent = name;
-    document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+    renderUserBar();
     initAfterLogin();
   }
 
@@ -382,6 +553,110 @@ window.dispatchEvent(new Event('supabase-ready'));
     else setTimeout(() => { if(sb()) loadTournaments(); }, 500);
   }
 
+  // ==================== 编辑资料（头像 + 名字） ====================
+  function openProfileModal(){
+    if(!currentUser) return;
+    const { displayName, avatarUrl } = getUserProfile(currentUser);
+    const root = document.getElementById('modalRoot');
+    root.innerHTML = `
+      <div class="modal-overlay" id="profileOverlay">
+        <div class="modal-box">
+          <h3>👤 编辑资料</h3>
+          <p>可修改显示名和头像，保存后更新到当前账号。</p>
+          <div class="profile-avatar-row">
+            <div class="profile-avatar-preview" id="profileAvatarPreview">
+              ${avatarUrl ? `<img src="${avatarUrl}" alt="avatar">` : displayName.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <label class="profile-file-btn">
+                📷 选择头像
+                <input type="file" class="profile-file-input" id="profileAvatarInput" accept="image/*">
+              </label>
+              <div style="font-size:.72rem;color:var(--muted);margin-top:.4rem;">支持 JPG/PNG，自动压缩</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>显示名</label>
+            <input id="profileDisplayName" value="${displayName}" placeholder="例如：管理员">
+          </div>
+          <div class="login-error" id="profileError"></div>
+          <div class="modal-actions">
+            <button id="profileCancelBtn">取消</button>
+            <button class="primary" id="profileSaveBtn">保存</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    let pendingAvatarDataUrl = avatarUrl || '';
+
+    document.getElementById('profileAvatarInput').addEventListener('change', async function(){
+      const file = this.files && this.files[0];
+      if(!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 160);
+        pendingAvatarDataUrl = dataUrl;
+        document.getElementById('profileAvatarPreview').innerHTML = `<img src="${dataUrl}" alt="avatar">`;
+      } catch(e){
+        document.getElementById('profileError').textContent = '图片处理失败：' + e.message;
+      }
+    });
+
+    document.getElementById('profileCancelBtn').addEventListener('click', closeProfileModal);
+    document.getElementById('profileOverlay').addEventListener('click', function(e){ if(e.target === this) closeProfileModal(); });
+
+    document.getElementById('profileSaveBtn').addEventListener('click', async () => {
+      const newName = document.getElementById('profileDisplayName').value.trim();
+      const errEl = document.getElementById('profileError');
+      if(!newName){ errEl.textContent = '请填写显示名'; return; }
+      errEl.textContent = '';
+
+      const btn = document.getElementById('profileSaveBtn');
+      btn.disabled = true; btn.textContent = '保存中…';
+
+      const updateData = {
+        display_name: newName,
+        avatar_url: pendingAvatarDataUrl || ''
+      };
+
+      const { data, error } = await sb().auth.updateUser({ data: updateData });
+      btn.disabled = false; btn.textContent = '保存';
+
+      if(error){ errEl.textContent = '保存失败：' + error.message; return; }
+      currentUser = data.user || currentUser;
+      renderUserBar();
+      closeProfileModal();
+    });
+  }
+
+  function closeProfileModal(){
+    document.getElementById('modalRoot').innerHTML = '';
+  }
+
+  function compressImageToDataUrl(file, maxSize = 160){
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('读取图片失败'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('图片格式不支持'));
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if(w > h){ if(w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; } }
+          else { if(h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; } }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ==================== 届次管理 ====================
   async function loadTournaments(){
     if(!sb()) return;
     const { data, error } = await sb().from('tournaments').select('*').order('created_at', { ascending: false });
@@ -433,11 +708,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   function updateEditSettingsUI(){
     const row = document.getElementById('editSettingsRow');
     const hint = document.getElementById('editSettingsHint');
-    const saveBtn = document.getElementById('saveSettingsBtn');
-    if(!currentTournament){
-      if(row) row.style.display = 'none';
-      return;
-    }
+    if(!currentTournament){ if(row) row.style.display = 'none'; return; }
     if(row) row.style.display = 'flex';
 
     const canEdit = !!currentTournament.registration_open && !tournamentStarted;
@@ -451,13 +722,9 @@ window.dispatchEvent(new Event('supabase-ready'));
     });
 
     if(hint){
-      if(tournamentStarted){
-        hint.textContent = '比赛已开始，无法修改赛制。';
-      } else if(!currentTournament.registration_open){
-        hint.textContent = '报名已截止，赛制已锁定；如需修改请先开放报名。';
-      } else {
-        hint.textContent = '报名截止前可修改赛制、规则和瑞士轮数。';
-      }
+      if(tournamentStarted) hint.textContent = '比赛已开始，无法修改赛制。';
+      else if(!currentTournament.registration_open) hint.textContent = '报名已截止，赛制已锁定；如需修改请先开放报名。';
+      else hint.textContent = '报名截止前可修改赛制、规则和瑞士轮数。';
     }
   }
 
@@ -471,9 +738,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     const newRounds = parseInt(document.getElementById('editSwissRounds').value) || 3;
 
     const { error } = await sb().from('tournaments').update({
-      format: newFormat,
-      rule: newRule,
-      swiss_rounds: newRounds
+      format: newFormat, rule: newRule, swiss_rounds: newRounds
     }).eq('id', currentTournament.id);
 
     if(error){ alert('保存失败：' + error.message); return; }
@@ -481,15 +746,11 @@ window.dispatchEvent(new Event('supabase-ready'));
     currentTournament.format = newFormat;
     currentTournament.rule = newRule;
     currentTournament.swiss_rounds = newRounds;
-    format = newFormat;
-    rule = newRule;
-    TOTAL_ROUNDS = newRounds;
+    format = newFormat; rule = newRule; TOTAL_ROUNDS = newRounds;
     BYE_GAME_POINTS = (rule === 'anti') ? 31 : 33;
 
     await loadTournaments();
-    updateEditionInfo();
-    updateEditSettingsUI();
-    updateRuleHint();
+    updateEditionInfo(); updateEditSettingsUI(); updateRuleHint();
     alert('✅ 赛制设置已保存');
   }
 
@@ -503,9 +764,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     if(error){ alert('操作失败：' + error.message); return; }
     currentTournament.registration_open = newVal;
     await loadTournaments();
-    updateEditionInfo();
-    updateToggleRegButton();
-    updateEditSettingsUI();
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI();
     alert(newVal ? '✅ 已重新开放报名，可修改赛制' : '⏸ 已关闭报名（截止），现在可以开始比赛，赛制已锁定');
   }
 
@@ -523,9 +782,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     tournamentStarted = false;
     await loadTournaments();
     resetTournamentState(true);
-    updateEditionInfo();
-    updateToggleRegButton();
-    updateEditSettingsUI();
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI();
     alert('🗑 已删除该届比赛');
   }
 
@@ -543,10 +800,7 @@ window.dispatchEvent(new Event('supabase-ready'));
 
     if(roundsData && roundsData.length > 0){ restoreState(roundsData[roundsData.length - 1].data); }
     else { resetTournamentState(true); }
-    updateEditionInfo();
-    updateToggleRegButton();
-    updateEditSettingsUI();
-    updateRuleHint();
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updateRuleHint();
     render();
   }
 
@@ -570,8 +824,7 @@ window.dispatchEvent(new Event('supabase-ready'));
       if(rd.completed){
         PLAYERS.forEach(p => { while(pointsHistory[p.id].length < rd.round){ pointsHistory[p.id].push(0); gamePointsHistory[p.id].push(0); } });
         rd.pairings.forEach(([blackId, whiteId], idx) => {
-          const score = rd.scores[idx];
-          if(!score) return;
+          const score = rd.scores[idx]; if(!score) return;
           let b = parseFloat(score[0]); let w = parseFloat(score[1]);
           if(isNaN(b)) b = 0; if(isNaN(w)) w = 0;
           gamePointsHistory[blackId][rd.round-1] = b; gamePointsHistory[whiteId][rd.round-1] = w;
@@ -636,15 +889,16 @@ window.dispatchEvent(new Event('supabase-ready'));
     alert(`已导入 ${PLAYERS.length} 名报名选手`);
   }
 
+  // ==================== 工具 ====================
   function getPlayer(id){ return PLAYERS.find(p => p.id === id); }
   function getPlayerName(id){ const p = getPlayer(id); return p ? p.name : id; }
   function getPlayerDisplay(id){ const p = getPlayer(id); if(!p) return id; return p.account ? `${p.name} (@${p.account})` : p.name; }
   function getTotalPoints(id){ return (pointsHistory[id]||[]).reduce((s,v)=>s+(v||0),0); }
   function getTotalGamePoints(id){ return (gamePointsHistory[id]||[]).reduce((s,v)=>s+(v||0),0); }
 
+  // ==================== 选手录入 ====================
   function renderPlayerInputs(){
-    const c = document.getElementById('playerInputsContainer');
-    if(!c) return;
+    const c = document.getElementById('playerInputsContainer'); if(!c) return;
     c.innerHTML = '';
     PLAYERS.forEach((p, idx) => {
       const row = document.createElement('div');
@@ -683,6 +937,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     if(last){ const n = last.querySelector('.name-input'); if(n) n.focus(); }
   }
 
+  // ==================== 开始比赛 ====================
   function startTournament(){
     if(!currentTournament){ alert('请先创建或选择一届比赛！'); return; }
     if(currentTournament.registration_open){
@@ -722,16 +977,14 @@ window.dispatchEvent(new Event('supabase-ready'));
   }
 
   function updateRuleHint(){
-    const h = document.getElementById('ruleHint');
-    if(!h) return;
+    const h = document.getElementById('ruleHint'); if(!h) return;
     h.textContent = (format === 'swiss_single')
       ? '至少 4 人；瑞士+前4单败；需先关闭报名；比分和参考 64，不超 64'
       : '至少 2 人；瑞士轮；需先关闭报名；比分和参考 64，不超 64';
   }
 
   function updateFooterNote(){
-    const fn = document.getElementById('footerNote');
-    if(!fn) return;
+    const fn = document.getElementById('footerNote'); if(!fn) return;
     const ruleText = (rule === 'anti') ? '反黑白棋：分数少者胜，分数相等平局；轮空场分+1、小分+31。' : '黑白棋：分数大者胜，分数相等平局；轮空场分+1、小分+33。';
     const formatText = (format === 'swiss_single') ? '瑞士+前4单败：瑞士轮前4进入单败淘汰赛（半决赛1v4、2v3，胜者决赛，负者季军赛）。' : '纯瑞士轮：不举行淘汰赛。';
     fn.innerText = `⚡ 规则：${ruleText} ${formatText} 每场比分和参考64，可改但不超过64；自动填充。黑左白右；同分同小分比直胜，仍相同由裁判一键加赛。淘汰赛每场填完比分点“确定”；淘汰赛平局按瑞士轮排名高者胜；排名高者有选色权。`;
@@ -1144,7 +1397,7 @@ window.dispatchEvent(new Event('supabase-ready'));
       html += '</div>';
     }
     if(playoffData.champion){ html += `<div class="champion-box"><div class="title">🏆 冠军</div><div class="name">${getPlayerDisplay(playoffData.champion)}</div></div>`; }
-    if(playoffData.thirdPlace){ html += `<div class="champion-box" style="border-color:#94a3b8;background:#f1f5f9;margin-top:.5rem;"><div class="title" style="color:#475569;">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace)}</div></div>`; }
+    if(playoffData.thirdPlace){ html += `<div class="champion-box" style="border-color:#94a3b8;background:var(--card-soft);margin-top:.5rem;"><div class="title" style="color:var(--muted);">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace)}</div></div>`; }
     html += '</div>';
     c.innerHTML = html;
 
@@ -1310,10 +1563,10 @@ window.dispatchEvent(new Event('supabase-ready'));
     });
     html += `</tbody></table>`;
     if(pending.length > 0){
-      html += `<div style="padding:.9rem 1.3rem;background:#fffbeb;border-top:1px solid #fde68a;">`;
+      html += `<div style="padding:.9rem 1.3rem;background:var(--badge-warning-bg);border-top:1px solid var(--line);">`;
       pending.forEach(g => {
         const names = g.players.map(p => `${p.name} (@${p.account})`).join(' / ');
-        html += `<div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem;"><span style="font-weight:600;color:#92400e;">⚖️ 待加赛：${names}（场分 ${g.points} / 小分 ${g.gamePoints}）</span><button class="warning tiebreak-btn" data-key="${g.key}">一键加赛判定</button></div>`;
+        html += `<div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem;"><span style="font-weight:600;color:var(--badge-warning-text);">⚖️ 待加赛：${names}（场分 ${g.points} / 小分 ${g.gamePoints}）</span><button class="warning tiebreak-btn" data-key="${g.key}">一键加赛判定</button></div>`;
       });
       html += `</div>`;
     }
@@ -1326,18 +1579,16 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   async function syncStateToSupabase(){
     if(!sb() || !currentTournament) return;
-   const finished = (playoffStage === 'done') || (!playoffEnabled && currentRound === TOTAL_ROUNDS && rounds.some(r => r.round === TOTAL_ROUNDS && r.completed));
-   const payload = {
-     format, rule, totalRounds: TOTAL_ROUNDS, currentRound,
-     playoffEnabled, playoffStage, playoffData, rounds,
-     players: PLAYERS.map(p => ({ id: p.id, account: p.account, name: p.name })),
-     standings,
-     finishedAt: finished ? new Date().toISOString() : null
-   };
     const standings = getSwissRanking().map(p => ({ id: p.id, account: p.account, name: p.name, points: p.points, gamePoints: p.gamePoints }));
-    const payload = { format, rule, totalRounds: TOTAL_ROUNDS, currentRound, playoffEnabled, playoffStage, playoffData, rounds, players: PLAYERS.map(p => ({ id: p.id, account: p.account, name: p.name })), standings };
-    await sb().from('rounds').upsert({ tournament_id: currentTournament.id, round_number: currentRound, data: payload, updated_at: new Date().toISOString() }, { onConflict: 'tournament_id,round_number' });
     const finished = (playoffStage === 'done') || (!playoffEnabled && currentRound === TOTAL_ROUNDS && rounds.some(r => r.round === TOTAL_ROUNDS && r.completed));
+    const payload = {
+      format, rule, totalRounds: TOTAL_ROUNDS, currentRound,
+      playoffEnabled, playoffStage, playoffData, rounds,
+      players: PLAYERS.map(p => ({ id: p.id, account: p.account, name: p.name })),
+      standings,
+      finishedAt: finished ? new Date().toISOString() : null
+    };
+    await sb().from('rounds').upsert({ tournament_id: currentTournament.id, round_number: currentRound, data: payload, updated_at: new Date().toISOString() }, { onConflict: 'tournament_id,round_number' });
     await sb().from('tournaments').update({ status: finished ? 'finished' : 'ongoing' }).eq('id', currentTournament.id);
   }
 
@@ -1367,10 +1618,13 @@ window.dispatchEvent(new Event('supabase-ready'));
     updateEditSettingsUI();
   }
 
+  // ==================== 事件绑定 ====================
   document.getElementById('loginBtn').addEventListener('click', login);
   document.getElementById('loginPassword').addEventListener('keydown', function(e){ if(e.key === 'Enter') login(); });
-  document.getElementById('loginEmail').addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('loginPassword').focus(); });
+  document.getElementById('loginAccount').addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('loginPassword').focus(); });
   document.getElementById('logoutBtn').addEventListener('click', logout);
+  document.getElementById('editProfileBtn').addEventListener('click', openProfileModal);
+
   document.getElementById('createTournamentBtn').addEventListener('click', createTournament);
   document.getElementById('addPlayerBtn').addEventListener('click', addPlayer);
   document.getElementById('importRegBtn').addEventListener('click', importRegistrations);
@@ -1393,10 +1647,21 @@ window.dispatchEvent(new Event('supabase-ready'));
   document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
   document.getElementById('tournamentSelect').addEventListener('change', async function(){ const id = parseInt(this.value); if(!id) return; await loadTournamentById(id); });
 
+  // ==================== 启动 ====================
   for(let i = 0; i < 4; i++) PLAYERS.push({ id: 'init_'+i, account:'', name:'' });
   renderPlayerInputs();
   updateRuleHint();
-  checkSession();
+
+  if(!sb()){
+    setTimeout(() => { if(sb()) checkSession(); }, 300);
+  } else {
+    checkSession();
+  }
+
+  sb()?.auth.onAuthStateChange((_event, session) => {
+    currentUser = session?.user || null;
+    if(currentUser){ renderUserBar(); } else { showLoginPage(); }
+  });
 })();
 </script>
 </body>

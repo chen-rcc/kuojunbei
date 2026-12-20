@@ -7,7 +7,7 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:#f0f4fa;color:#1e293b;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;min-height:100vh}
-  .container{max-width:1100px;width:100%;background:#fff;border-radius:28px;box-shadow:0 20px 35px -8px rgba(0,0,0,.15);padding:2rem}
+  .container{max-width:1200px;width:100%;background:#fff;border-radius:28px;box-shadow:0 20px 35px -8px rgba(0,0,0,.15);padding:2rem}
   h1{font-size:1.7rem;font-weight:700;display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem}
   h1 span{background:#1e3a8a;color:#fff;font-size:.85rem;font-weight:500;padding:.2rem .8rem;border-radius:40px}
   .sub{color:#64748b;font-size:.9rem;margin-bottom:1.4rem}
@@ -21,7 +21,7 @@
   .badge-success{background:#dcfce7;color:#166534}
   .badge-warning{background:#fef3c7;color:#92400e}
   .card{background:#fff;border-radius:20px;border:1px solid #e9eef3;overflow:hidden;margin-bottom:1.4rem}
-  .card-title{padding:.9rem 1.2rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:1rem;display:flex;align-items:center;gap:.5rem}
+  .card-title{padding:.9rem 1.2rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
   .pairing-row{display:flex;align-items:center;padding:.65rem 1.2rem;border-bottom:1px solid #f1f5f9;gap:.5rem;flex-wrap:wrap}
   .pairing-row:last-child{border-bottom:none}
   .board-number{width:2rem;font-weight:600;color:#64748b;font-size:.85rem}
@@ -35,8 +35,8 @@
   .bye-row{background:#fef9e7;border-left:4px solid #eab308;padding:.65rem 1.2rem;color:#854d0e;display:flex;align-items:center;gap:.7rem;font-weight:500;flex-wrap:wrap}
   .bye-badge{margin-left:auto;background:#fde68a;color:#92400e;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600}
   table{width:100%;border-collapse:collapse;font-size:.9rem}
-  th{text-align:left;padding:.75rem 1rem .5rem;font-weight:600;color:#334155;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-size:.75rem;text-transform:uppercase}
-  td{padding:.65rem 1rem;border-bottom:1px solid #f1f5f9}
+  th{text-align:left;padding:.75rem 1rem .5rem;font-weight:600;color:#334155;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-size:.75rem;text-transform:uppercase;white-space:nowrap}
+  td{padding:.65rem 1rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
   tr:last-child td{border-bottom:none}
   .rank{font-weight:700;color:#1e3a8a}
   .points{font-weight:700}
@@ -46,20 +46,31 @@
   .bracket-round{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
   .bracket-match{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:.9rem 1rem;min-width:260px;text-align:center}
   .bracket-match .label{font-size:.7rem;color:#64748b;text-transform:uppercase;margin-bottom:.4rem}
-  .bracket-player{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-weight:500}
+  .bracket-player{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-weight:500;gap:.5rem}
   .winner{color:#16a34a;font-weight:700}
   .loser{color:#94a3b8}
   .champion{text-align:center;padding:1.2rem;background:#fef9e7;border-radius:16px;border:2px solid #eab308;margin-top:.8rem}
   .champion .title{font-size:.85rem;color:#92400e;font-weight:600}
   .champion .name{font-size:1.4rem;font-weight:700;color:#0f172a;margin-top:.2rem}
   .footer{margin-top:1.2rem;color:#94a3b8;font-size:.8rem;text-align:center;border-top:1px solid #e9eef3;padding-top:1rem}
+  .swiss-detail-table{width:100%;border-collapse:collapse;font-size:.8rem}
+  .swiss-detail-table th{text-align:left;padding:.6rem .8rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;color:#334155;font-size:.7rem;text-transform:uppercase;white-space:nowrap}
+  .swiss-detail-table td{padding:.5rem .8rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+  .swiss-detail-table tr:last-child td{border-bottom:none}
+  .swiss-detail-table .result-win{color:#16a34a;font-weight:600}
+  .swiss-detail-table .result-loss{color:#dc2626;font-weight:600}
+  .swiss-detail-table .result-draw{color:#d97706;font-weight:600}
+  .swiss-detail-table .result-bye{color:#92400e;font-weight:600}
+  .swiss-detail-table .rank-cell{font-weight:700;color:#1e3a8a;font-size:.85rem}
+  .swiss-detail-table .playoff-cell{font-size:.75rem;color:#334155;line-height:1.5}
+  .swiss-detail-table .final-rank-cell{font-weight:700;color:#0f172a}
   @media(max-width:700px){.container{padding:1rem}.bracket-round{gap:1rem}}
 </style>
 </head>
 <body>
 <div class="container">
   <h1>🏆 “扩军杯”赛事直播 <span>按届同步</span></h1>
-  <div class="sub">选择届次，自动每 5 秒刷新后台同步的流程与结果</div>
+  <div class="sub">选择届次，自动刷新；比赛结束 1 小时后自动转入历史页面</div>
 
   <div class="toolbar">
     <label style="font-size:.85rem;color:#334155;">选择届次
@@ -67,6 +78,7 @@
     </label>
     <button class="primary" id="refreshBtn">立即刷新</button>
     <span id="statusText" class="badge badge-info">加载中…</span>
+    <span id="closeHint" class="badge badge-warning" style="display:none;"></span>
   </div>
 
   <div id="app"></div>
@@ -82,9 +94,13 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentTournament = null;
 let currentState = null;
 let timer = null;
+let redirectTimer = null;
+let finishedAt = null;
+
 const appEl = document.getElementById('app');
 const selectEl = document.getElementById('tournamentSelect');
 const statusEl = document.getElementById('statusText');
+const closeHintEl = document.getElementById('closeHint');
 
 function setStatus(text, type = 'info'){ statusEl.textContent = text; statusEl.className = 'badge badge-' + type; }
 
@@ -93,7 +109,7 @@ async function loadTournaments(){
   if(error){ setStatus('加载失败', 'warning'); console.error(error); return; }
   selectEl.innerHTML = '';
   if(!data || data.length === 0){ selectEl.innerHTML = '<option value="">暂无比赛</option>'; appEl.innerHTML = '<div class="empty">请先在后台创建比赛</div>'; return; }
-  data.forEach(t => { const opt = document.createElement('option'); opt.value = t.id; opt.textContent = `${t.edition || ''} ${t.name}（${t.status}${t.registration_open ? ' · 报名开放' : ' · 报名关闭'}）`; selectEl.appendChild(opt); });
+  data.forEach(t => { const opt = document.createElement('option'); opt.value = t.id; opt.textContent = `${t.edition || ''} ${t.name}（${t.status}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}）`; selectEl.appendChild(opt); });
   if(!currentTournament){ currentTournament = data[0]; selectEl.value = currentTournament.id; }
   await loadState(currentTournament.id);
 }
@@ -107,6 +123,34 @@ async function loadState(tournamentId){
   currentState = data[data.length - 1].data || {};
   render(currentState);
   setStatus('已同步 · ' + new Date().toLocaleTimeString(), 'success');
+  checkAutoClose(tournamentId);
+}
+
+function checkAutoClose(tournamentId){
+  const state = currentState;
+  if(!state) return;
+  const totalRounds = state.totalRounds || 3;
+  const rounds = state.rounds || [];
+  const playoffEnabled = !!state.playoffEnabled;
+  const playoffStage = state.playoffStage || 'none';
+  const finished = (playoffEnabled && playoffStage === 'done') ||
+                   (!playoffEnabled && rounds.some(r => r.round === totalRounds && r.completed));
+  if(!finished){ finishedAt = null; closeHintEl.style.display = 'none'; return; }
+  if(!finishedAt) finishedAt = Date.now();
+  const elapsed = Date.now() - finishedAt;
+  const oneHour = 60 * 60 * 1000;
+  const remain = oneHour - elapsed;
+  if(remain <= 0){
+    if(redirectTimer) clearTimeout(redirectTimer);
+    window.location.href = `./history.html?id=${tournamentId}`;
+    return;
+  }
+  closeHintEl.style.display = 'inline-block';
+  closeHintEl.textContent = `比赛已结束，${Math.ceil(remain / 60000)} 分钟后自动转入历史页面`;
+  if(redirectTimer) clearTimeout(redirectTimer);
+  redirectTimer = setTimeout(() => {
+    window.location.href = `./history.html?id=${tournamentId}`;
+  }, remain);
 }
 
 function getPlayerDisplay(id){
@@ -126,8 +170,10 @@ function render(state){
   const playoffData = state.playoffData || {};
   const playoffStage = state.playoffStage || 'none';
   const playoffEnabled = state.playoffEnabled || false;
+  const standings = state.standings || [];
 
   let html = '';
+
   const rd = rounds.find(r => r.round === currentRound) || rounds[rounds.length - 1];
   html += `<div class="card"><div class="card-title">⚔️ 第 ${rd?.round || currentRound} 轮对阵 / 共 ${totalRounds} 轮
     <span class="badge badge-info" style="margin-left:auto;">${format === 'swiss_single' ? '瑞士+前4单败' : '瑞士轮'} · ${rule === 'anti' ? '反黑白棋' : '黑白棋'}</span></div>`;
@@ -141,9 +187,9 @@ function render(state){
   }
   html += `</div>`;
 
-  if(state.standings && state.standings.length > 0){
+  if(standings.length > 0){
     html += `<div class="card"><div class="card-title">🏆 当前排名</div><table><thead><tr><th>排名</th><th>选手</th><th>账号名</th><th>场分</th><th>小分</th></tr></thead><tbody>`;
-    state.standings.forEach((p, idx) => { html += `<tr><td class="rank">${idx+1}</td><td><strong>${p.name}</strong></td><td>@${p.account}</td><td class="points">${p.points}</td><td class="game-points">${p.gamePoints}</td></tr>`; });
+    standings.forEach((p, idx) => { html += `<tr><td class="rank">${idx+1}</td><td><strong>${p.name}</strong></td><td>@${p.account}</td><td class="points">${p.points}</td><td class="game-points">${p.gamePoints}</td></tr>`; });
     html += `</tbody></table></div>`;
   }
 
@@ -156,7 +202,77 @@ function render(state){
     if(playoffData.thirdPlace){ html += `<div class="champion" style="border-color:#94a3b8;background:#f1f5f9;margin-top:.5rem;"><div class="title" style="color:#475569;">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace)}</div></div>`; }
     html += `</div></div>`;
   }
+
+  html += renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled);
   appEl.innerHTML = html;
+}
+
+function renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled){
+  if(!standings || standings.length === 0) return '';
+  const ranked = [...standings].map((p, idx) => ({ ...p, swissRank: idx + 1 }));
+  let finalRanked = ranked;
+  if(playoffEnabled && playoffStage === 'done'){
+    const champ = playoffData.champion;
+    const runner = playoffData.final ? (playoffData.final.winner === playoffData.final.p1 ? playoffData.final.p2 : playoffData.final.p1) : null;
+    const third = playoffData.thirdPlace;
+    const fourth = playoffData.third ? (playoffData.third.winner === playoffData.third.p1 ? playoffData.third.p2 : playoffData.third.p1) : null;
+    const map = new Map();
+    if(champ) map.set(champ, { finalRank: 1, playoffInfo: '🏆 冠军' });
+    if(runner) map.set(runner, { finalRank: 2, playoffInfo: '🥈 亚军' });
+    if(third) map.set(third, { finalRank: 3, playoffInfo: '🥉 季军' });
+    if(fourth) map.set(fourth, { finalRank: 4, playoffInfo: '第4名（殿军）' });
+    const others = ranked.filter(p => !map.has(p.id));
+    others.forEach((p, idx) => { map.set(p.id, { finalRank: 5 + idx, playoffInfo: '\\' }); });
+    finalRanked = ranked.map(p => ({ ...p, finalRank: map.get(p.id)?.finalRank || p.swissRank, playoffInfo: map.get(p.id)?.playoffInfo || '\\' })).sort((a,b) => a.finalRank - b.finalRank);
+  } else {
+    finalRanked = ranked.map(p => ({ ...p, finalRank: p.swissRank, playoffInfo: '\\' }));
+  }
+
+  let html = `<div class="card"><div class="card-title">📋 瑞士轮每轮对手及积分明细</div>`;
+  html += `<div style="overflow-x:auto"><table class="swiss-detail-table"><thead><tr>`;
+  html += `<th>最终排名</th><th>瑞士轮名次</th><th>选手</th>`;
+  for(let r = 1; r <= totalRounds; r++) html += `<th>第${r}轮</th>`;
+  html += `<th>总场分</th><th>总小分</th><th>淘汰赛</th></tr></thead><tbody>`;
+
+  finalRanked.forEach(p => {
+    let playoffInfo = p.playoffInfo || '\\';
+    if(playoffEnabled && playoffStage === 'done'){
+      if(p.id === playoffData.champion){ const f = playoffData.final; playoffInfo = `🏆 冠军（决赛 ${f.score1}-${f.score2}）`; }
+      else if(playoffData.final && ((p.id === playoffData.final.p1 && playoffData.final.winner !== p.id) || (p.id === playoffData.final.p2 && playoffData.final.winner !== p.id))){ const f = playoffData.final; playoffInfo = `🥈 亚军（决赛 ${f.score1}-${f.score2}）`; }
+      else if(p.id === playoffData.thirdPlace){ const t = playoffData.third; playoffInfo = `🥉 季军（季军赛 ${t.score1}-${t.score2}）`; }
+      else if(playoffData.third && ((p.id === playoffData.third.p1 && playoffData.third.winner !== p.id) || (p.id === playoffData.third.p2 && playoffData.third.winner !== p.id))){ const t = playoffData.third; playoffInfo = `第4名（季军赛 ${t.score1}-${t.score2}）`; }
+    }
+    html += `<tr><td class="final-rank-cell">${p.finalRank}</td><td class="rank-cell">${p.swissRank}</td><td><strong>${p.account ? `${p.name} (@${p.account})` : p.name}</strong></td>`;
+    for(let r = 1; r <= totalRounds; r++){
+      const rd = rounds.find(x => x.round === r);
+      if(!rd){ html += '<td>—</td>'; continue; }
+      let oppName = '—'; let resultHtml = '';
+      if(rd.bye === p.id){ oppName = '轮空'; resultHtml = '<span class="result-bye">胜 (bye) +1/+' + (rule === 'anti' ? '31' : '33') + '</span>'; }
+      else {
+        for(const [blackId, whiteId] of rd.pairings){
+          if(blackId === p.id || whiteId === p.id){
+            const oppId = (blackId === p.id) ? whiteId : blackId;
+            oppName = getPlayerDisplay(oppId);
+            const idx = rd.pairings.findIndex(pair => (pair[0] === blackId && pair[1] === whiteId));
+            const score = rd.scores[idx]; if(!score){ resultHtml = '未赛'; break; }
+            let bs = parseFloat(score[0]); let ws = parseFloat(score[1]); if(isNaN(bs)) bs = 0; if(isNaN(ws)) ws = 0;
+            const myScore = (blackId === p.id) ? bs : ws; const oppScore = (blackId === p.id) ? ws : bs;
+            const myColor = (blackId === p.id) ? '黑' : '白';
+            let win = false, draw = false;
+            if(rule === 'anti'){ win = myScore < oppScore; draw = myScore === oppScore; } else { win = myScore > oppScore; draw = myScore === oppScore; }
+            if(draw) resultHtml = `<span class="result-draw">平 (${myColor} ${myScore}-${oppScore})</span>`;
+            else if(win) resultHtml = `<span class="result-win">胜 (${myColor} ${myScore}-${oppScore})</span>`;
+            else resultHtml = `<span class="result-loss">负 (${myColor} ${myScore}-${oppScore})</span>`;
+            break;
+          }
+        }
+      }
+      html += `<td>${oppName} ${resultHtml}</td>`;
+    }
+    html += `<td>${p.points}</td><td>${p.gamePoints}</td><td class="playoff-cell">${playoffInfo}</td></tr>`;
+  });
+  html += `</tbody></table></div></div>`;
+  return html;
 }
 
 function renderMatchCard(label, m){

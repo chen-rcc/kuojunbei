@@ -94,19 +94,12 @@
   .app-header-bar h1 span{background:var(--brand);color:#fff;font-size:.95rem;font-weight:500;padding:.25rem .9rem;border-radius:40px}
 
   .user-bar{display:flex;align-items:center;gap:.6rem;background:var(--card-soft);padding:.35rem .7rem .35rem .4rem;border-radius:40px;font-size:.85rem;color:var(--text);border:1px solid var(--line)}
-  .user-bar .avatar{
-    width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;
-    overflow:hidden;flex-shrink:0;
-  }
+  .user-bar .avatar{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;overflow:hidden;flex-shrink:0}
   .user-bar .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   .user-bar .user-meta{display:flex;flex-direction:column;line-height:1.15}
   .user-bar .user-name{font-weight:700;font-size:.82rem}
   .user-bar .user-role{font-size:.65rem;color:var(--muted)}
-  .user-bar .edit-profile-btn{
-    background:var(--btn-bg);border:1px solid var(--btn-border);padding:.3rem .7rem;
-    border-radius:40px;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text);
-  }
+  .user-bar .edit-profile-btn{background:var(--btn-bg);border:1px solid var(--btn-border);padding:.3rem .7rem;border-radius:40px;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--text)}
   .user-bar .edit-profile-btn:hover{background:var(--btn-hover)}
   .logout-btn{background:var(--btn-bg);border:1px solid var(--btn-border);padding:.35rem .8rem;border-radius:40px;font-size:.78rem;font-weight:500;cursor:pointer;color:var(--muted)}
   .logout-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
@@ -222,19 +215,17 @@
   .modal-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.4rem}
 
   .profile-avatar-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
-  .profile-avatar-preview{
-    width:72px;height:72px;border-radius:50%;overflow:hidden;
-    background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;
-    font-size:1.6rem;font-weight:800;flex-shrink:0;border:2px solid var(--line);
-  }
+  .profile-avatar-preview{width:72px;height:72px;border-radius:50%;overflow:hidden;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;flex-shrink:0;border:2px solid var(--line)}
   .profile-avatar-preview img{width:100%;height:100%;object-fit:cover;display:block}
-  .profile-file-btn{
-    display:inline-flex;align-items:center;gap:.4rem;
-    background:var(--btn-bg);border:1px solid var(--btn-border);padding:.45rem .9rem;
-    border-radius:40px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--text);
-  }
+  .profile-file-btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--btn-bg);border:1px solid var(--btn-border);padding:.45rem .9rem;border-radius:40px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--text)}
   .profile-file-btn:hover{background:var(--btn-hover)}
   .profile-file-input{display:none}
+
+  .perm-list{display:flex;flex-direction:column;gap:.5rem;margin:1rem 0}
+  .perm-item{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:var(--card-soft);border:1px solid var(--line);padding:.55rem .8rem;border-radius:12px;font-size:.85rem}
+  .perm-item label{display:flex;align-items:center;gap:.5rem;cursor:pointer;color:var(--text)}
+  .perm-item .perm-account{font-weight:700}
+  .perm-item .perm-name{color:var(--muted);font-size:.78rem}
 
   .tiebreak-options{display:flex;flex-wrap:wrap;gap:.4rem}
   .tiebreak-options button{background:var(--btn-bg);border:1.5px solid var(--btn-border);padding:.5rem .9rem;border-radius:14px;font-weight:600;font-size:.85rem}
@@ -247,6 +238,8 @@
   .color-choice-btn.black-choice:hover{background:#1e293b;color:#fff}
   .color-choice-btn.white-choice{border-color:#94a3b8;color:var(--muted)}
   .color-choice-btn.white-choice:hover{background:var(--btn-hover)}
+
+  .readonly-tip{font-size:.8rem;color:var(--badge-warning-text);background:var(--badge-warning-bg);padding:.5rem .8rem;border-radius:10px;margin-bottom:1rem}
 
   @media(max-width:750px){
     .player-inputs{grid-template-columns:1fr}
@@ -265,7 +258,6 @@
   <button data-theme="dark">深色</button>
 </div>
 
-<!-- 登录页：不显示邮箱 -->
 <div class="login-wrapper" id="loginPage">
   <h1>🏆 “扩军杯”编排系统 <span>管理员登录</span></h1>
   <div class="login-sub">请输入管理员账号和密码</div>
@@ -284,7 +276,6 @@
   </div>
 </div>
 
-<!-- 后台主界面 -->
 <div id="appContainer">
   <div class="app-header-bar">
     <h1>🏆 “扩军杯”编排系统 <span>后台</span></h1>
@@ -299,7 +290,7 @@
     </div>
   </div>
 
-  <div class="subhead">多届赛事 · 报名开关 · 赛前可改赛制 · 删除当前届 · 瑞士 / 瑞士+前4单败 · 反黑白棋 / 黑白棋</div>
+  <div class="subhead">多届赛事 · 创建者标记 · 编辑权限 · 报名开关 · 赛前可改赛制 · 删除当前届</div>
 
   <div class="setup-panel" id="editionPanel">
     <h2>🏆 赛事届次</h2>
@@ -310,9 +301,11 @@
       <button id="refreshTournamentsBtn">🔄 刷新届次</button>
       <button id="newTournamentBtn" class="primary">＋ 新建一届</button>
       <button id="toggleRegBtn" class="warning">⏸ 关闭报名</button>
+      <button id="permBtn" class="primary">👥 编辑权限</button>
       <button id="deleteTournamentBtn" class="danger">🗑 删除当前届</button>
     </div>
     <div id="editionInfo" style="font-size:.85rem;color:var(--muted);"></div>
+    <div id="readonlyTip" class="readonly-tip" style="display:none;">当前管理员没有该届比赛的编辑权限，仅可查看。</div>
 
     <div id="editSettingsRow" style="margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;">
       <label style="font-size:.85rem;color:var(--muted);">编辑当前届（报名截止前可用）：
@@ -433,14 +426,26 @@ window.dispatchEvent(new Event('supabase-ready'));
   themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
   setTheme(localStorage.getItem(THEME_KEY) || 'light');
 
-  // ==================== 管理员账号 → Auth 邮箱映射 ====================
-  // 界面只展示管理员账号，内部映射到 Supabase Auth 邮箱，不在页面暴露邮箱。
+  // ==================== 管理员账号 ====================
   const ADMIN_ACCOUNT_MAP = {
     'chen-rcc': 'chenrcc@126.com'
   };
+  const KNOWN_ADMINS = [
+    { account: 'chen-rcc', name: '主管理员' }
+  ];
+
   function resolveAdminEmail(account){
     const key = (account || '').trim().toLowerCase();
     return ADMIN_ACCOUNT_MAP[key] || null;
+  }
+
+  function getCurrentAdminAccount(){
+    if(!currentUser) return '';
+    const meta = currentUser.user_metadata || {};
+    if(meta.display_name) return meta.display_name;
+    const email = currentUser.email || '';
+    const found = Object.entries(ADMIN_ACCOUNT_MAP).find(([, em]) => em === email);
+    return found ? found[0] : email.split('@')[0];
   }
 
   // ==================== 全局状态 ====================
@@ -471,7 +476,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   function fmtLabel(f){ return f === 'swiss_single' ? '瑞士+前4单败' : '瑞士轮'; }
   function ruleLabel(r){ return r === 'anti' ? '反黑白棋' : '黑白棋'; }
 
-  // ==================== 用户资料显示 ====================
+  // ==================== 用户资料 ====================
   function getUserProfile(user){
     const meta = user?.user_metadata || {};
     const displayName = meta.display_name || meta.name || '管理员';
@@ -482,30 +487,19 @@ window.dispatchEvent(new Event('supabase-ready'));
   function renderUserBar(){
     const avatarEl = document.getElementById('userAvatar');
     const nameEl = document.getElementById('userNameDisplay');
-    if(!currentUser){
-      avatarEl.textContent = 'C';
-      nameEl.textContent = '管理员';
-      return;
-    }
+    if(!currentUser){ avatarEl.textContent = 'C'; nameEl.textContent = '管理员'; return; }
     const { displayName, avatarUrl } = getUserProfile(currentUser);
-    if(avatarUrl){
-      avatarEl.innerHTML = `<img src="${avatarUrl}" alt="avatar">`;
-    } else {
-      avatarEl.textContent = displayName.charAt(0).toUpperCase();
-    }
+    if(avatarUrl) avatarEl.innerHTML = `<img src="${avatarUrl}" alt="avatar">`;
+    else avatarEl.textContent = displayName.charAt(0).toUpperCase();
     nameEl.textContent = displayName;
   }
 
-  // ==================== 登录 / 登出 ====================
+  // ==================== 登录 ====================
   async function checkSession(){
     if(!sb()){ setTimeout(checkSession, 300); return; }
     const { data: { session } } = await sb().auth.getSession();
-    if(session && session.user){
-      currentUser = session.user;
-      showApp();
-    } else {
-      showLoginPage();
-    }
+    if(session && session.user){ currentUser = session.user; showApp(); }
+    else { showLoginPage(); }
   }
 
   async function login(){
@@ -514,10 +508,8 @@ window.dispatchEvent(new Event('supabase-ready'));
     const errEl = document.getElementById('loginError');
     if(!account || !password){ errEl.textContent = '请输入管理员账号和密码'; return; }
     if(!sb()){ errEl.textContent = 'Supabase 尚未初始化'; return; }
-
     const email = resolveAdminEmail(account);
     if(!email){ errEl.textContent = '管理员账号或密码错误'; return; }
-
     errEl.textContent = '';
     const { data, error } = await sb().auth.signInWithPassword({ email, password });
     if(error){ errEl.textContent = '管理员账号或密码错误'; return; }
@@ -553,7 +545,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     else setTimeout(() => { if(sb()) loadTournaments(); }, 500);
   }
 
-  // ==================== 编辑资料（头像 + 名字） ====================
+  // ==================== 资料编辑 ====================
   function openProfileModal(){
     if(!currentUser) return;
     const { displayName, avatarUrl } = getUserProfile(currentUser);
@@ -587,52 +579,33 @@ window.dispatchEvent(new Event('supabase-ready'));
         </div>
       </div>
     `;
-
     let pendingAvatarDataUrl = avatarUrl || '';
-
     document.getElementById('profileAvatarInput').addEventListener('change', async function(){
-      const file = this.files && this.files[0];
-      if(!file) return;
+      const file = this.files && this.files[0]; if(!file) return;
       try {
         const dataUrl = await compressImageToDataUrl(file, 160);
         pendingAvatarDataUrl = dataUrl;
         document.getElementById('profileAvatarPreview').innerHTML = `<img src="${dataUrl}" alt="avatar">`;
-      } catch(e){
-        document.getElementById('profileError').textContent = '图片处理失败：' + e.message;
-      }
+      } catch(e){ document.getElementById('profileError').textContent = '图片处理失败：' + e.message; }
     });
-
     document.getElementById('profileCancelBtn').addEventListener('click', closeProfileModal);
     document.getElementById('profileOverlay').addEventListener('click', function(e){ if(e.target === this) closeProfileModal(); });
-
     document.getElementById('profileSaveBtn').addEventListener('click', async () => {
       const newName = document.getElementById('profileDisplayName').value.trim();
       const errEl = document.getElementById('profileError');
       if(!newName){ errEl.textContent = '请填写显示名'; return; }
       errEl.textContent = '';
-
       const btn = document.getElementById('profileSaveBtn');
       btn.disabled = true; btn.textContent = '保存中…';
-
-      const updateData = {
-        display_name: newName,
-        avatar_url: pendingAvatarDataUrl || ''
-      };
-
+      const updateData = { display_name: newName, avatar_url: pendingAvatarDataUrl || '' };
       const { data, error } = await sb().auth.updateUser({ data: updateData });
       btn.disabled = false; btn.textContent = '保存';
-
       if(error){ errEl.textContent = '保存失败：' + error.message; return; }
       currentUser = data.user || currentUser;
-      renderUserBar();
-      closeProfileModal();
+      renderUserBar(); closeProfileModal();
     });
   }
-
-  function closeProfileModal(){
-    document.getElementById('modalRoot').innerHTML = '';
-  }
-
+  function closeProfileModal(){ document.getElementById('modalRoot').innerHTML = ''; }
   function compressImageToDataUrl(file, maxSize = 160){
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -644,10 +617,8 @@ window.dispatchEvent(new Event('supabase-ready'));
           let w = img.width, h = img.height;
           if(w > h){ if(w > maxSize){ h = Math.round(h * maxSize / w); w = maxSize; } }
           else { if(h > maxSize){ w = Math.round(w * maxSize / h); h = maxSize; } }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
+          const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
           resolve(canvas.toDataURL('image/jpeg', 0.82));
         };
         img.src = reader.result;
@@ -655,6 +626,82 @@ window.dispatchEvent(new Event('supabase-ready'));
       reader.readAsDataURL(file);
     });
   }
+
+  // ==================== 权限 ====================
+  function canEditTournament(t){
+    if(!t) return false;
+    if(!currentUser) return false;
+    const me = getCurrentAdminAccount();
+    if(t.created_by && t.created_by === me) return true;
+    const editable = Array.isArray(t.editable_by) ? t.editable_by : [];
+    return editable.includes(me);
+  }
+
+  function isCreator(t){
+    if(!t || !currentUser) return false;
+    return t.created_by && t.created_by === getCurrentAdminAccount();
+  }
+
+  function updatePermUI(){
+    const tip = document.getElementById('readonlyTip');
+    const permBtn = document.getElementById('permBtn');
+    const canEdit = canEditTournament(currentTournament);
+    if(!currentTournament){
+      tip.style.display = 'none'; permBtn.disabled = true;
+      return;
+    }
+    tip.style.display = canEdit ? 'none' : 'block';
+    permBtn.disabled = !canEdit;
+  }
+
+  function openPermissionModal(){
+    if(!currentTournament || !canEditTournament(currentTournament)) return;
+    const editable = Array.isArray(currentTournament.editable_by) ? currentTournament.editable_by : [];
+    const accounts = new Set([...KNOWN_ADMINS.map(a => a.account), currentTournament.created_by, ...editable].filter(Boolean));
+    const list = Array.from(accounts);
+    const root = document.getElementById('modalRoot');
+    let html = `<div class="modal-overlay" id="permOverlay"><div class="modal-box">
+      <h3>👥 编辑权限</h3>
+      <p>勾选可以编辑当前届「${currentTournament.edition || ''} ${currentTournament.name}」的管理员。</p>
+      <div class="perm-list">`;
+    list.forEach(acc => {
+      const adminMeta = KNOWN_ADMINS.find(a => a.account === acc);
+      const name = adminMeta?.name || acc;
+      const checked = (currentTournament.created_by === acc) || editable.includes(acc);
+      const disabled = currentTournament.created_by === acc ? 'disabled' : '';
+      html += `<div class="perm-item">
+        <label><input type="checkbox" class="perm-checkbox" value="${acc}" ${checked ? 'checked' : ''} ${disabled}>
+        <span><span class="perm-account">${acc}</span> <span class="perm-name">${name}</span></span></label>
+        ${currentTournament.created_by === acc ? '<span class="badge-info">创建者</span>' : ''}
+      </div>`;
+    });
+    html += `</div>
+      <div class="login-error" id="permError"></div>
+      <div class="modal-actions">
+        <button id="permCancelBtn">取消</button>
+        <button class="primary" id="permSaveBtn">保存权限</button>
+      </div></div></div>`;
+    root.innerHTML = html;
+    document.getElementById('permCancelBtn').addEventListener('click', closePermModal);
+    document.getElementById('permOverlay').addEventListener('click', function(e){ if(e.target === this) closePermModal(); });
+    document.getElementById('permSaveBtn').addEventListener('click', async () => {
+      const checks = document.querySelectorAll('.perm-checkbox:checked');
+      const selected = Array.from(checks).map(c => c.value);
+      if(currentTournament.created_by && !selected.includes(currentTournament.created_by)){
+        selected.push(currentTournament.created_by);
+      }
+      const { error } = await sb().from('tournaments')
+        .update({ editable_by: selected }).eq('id', currentTournament.id);
+      if(error){ document.getElementById('permError').textContent = '保存失败：' + error.message; return; }
+      currentTournament.editable_by = selected;
+      closePermModal();
+      await loadTournaments();
+      updatePermUI();
+      updateEditSettingsUI();
+      alert('✅ 编辑权限已保存');
+    });
+  }
+  function closePermModal(){ document.getElementById('modalRoot').innerHTML = ''; }
 
   // ==================== 届次管理 ====================
   async function loadTournaments(){
@@ -671,7 +718,8 @@ window.dispatchEvent(new Event('supabase-ready'));
       allTournaments.forEach(t => {
         const opt = document.createElement('option');
         opt.value = t.id;
-        opt.textContent = `${t.edition || ''} ${t.name}（${fmtLabel(t.format)} / ${ruleLabel(t.rule)}）${t.status === 'finished' ? ' · 已结束' : ''}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}`;
+        const creator = t.created_by ? ` · 创建者 ${t.created_by}` : '';
+        opt.textContent = `${t.edition || ''} ${t.name}（${fmtLabel(t.format)} / ${ruleLabel(t.rule)}）${creator}${t.status === 'finished' ? ' · 已结束' : ''}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}`;
         sel.appendChild(opt);
       });
       if(currentTournament && allTournaments.some(x => x.id === currentTournament.id)){
@@ -682,9 +730,7 @@ window.dispatchEvent(new Event('supabase-ready'));
         await loadTournamentById(currentTournament.id);
       }
     }
-    updateEditionInfo();
-    updateToggleRegButton();
-    updateEditSettingsUI();
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updatePermUI();
   }
 
   function updateEditionInfo(){
@@ -693,13 +739,16 @@ window.dispatchEvent(new Event('supabase-ready'));
     const regBadge = currentTournament.registration_open
       ? '<span class="badge-success">报名开放</span>'
       : '<span class="badge-danger">报名截止</span>';
-    el.innerHTML = `当前届：<strong>${currentTournament.edition || ''} ${currentTournament.name}</strong> · 赛制：${fmtLabel(currentTournament.format)} · 规则：${ruleLabel(currentTournament.rule)} · 瑞士轮数：${currentTournament.swiss_rounds} · 状态：${currentTournament.status} ${regBadge}`;
+    const creator = currentTournament.created_by || '未知';
+    const editable = Array.isArray(currentTournament.editable_by) ? currentTournament.editable_by : [];
+    el.innerHTML = `当前届：<strong>${currentTournament.edition || ''} ${currentTournament.name}</strong> · 赛制：${fmtLabel(currentTournament.format)} · 规则：${ruleLabel(currentTournament.rule)} · 瑞士轮数：${currentTournament.swiss_rounds} · 创建者：${creator} · 可编辑：${editable.join(', ') || '仅创建者'} · 状态：${currentTournament.status} ${regBadge}`;
   }
 
   function updateToggleRegButton(){
     const btn = document.getElementById('toggleRegBtn');
     if(!btn) return;
-    if(!currentTournament){ btn.disabled = true; btn.textContent = '⏸ 关闭报名'; return; }
+    const canEdit = canEditTournament(currentTournament);
+    if(!currentTournament || !canEdit){ btn.disabled = true; return; }
     btn.disabled = false;
     btn.textContent = currentTournament.registration_open ? '⏸ 关闭报名（截止）' : '▶ 开放报名';
     btn.className = currentTournament.registration_open ? 'warning' : 'success';
@@ -711,18 +760,20 @@ window.dispatchEvent(new Event('supabase-ready'));
     if(!currentTournament){ if(row) row.style.display = 'none'; return; }
     if(row) row.style.display = 'flex';
 
-    const canEdit = !!currentTournament.registration_open && !tournamentStarted;
+    const canEditPerm = canEditTournament(currentTournament);
+    const canEdit = canEditPerm && !!currentTournament.registration_open && !tournamentStarted;
+
     document.getElementById('editFormat').value = currentTournament.format;
     document.getElementById('editRule').value = currentTournament.rule;
     document.getElementById('editSwissRounds').value = currentTournament.swiss_rounds;
 
     ['editFormat','editRule','editSwissRounds','saveSettingsBtn'].forEach(id => {
-      const el = document.getElementById(id);
-      if(el) el.disabled = !canEdit;
+      const el = document.getElementById(id); if(el) el.disabled = !canEdit;
     });
 
     if(hint){
-      if(tournamentStarted) hint.textContent = '比赛已开始，无法修改赛制。';
+      if(!canEditPerm) hint.textContent = '当前管理员没有编辑权限。';
+      else if(tournamentStarted) hint.textContent = '比赛已开始，无法修改赛制。';
       else if(!currentTournament.registration_open) hint.textContent = '报名已截止，赛制已锁定；如需修改请先开放报名。';
       else hint.textContent = '报名截止前可修改赛制、规则和瑞士轮数。';
     }
@@ -730,6 +781,7 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   async function saveSettings(){
     if(!sb() || !currentTournament) return;
+    if(!canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     if(!currentTournament.registration_open){ alert('报名已截止，赛制已锁定。'); return; }
     if(tournamentStarted){ alert('比赛已开始，无法修改赛制。'); return; }
 
@@ -740,12 +792,9 @@ window.dispatchEvent(new Event('supabase-ready'));
     const { error } = await sb().from('tournaments').update({
       format: newFormat, rule: newRule, swiss_rounds: newRounds
     }).eq('id', currentTournament.id);
-
     if(error){ alert('保存失败：' + error.message); return; }
 
-    currentTournament.format = newFormat;
-    currentTournament.rule = newRule;
-    currentTournament.swiss_rounds = newRounds;
+    currentTournament.format = newFormat; currentTournament.rule = newRule; currentTournament.swiss_rounds = newRounds;
     format = newFormat; rule = newRule; TOTAL_ROUNDS = newRounds;
     BYE_GAME_POINTS = (rule === 'anti') ? 31 : 33;
 
@@ -756,11 +805,11 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   async function toggleRegistration(){
     if(!sb() || !currentTournament) return;
+    if(!canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     if(tournamentStarted){ alert('比赛已开始，无法切换报名状态。'); return; }
     const newVal = !currentTournament.registration_open;
     const { error } = await sb().from('tournaments')
-      .update({ registration_open: newVal })
-      .eq('id', currentTournament.id);
+      .update({ registration_open: newVal }).eq('id', currentTournament.id);
     if(error){ alert('操作失败：' + error.message); return; }
     currentTournament.registration_open = newVal;
     await loadTournaments();
@@ -770,26 +819,22 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   async function deleteCurrentTournament(){
     if(!sb() || !currentTournament) return;
+    if(!canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     const name = `${currentTournament.edition || ''} ${currentTournament.name}`;
     if(!confirm(`确定删除当前届「${name}」吗？\n\n会同时删除该届的报名、轮次同步数据和历史结果，且无法恢复！`)) return;
     const check = prompt('请输入 DELETE 确认删除');
     if(check !== 'DELETE'){ alert('已取消删除'); return; }
-
     const { error } = await sb().from('tournaments').delete().eq('id', currentTournament.id);
     if(error){ alert('删除失败：' + error.message); return; }
-
-    currentTournament = null;
-    tournamentStarted = false;
-    await loadTournaments();
-    resetTournamentState(true);
-    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI();
+    currentTournament = null; tournamentStarted = false;
+    await loadTournaments(); resetTournamentState(true);
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updatePermUI();
     alert('🗑 已删除该届比赛');
   }
 
   async function loadTournamentById(id){
     if(!sb()) return;
-    const t = allTournaments.find(x => x.id === id);
-    if(!t) return;
+    const t = allTournaments.find(x => x.id === id); if(!t) return;
     currentTournament = t;
     format = t.format; rule = t.rule; TOTAL_ROUNDS = t.swiss_rounds;
     BYE_GAME_POINTS = (rule === 'anti') ? 31 : 33;
@@ -800,7 +845,7 @@ window.dispatchEvent(new Event('supabase-ready'));
 
     if(roundsData && roundsData.length > 0){ restoreState(roundsData[roundsData.length - 1].data); }
     else { resetTournamentState(true); }
-    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updateRuleHint();
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updatePermUI(); updateRuleHint();
     render();
   }
 
@@ -810,8 +855,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     rounds = state.rounds || [];
     currentRound = state.currentRound || 1;
     TOTAL_ROUNDS = state.totalRounds || TOTAL_ROUNDS;
-    format = state.format || format;
-    rule = state.rule || rule;
+    format = state.format || format; rule = state.rule || rule;
     playoffEnabled = !!state.playoffEnabled;
     playoffStage = state.playoffStage || 'none';
     playoffData = state.playoffData || { semis:[], final:null, third:null, champion:null, thirdPlace:null };
@@ -825,8 +869,7 @@ window.dispatchEvent(new Event('supabase-ready'));
         PLAYERS.forEach(p => { while(pointsHistory[p.id].length < rd.round){ pointsHistory[p.id].push(0); gamePointsHistory[p.id].push(0); } });
         rd.pairings.forEach(([blackId, whiteId], idx) => {
           const score = rd.scores[idx]; if(!score) return;
-          let b = parseFloat(score[0]); let w = parseFloat(score[1]);
-          if(isNaN(b)) b = 0; if(isNaN(w)) w = 0;
+          let b = parseFloat(score[0]); let w = parseFloat(score[1]); if(isNaN(b)) b = 0; if(isNaN(w)) w = 0;
           gamePointsHistory[blackId][rd.round-1] = b; gamePointsHistory[whiteId][rd.round-1] = w;
           if(rule === 'anti'){
             if(b < w){ pointsHistory[blackId][rd.round-1]=1; pointsHistory[whiteId][rd.round-1]=0; }
@@ -861,9 +904,12 @@ window.dispatchEvent(new Event('supabase-ready'));
     const rl = document.getElementById('tRule').value;
     const swissR = parseInt(document.getElementById('tSwissRounds').value) || 3;
     const regOpen = document.getElementById('tRegOpen').checked;
+    const creator = getCurrentAdminAccount();
 
     const { data, error } = await sb().from('tournaments').insert({
-      name, edition, format: fmt, rule: rl, swiss_rounds: swissR, status: 'draft', registration_open: regOpen
+      name, edition, format: fmt, rule: rl, swiss_rounds: swissR,
+      status: 'draft', registration_open: regOpen,
+      created_by: creator, editable_by: [creator]
     }).select().single();
     if(error){ alert('创建失败：' + error.message); return; }
 
@@ -873,12 +919,13 @@ window.dispatchEvent(new Event('supabase-ready'));
     await loadTournaments();
     document.getElementById('tournamentSelect').value = data.id;
     resetTournamentState(true);
-    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updateRuleHint();
+    updateEditionInfo(); updateToggleRegButton(); updateEditSettingsUI(); updatePermUI(); updateRuleHint();
     alert('✅ 已创建：' + name);
   }
 
   async function importRegistrations(){
     if(!sb() || !currentTournament){ alert('请先选择或创建一届比赛'); return; }
+    if(!canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     const { data, error } = await sb().from('registrations')
       .select('account,name').eq('tournament_id', currentTournament.id)
       .order('created_at', { ascending: true });
@@ -896,7 +943,6 @@ window.dispatchEvent(new Event('supabase-ready'));
   function getTotalPoints(id){ return (pointsHistory[id]||[]).reduce((s,v)=>s+(v||0),0); }
   function getTotalGamePoints(id){ return (gamePointsHistory[id]||[]).reduce((s,v)=>s+(v||0),0); }
 
-  // ==================== 选手录入 ====================
   function renderPlayerInputs(){
     const c = document.getElementById('playerInputsContainer'); if(!c) return;
     c.innerHTML = '';
@@ -930,6 +976,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   }
 
   function addPlayer(){
+    if(currentTournament && !canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     PLAYERS.push({ id: 'temp_'+Date.now()+'_'+PLAYERS.length, account:'', name:'' });
     renderPlayerInputs();
     const c = document.getElementById('playerInputsContainer');
@@ -937,13 +984,10 @@ window.dispatchEvent(new Event('supabase-ready'));
     if(last){ const n = last.querySelector('.name-input'); if(n) n.focus(); }
   }
 
-  // ==================== 开始比赛 ====================
   function startTournament(){
     if(!currentTournament){ alert('请先创建或选择一届比赛！'); return; }
-    if(currentTournament.registration_open){
-      alert('请先点击“关闭报名（截止）”，报名截止后才能开始比赛。');
-      return;
-    }
+    if(!canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
+    if(currentTournament.registration_open){ alert('请先点击“关闭报名（截止）”，报名截止后才能开始比赛。'); return; }
     const valid = PLAYERS.filter(p => (p.name||'').trim() !== '');
     const min = (format === 'swiss_single') ? 4 : 2;
     if(valid.length < min){ alert(`至少需要 ${min} 名有效选手！`); return; }
@@ -998,8 +1042,7 @@ window.dispatchEvent(new Event('supabase-ready'));
       return a.account.localeCompare(b.account);
     });
 
-    let byeId = null;
-    let available = [...scored];
+    let byeId = null; let available = [...scored];
     if(available.length % 2 === 1){
       if(roundNum === 1){
         const ri = Math.floor(Math.random() * available.length);
@@ -1047,6 +1090,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   }
 
   function updateScore(roundNum, pairIndex, blackScore, whiteScore){
+    if(currentTournament && !canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     const rd = rounds.find(r => r.round === roundNum); if(!rd) return;
     rd.scores[pairIndex] = [blackScore, whiteScore];
     recalcRoundPoints(rd); renderStandings(); debounceSync();
@@ -1092,6 +1136,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   }
 
   function completeCurrentRound(){
+    if(currentTournament && !canEditTournament(currentTournament)){ alert('没有编辑权限。'); return false; }
     const rd = rounds.find(r => r.round === currentRound); if(!rd) return false;
     let allFilled = true;
     rd.pairings.forEach((_, idx) => {
@@ -1223,6 +1268,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   }
 
   function openColorPicker(matchType, index){
+    if(currentTournament && !canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     const info = getMatchSeedOrder(matchType, index); if(!info) return;
     const highName = getPlayerDisplay(info.highId); const lowName = getPlayerDisplay(info.lowId);
     const root = document.getElementById('modalRoot');
@@ -1247,6 +1293,7 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   let activeTiebreakGroup = null; let selectedOrder = [];
   function openTiebreakModal(groupKey){
+    if(currentTournament && !canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     const groups = getPendingTiebreakGroups(); const g = groups.find(x => x.key === groupKey); if(!g) return;
     activeTiebreakGroup = g; selectedOrder = []; renderTiebreakModal();
   }
@@ -1278,6 +1325,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   function closeTiebreakModal(){ activeTiebreakGroup = null; selectedOrder = []; document.getElementById('modalRoot').innerHTML = ''; }
 
   function updatePlayoffScore(matchType, index, s1, s2){
+    if(currentTournament && !canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     if(matchType === 'semi'){ const m = playoffData.semis[index]; m.score1 = s1; m.score2 = s2; m.pending = true; }
     else if(matchType === 'final'){ const m = playoffData.final; if(!m) return; m.score1 = s1; m.score2 = s2; m.pending = true; }
     else if(matchType === 'third'){ const m = playoffData.third; if(!m) return; m.score1 = s1; m.score2 = s2; m.pending = true; }
@@ -1285,6 +1333,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   }
 
   function confirmPlayoffMatch(matchType, index){
+    if(currentTournament && !canEditTournament(currentTournament)){ alert('没有编辑权限。'); return; }
     if(matchType === 'semi'){
       const m = playoffData.semis[index]; const s1 = m.score1, s2 = m.score2;
       const both = (s1 !== null && s1 !== '' && !isNaN(s1)) && (s2 !== null && s2 !== '' && !isNaN(s2));
@@ -1326,6 +1375,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   function renderPlayoffs(){
     const c = document.getElementById('playoffContainer'); if(!c) return;
     if(playoffStage === 'none'){ c.innerHTML = ''; return; }
+    const canEdit = canEditTournament(currentTournament);
     let html = '<div class="bracket">';
     html += '<div class="bracket-round">';
     playoffData.semis.forEach((m, idx) => {
@@ -1334,21 +1384,16 @@ window.dispatchEvent(new Event('supabase-ready'));
       const bw = m.winner === blackId ? 'winner' : (m.winner ? 'loser' : '');
       const ww = m.winner === whiteId ? 'winner' : (m.winner ? 'loser' : '');
       const info = getMatchSeedOrder('semi', idx); const hasChoice = colorChoices[info.key]; const highName = getPlayerDisplay(info.highId);
+      const dis = (!canEdit || m.winner) ? 'disabled' : '';
       html += `
         <div class="bracket-match">
           <div class="match-label">半决赛 ${idx+1}</div>
-          <div class="bracket-player ${bw}">
-            <span>⬛ ${blackName}</span>
-            <input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="semi" data-idx="${idx}" data-side="1" value="${m.score1 !== null && m.score1 !== undefined ? m.score1 : ''}" placeholder="0" ${m.winner ? 'disabled' : ''}>
-          </div>
+          <div class="bracket-player ${bw}"><span>⬛ ${blackName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="semi" data-idx="${idx}" data-side="1" value="${m.score1 !== null && m.score1 !== undefined ? m.score1 : ''}" placeholder="0" ${dis}></div>
           <div class="bracket-vs">vs</div>
-          <div class="bracket-player ${ww}">
-            <span>⬜ ${whiteName}</span>
-            <input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="semi" data-idx="${idx}" data-side="2" value="${m.score2 !== null && m.score2 !== undefined ? m.score2 : ''}" placeholder="0" ${m.winner ? 'disabled' : ''}>
-          </div>
+          <div class="bracket-player ${ww}"><span>⬜ ${whiteName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="semi" data-idx="${idx}" data-side="2" value="${m.score2 !== null && m.score2 !== undefined ? m.score2 : ''}" placeholder="0" ${dis}></div>
           <div class="confirm-row">
-            <button class="primary confirm-playoff-btn" data-match="semi" data-idx="${idx}" ${m.winner ? 'disabled' : ''}>确定</button>
-            <button class="warning color-picker-btn" data-match="semi" data-idx="${idx}" ${m.winner ? 'disabled' : ''}>选色</button>
+            <button class="primary confirm-playoff-btn" data-match="semi" data-idx="${idx}" ${(!canEdit || m.winner) ? 'disabled' : ''}>确定</button>
+            <button class="warning color-picker-btn" data-match="semi" data-idx="${idx}" ${(!canEdit || m.winner) ? 'disabled' : ''}>选色</button>
           </div>
           <div class="color-picker-hint">${highName} 拥有选色权${hasChoice ? '（已选：' + (hasChoice === 'black' ? '执黑' : '执白') + '）' : ''}</div>
         </div>`;
@@ -1363,15 +1408,16 @@ window.dispatchEvent(new Event('supabase-ready'));
         const bw = t.winner === blackId ? 'winner' : (t.winner ? 'loser' : '');
         const ww = t.winner === whiteId ? 'winner' : (t.winner ? 'loser' : '');
         const info = getMatchSeedOrder('third', 0); const hasChoice = colorChoices[info.key]; const highName = getPlayerDisplay(info.highId);
+        const dis = (!canEdit || t.winner) ? 'disabled' : '';
         html += `
           <div class="bracket-match" style="border-color:#94a3b8;">
             <div class="match-label">🥉 季军赛（三四名决赛）</div>
-            <div class="bracket-player ${bw}"><span>⬛ ${blackName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="third" data-idx="0" data-side="1" value="${t.score1 !== null && t.score1 !== undefined ? t.score1 : ''}" placeholder="0" ${t.winner ? 'disabled' : ''}></div>
+            <div class="bracket-player ${bw}"><span>⬛ ${blackName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="third" data-idx="0" data-side="1" value="${t.score1 !== null && t.score1 !== undefined ? t.score1 : ''}" placeholder="0" ${dis}></div>
             <div class="bracket-vs">vs</div>
-            <div class="bracket-player ${ww}"><span>⬜ ${whiteName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="third" data-idx="0" data-side="2" value="${t.score2 !== null && t.score2 !== undefined ? t.score2 : ''}" placeholder="0" ${t.winner ? 'disabled' : ''}></div>
+            <div class="bracket-player ${ww}"><span>⬜ ${whiteName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="third" data-idx="0" data-side="2" value="${t.score2 !== null && t.score2 !== undefined ? t.score2 : ''}" placeholder="0" ${dis}></div>
             <div class="confirm-row">
-              <button class="primary confirm-playoff-btn" data-match="third" data-idx="0" ${t.winner ? 'disabled' : ''}>确定</button>
-              <button class="warning color-picker-btn" data-match="third" data-idx="0" ${t.winner ? 'disabled' : ''}>选色</button>
+              <button class="primary confirm-playoff-btn" data-match="third" data-idx="0" ${(!canEdit || t.winner) ? 'disabled' : ''}>确定</button>
+              <button class="warning color-picker-btn" data-match="third" data-idx="0" ${(!canEdit || t.winner) ? 'disabled' : ''}>选色</button>
             </div>
             <div class="color-picker-hint">${highName} 拥有选色权${hasChoice ? '（已选：' + (hasChoice === 'black' ? '执黑' : '执白') + '）' : ''}</div>
           </div>`;
@@ -1382,15 +1428,16 @@ window.dispatchEvent(new Event('supabase-ready'));
       const bw = f.winner === blackId ? 'winner' : (f.winner ? 'loser' : '');
       const ww = f.winner === whiteId ? 'winner' : (f.winner ? 'loser' : '');
       const info = getMatchSeedOrder('final', 0); const hasChoice = colorChoices[info.key]; const highName = getPlayerDisplay(info.highId);
+      const dis = (!canEdit || f.winner) ? 'disabled' : '';
       html += `
         <div class="bracket-match" style="border-color:#eab308;">
           <div class="match-label">🏆 决赛</div>
-          <div class="bracket-player ${bw}"><span>⬛ ${blackName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="final" data-idx="0" data-side="1" value="${f.score1 !== null && f.score1 !== undefined ? f.score1 : ''}" placeholder="0" ${f.winner ? 'disabled' : ''}></div>
+          <div class="bracket-player ${bw}"><span>⬛ ${blackName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="final" data-idx="0" data-side="1" value="${f.score1 !== null && f.score1 !== undefined ? f.score1 : ''}" placeholder="0" ${dis}></div>
           <div class="bracket-vs">vs</div>
-          <div class="bracket-player ${ww}"><span>⬜ ${whiteName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="final" data-idx="0" data-side="2" value="${f.score2 !== null && f.score2 !== undefined ? f.score2 : ''}" placeholder="0" ${f.winner ? 'disabled' : ''}></div>
+          <div class="bracket-player ${ww}"><span>⬜ ${whiteName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="final" data-idx="0" data-side="2" value="${f.score2 !== null && f.score2 !== undefined ? f.score2 : ''}" placeholder="0" ${dis}></div>
           <div class="confirm-row">
-            <button class="primary confirm-playoff-btn" data-match="final" data-idx="0" ${f.winner ? 'disabled' : ''}>确定</button>
-            <button class="warning color-picker-btn" data-match="final" data-idx="0" ${f.winner ? 'disabled' : ''}>选色</button>
+            <button class="primary confirm-playoff-btn" data-match="final" data-idx="0" ${(!canEdit || f.winner) ? 'disabled' : ''}>确定</button>
+            <button class="warning color-picker-btn" data-match="final" data-idx="0" ${(!canEdit || f.winner) ? 'disabled' : ''}>选色</button>
           </div>
           <div class="color-picker-hint">${highName} 拥有选色权${hasChoice ? '（已选：' + (hasChoice === 'black' ? '执黑' : '执白') + '）' : ''}</div>
         </div>`;
@@ -1480,6 +1527,7 @@ window.dispatchEvent(new Event('supabase-ready'));
 
   function render(){
     if(!tournamentStarted) return;
+    const canEdit = canEditTournament(currentTournament);
     const rd = rounds.find(r => r.round === currentRound);
     const roundDisplay = document.getElementById('roundDisplay'); if(roundDisplay) roundDisplay.innerText = `第 ${currentRound} 轮 / 共 ${TOTAL_ROUNDS} 轮`;
     const prevBtn = document.getElementById('prevRoundBtn'); const nextBtn = document.getElementById('nextRoundBtn');
@@ -1487,7 +1535,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     const isLast = (currentRound >= TOTAL_ROUNDS);
     if(nextBtn){
       if(isLast && rd && rd.completed){ nextBtn.disabled = true; nextBtn.innerText = (playoffEnabled && playoffStage === 'none') ? '🏁 进入淘汰赛' : '🏁 比赛结束'; nextBtn.className = 'primary'; }
-      else { nextBtn.disabled = false; nextBtn.innerText = '完成本轮 → 下一轮 ▶'; nextBtn.className = 'success'; }
+      else { nextBtn.disabled = !canEdit; nextBtn.innerText = '完成本轮 → 下一轮 ▶'; nextBtn.className = 'success'; }
     }
     const statusEl = document.getElementById('roundStatus'); if(statusEl) statusEl.style.display = (rd && rd.completed) ? 'none' : 'inline-block';
 
@@ -1495,7 +1543,7 @@ window.dispatchEvent(new Event('supabase-ready'));
     if(c){
       if(!rd){ c.innerHTML = '<div class="empty-message">暂无对阵数据</div>'; }
       else {
-        const completed = rd.completed; let html = '';
+        const completed = rd.completed || !canEdit; let html = '';
         rd.pairings.forEach(([blackId, whiteId], idx) => {
           const blackName = getPlayerName(blackId); const whiteName = getPlayerName(whiteId);
           const bAcc = getPlayer(blackId)?.account || ''; const wAcc = getPlayer(whiteId)?.account || '';
@@ -1624,6 +1672,7 @@ window.dispatchEvent(new Event('supabase-ready'));
   document.getElementById('loginAccount').addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('loginPassword').focus(); });
   document.getElementById('logoutBtn').addEventListener('click', logout);
   document.getElementById('editProfileBtn').addEventListener('click', openProfileModal);
+  document.getElementById('permBtn').addEventListener('click', openPermissionModal);
 
   document.getElementById('createTournamentBtn').addEventListener('click', createTournament);
   document.getElementById('addPlayerBtn').addEventListener('click', addPlayer);
@@ -1652,11 +1701,8 @@ window.dispatchEvent(new Event('supabase-ready'));
   renderPlayerInputs();
   updateRuleHint();
 
-  if(!sb()){
-    setTimeout(() => { if(sb()) checkSession(); }, 300);
-  } else {
-    checkSession();
-  }
+  if(!sb()){ setTimeout(() => { if(sb()) checkSession(); }, 300); }
+  else { checkSession(); }
 
   sb()?.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;

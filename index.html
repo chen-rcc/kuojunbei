@@ -205,7 +205,7 @@
         <div class="entry-card">
           <div class="icon">📝</div>
           <div class="title">报名</div>
-          <div class="desc">按届报名，填写账号名与姓名，提交后进入该届后台报名列表。</div>
+          <div class="desc">按届报名，填写账号名与圈名，提交后进入该届后台报名列表。</div>
           <div class="tag">选手入口</div>
         </div>
         <div class="entry-card">
@@ -237,7 +237,7 @@
         <div class="form-grid">
           <div><label>选择届次</label><select id="pubTournamentSelect"></select></div>
           <div><label>账号名</label><input id="pubAccount" placeholder="例如：player01" autocomplete="off"></div>
-          <div><label>姓名</label><input id="pubName" placeholder="例如：张三" autocomplete="off"></div>
+          <div><label>圈名</label><input id="pubName" placeholder="例如：张三" autocomplete="off"></div>
           <div><button class="btn primary" id="pubSubmitBtn" style="width:100%">提交报名</button></div>
         </div>
         <div class="msg" id="pubMsg"></div>
@@ -360,7 +360,7 @@ pubBtn.addEventListener('click', async () => {
   const account = document.getElementById('pubAccount').value.trim();
   const name = document.getElementById('pubName').value.trim();
   if(!tid){ pubMsg.textContent = '请选择届次'; pubMsg.style.color = '#dc2626'; return; }
-  if(!account || !name){ pubMsg.textContent = '请填写账号名和姓名'; pubMsg.style.color = '#dc2626'; return; }
+  if(!account || !name){ pubMsg.textContent = '请填写账号名和圈名'; pubMsg.style.color = '#dc2626'; return; }
   pubBtn.disabled = true; pubBtn.textContent = '提交中…';
   const { data: exist } = await supabase.from('registrations').select('id').eq('tournament_id', tid).eq('account', account).limit(1);
   if(exist && exist.length > 0){

@@ -1,110 +1,322 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>“扩军杯”编排系统 · 查询网站</title>
 <style>
+  :root, html[data-theme="light"] {
+    --bg: #eef3fb;
+    --bg-grad1: #dbeafe;
+    --bg-grad2: #e0e7ff;
+    --card: #ffffff;
+    --card-soft: #f8fafc;
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --brand: #1e3a8a;
+    --brand2: #2563eb;
+    --nav-bg: rgba(255,255,255,.78);
+    --nav-border: rgba(226,232,240,.8);
+    --btn-bg: #ffffff;
+    --btn-hover: #f1f5f9;
+    --btn-border: #cbd5e1;
+    --badge-info-bg: #dbeafe;
+    --badge-info-text: #1e40af;
+    --badge-success-bg: #dcfce7;
+    --badge-success-text: #166534;
+    --badge-warning-bg: #fef3c7;
+    --badge-warning-text: #92400e;
+    --table-head: #f9fcff;
+    --row-border: #f1f5f9;
+    --bye-bg: #fef9e7;
+    --bye-border: #eab308;
+    --bye-text: #854d0e;
+    --champ-bg: #fef9e7;
+    --champ-border: #eab308;
+    --shadow: 0 24px 50px -20px rgba(30,58,138,.25);
+    --card-shadow: 0 14px 30px -22px rgba(15,23,42,.25);
+  }
+
+  html[data-theme="sakura"] {
+    --bg: #fff5f8;
+    --bg-grad1: #ffe4ef;
+    --bg-grad2: #ffd6e7;
+    --card: #ffffff;
+    --card-soft: #fff9fb;
+    --text: #3b1f2b;
+    --muted: #9d6b7d;
+    --line: #f7d7e3;
+    --brand: #be185d;
+    --brand2: #ec4899;
+    --nav-bg: rgba(255,255,255,.82);
+    --nav-border: rgba(247,215,227,.9);
+    --btn-bg: #ffffff;
+    --btn-hover: #fff0f5;
+    --btn-border: #f3b8ce;
+    --badge-info-bg: #fce7f3;
+    --badge-info-text: #9d174d;
+    --badge-success-bg: #dcfce7;
+    --badge-success-text: #166534;
+    --badge-warning-bg: #fef3c7;
+    --badge-warning-text: #92400e;
+    --table-head: #fff8fb;
+    --row-border: #fbe7ef;
+    --bye-bg: #fff7e6;
+    --bye-border: #f59e0b;
+    --bye-text: #92400e;
+    --champ-bg: #fff7e6;
+    --champ-border: #f59e0b;
+    --shadow: 0 24px 50px -20px rgba(190,24,93,.22);
+    --card-shadow: 0 14px 30px -22px rgba(190,24,93,.22);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0b1220;
+    --bg-grad1: #13203a;
+    --bg-grad2: #1a1633;
+    --card: #111827;
+    --card-soft: #0f172a;
+    --text: #e5edf7;
+    --muted: #94a3b8;
+    --line: #263244;
+    --brand: #60a5fa;
+    --brand2: #818cf8;
+    --nav-bg: rgba(17,24,39,.86);
+    --nav-border: rgba(38,50,68,.9);
+    --btn-bg: #0f172a;
+    --btn-hover: #1e293b;
+    --btn-border: #334155;
+    --badge-info-bg: #1e3a5f;
+    --badge-info-text: #93c5fd;
+    --badge-success-bg: #143a2a;
+    --badge-success-text: #86efac;
+    --badge-warning-bg: #4a3413;
+    --badge-warning-text: #fcd34d;
+    --table-head: #0f172a;
+    --row-border: #1e293b;
+    --bye-bg: #2b2410;
+    --bye-border: #d97706;
+    --bye-text: #fcd34d;
+    --champ-bg: #2b2410;
+    --champ-border: #d97706;
+    --shadow: 0 24px 50px -20px rgba(0,0,0,.55);
+    --card-shadow: 0 14px 30px -22px rgba(0,0,0,.65);
+  }
+
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;background:#f0f4fa;color:#1e293b;min-height:100vh}
-  .topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-  .topbar-inner{max-width:1200px;margin:0 auto;padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.1rem;color:#0f172a;text-decoration:none}
-  .brand span{background:#1e3a8a;color:#fff;font-size:.7rem;font-weight:500;padding:.15rem .55rem;border-radius:40px}
-  .nav{display:flex;gap:.4rem;flex-wrap:wrap}
-  .nav button{background:#fff;border:1px solid #cbd5e1;padding:.45rem 1rem;border-radius:40px;font-size:.85rem;font-weight:500;cursor:pointer;color:#334155}
-  .nav button:hover{background:#f1f5f9}
-  .nav button.active{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
-  .nav a{background:#fff;border:1px solid #cbd5e1;padding:.45rem 1rem;border-radius:40px;font-size:.85rem;font-weight:500;color:#334155;text-decoration:none}
-  .nav a:hover{background:#f1f5f9}
-  .main{max-width:1200px;margin:0 auto;padding:1.5rem 1.2rem 3rem}
-  .panel{display:none}
+  body{
+    font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, var(--bg-grad1) 0%, transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, var(--bg-grad2) 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:background .25s ease, color .25s ease;
+  }
+
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:var(--nav-bg);
+    border-bottom:1px solid var(--nav-border);
+  }
+  .topbar-inner{
+    max-width:1200px;margin:0 auto;padding:.8rem 1.2rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;color:var(--text);
+    text-decoration:none;letter-spacing:-.2px;cursor:pointer;
+  }
+  .brand .logo{
+    width:34px;height:34px;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:1rem;box-shadow:0 8px 18px -6px rgba(30,58,138,.45);
+  }
+  .brand small{
+    background:var(--badge-info-bg);color:var(--badge-info-text);font-size:.65rem;font-weight:700;
+    padding:.15rem .55rem;border-radius:40px;
+  }
+  .nav{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+  .nav button{
+    background:var(--btn-bg);border:1px solid var(--btn-border);
+    padding:.48rem 1rem;border-radius:40px;font-size:.85rem;font-weight:600;
+    cursor:pointer;color:var(--text);transition:.15s;
+  }
+  .nav button:hover{background:var(--btn-hover)}
+  .nav button.active{
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    border-color:transparent;color:#fff;
+    box-shadow:0 8px 18px -8px rgba(37,99,235,.65);
+  }
+  .nav a{
+    background:var(--btn-bg);border:1px solid var(--btn-border);
+    padding:.48rem 1rem;border-radius:40px;font-size:.85rem;font-weight:600;
+    color:var(--text);text-decoration:none;transition:.15s;
+  }
+  .nav a:hover{background:var(--btn-hover)}
+
+  .theme-switch{
+    display:flex;gap:.35rem;align-items:center;
+    background:var(--card-soft);border:1px solid var(--line);
+    padding:.25rem;border-radius:40px;
+  }
+  .theme-switch button{
+    border:none;background:transparent;padding:.35rem .75rem;border-radius:30px;
+    font-size:.78rem;font-weight:700;cursor:pointer;color:var(--muted);
+  }
+  .theme-switch button.active{
+    background:var(--btn-bg);color:var(--text);
+    box-shadow:0 4px 10px -6px rgba(0,0,0,.25);
+  }
+
+  .main{max-width:1200px;margin:0 auto;padding:1.8rem 1.2rem 3rem}
+  .panel{display:none;animation:fade .18s ease}
   .panel.active{display:block}
+  @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-  .hero{background:#fff;border-radius:24px;padding:2rem;box-shadow:0 20px 35px -8px rgba(0,0,0,.12);border:1px solid #e9eef3}
-  .hero h1{font-size:1.7rem;font-weight:700;display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
-  .hero p{color:#64748b;font-size:.95rem;margin-bottom:1.4rem}
-  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-  .entry-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:1.3rem;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
-  .entry-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px -10px rgba(30,58,138,.25)}
-  .entry-card .icon{font-size:1.6rem}
-  .entry-card .title{font-weight:700;font-size:1.05rem;margin:.4rem 0 .3rem}
-  .entry-card .desc{font-size:.82rem;color:#64748b;line-height:1.6}
-  .entry-card .tag{display:inline-block;margin-top:.6rem;font-size:.7rem;font-weight:600;color:#1e40af;background:#dbeafe;padding:.15rem .6rem;border-radius:20px}
+  .hero{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:28px;padding:2.2rem;box-shadow:var(--shadow);
+    transition:background .25s ease, border-color .25s ease;
+  }
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+  .hero h1{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:.6rem}
+  .hero p{color:var(--muted);font-size:.98rem;margin-top:.35rem;max-width:720px;line-height:1.7}
+  .hero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+  .hero-tag{font-size:.75rem;font-weight:600;color:var(--badge-info-text);background:var(--badge-info-bg);padding:.22rem .7rem;border-radius:40px}
 
-  .section-card{background:#fff;border-radius:20px;border:1px solid #e9eef3;overflow:hidden;margin-bottom:1.4rem}
-  .section-title{padding:.9rem 1.2rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-  .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1rem;background:#f8fafc;padding:.8rem 1rem;border-radius:40px}
-  select{padding:.4rem .7rem;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:.85rem}
-  input{padding:.55rem .8rem;border:1.5px solid #e2e8f0;border-radius:12px;font-size:.9rem;background:#f8fafc;width:100%}
-  input:focus{outline:none;border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
-  .btn{background:#fff;border:1px solid #cbd5e1;padding:.5rem 1.1rem;border-radius:40px;font-size:.85rem;font-weight:600;cursor:pointer;color:#1e293b}
-  .btn:hover{background:#f1f5f9}
-  .btn.primary{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
-  .btn.primary:hover{background:#1e40af}
-  .badge{display:inline-block;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
-  .badge-info{background:#dbeafe;color:#1e40af}
-  .badge-success{background:#dcfce7;color:#166534}
-  .badge-warning{background:#fef3c7;color:#92400e}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-top:1.4rem}
+  .entry-card{
+    background:var(--card-soft);border:1px solid var(--line);border-radius:20px;
+    padding:1.35rem;display:flex;flex-direction:column;gap:.4rem;
+    transition:transform .16s,box-shadow .16s,border-color .16s;
+  }
+  .entry-card:hover{transform:translateY(-4px);border-color:var(--brand2);box-shadow:0 18px 32px -18px rgba(37,99,235,.45)}
+  .entry-card .icon{
+    width:42px;height:42px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+    background:var(--badge-info-bg);border:1px solid var(--line);
+  }
+  .entry-card .title{font-weight:800;font-size:1.05rem;margin-top:.25rem}
+  .entry-card .desc{font-size:.82rem;color:var(--muted);line-height:1.65;flex:1}
+  .entry-card .tag{
+    align-self:flex-start;margin-top:.45rem;
+    font-size:.7rem;font-weight:700;color:var(--badge-info-text);background:var(--badge-info-bg);
+    padding:.15rem .6rem;border-radius:20px;
+  }
+
+  .section-card{
+    background:var(--card);border-radius:22px;
+    border:1px solid var(--line);overflow:hidden;margin-bottom:1.4rem;
+    box-shadow:var(--card-shadow);
+  }
+  .section-title{
+    padding:.95rem 1.2rem;background:var(--table-head);
+    border-bottom:1px solid var(--line);font-weight:700;font-size:1rem;
+    display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  }
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+    margin-bottom:1.1rem;background:var(--card);
+    border:1px solid var(--line);padding:.75rem 1rem;border-radius:40px;
+    box-shadow:var(--card-shadow);
+  }
+  select{padding:.42rem .7rem;border-radius:10px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text);font-size:.85rem}
+  input{
+    padding:.58rem .85rem;border:1.5px solid var(--line);border-radius:12px;
+    font-size:.9rem;background:var(--card-soft);width:100%;color:var(--text);
+  }
+  input:focus{outline:none;border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  .btn{
+    background:var(--btn-bg);border:1px solid var(--btn-border);padding:.5rem 1.1rem;border-radius:40px;
+    font-size:.85rem;font-weight:700;cursor:pointer;color:var(--text);transition:.15s;
+  }
+  .btn:hover{background:var(--btn-hover)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    border-color:transparent;color:#fff;
+    box-shadow:0 10px 20px -10px rgba(37,99,235,.6);
+  }
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn:disabled{opacity:.55;pointer-events:none;filter:grayscale(.2)}
+
+  .badge{display:inline-block;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600}
+  .badge-info{background:var(--badge-info-bg);color:var(--badge-info-text)}
+  .badge-success{background:var(--badge-success-bg);color:var(--badge-success-text)}
+  .badge-warning{background:var(--badge-warning-bg);color:var(--badge-warning-text)}
 
   .form-grid{display:grid;gap:1rem;max-width:460px}
-  .form-grid label{display:block;font-size:.85rem;font-weight:600;color:#334155;margin-bottom:.3rem}
-  .msg{margin-top:.8rem;font-size:.9rem;min-height:1.2em;font-weight:500}
+  .form-grid label{display:block;font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+  .msg{margin-top:.8rem;font-size:.9rem;min-height:1.2em;font-weight:600}
 
-  .pairing-row{display:flex;align-items:center;padding:.65rem 1.2rem;border-bottom:1px solid #f1f5f9;gap:.5rem;flex-wrap:wrap}
+  .pairing-row{display:flex;align-items:center;padding:.7rem 1.2rem;border-bottom:1px solid var(--row-border);gap:.5rem;flex-wrap:wrap}
   .pairing-row:last-child{border-bottom:none}
-  .board-number{width:2rem;font-weight:600;color:#64748b;font-size:.85rem}
-  .player-cell{flex:1;display:flex;align-items:center;gap:.4rem;font-weight:500;min-width:0}
+  .board-number{width:2rem;font-weight:700;color:var(--muted);font-size:.85rem}
+  .player-cell{flex:1;display:flex;align-items:center;gap:.4rem;font-weight:600;min-width:0}
   .player-cell.black{justify-content:flex-start}
   .player-cell.white{justify-content:flex-end;text-align:right}
   .player-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .color-badge{font-size:.6rem;background:#e2e8f0;padding:.05rem .4rem;border-radius:12px;color:#334155}
-  .score{font-weight:700;color:#1e3a8a;font-size:.95rem}
-  .vs{color:#94a3b8;font-size:.75rem;background:#f1f5f9;padding:.1rem .5rem;border-radius:20px}
-  .bye-row{background:#fef9e7;border-left:4px solid #eab308;padding:.65rem 1.2rem;color:#854d0e;display:flex;align-items:center;gap:.7rem;font-weight:500;flex-wrap:wrap}
-  .bye-badge{margin-left:auto;background:#fde68a;color:#92400e;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600}
+  .color-badge{font-size:.6rem;background:var(--badge-info-bg);padding:.05rem .4rem;border-radius:12px;color:var(--badge-info-text)}
+  .score{font-weight:800;color:var(--brand);font-size:.95rem}
+  .vs{color:var(--muted);font-size:.75rem;background:var(--card-soft);padding:.1rem .5rem;border-radius:20px}
+  .bye-row{background:var(--bye-bg);border-left:4px solid var(--bye-border);padding:.7rem 1.2rem;color:var(--bye-text);display:flex;align-items:center;gap:.7rem;font-weight:600;flex-wrap:wrap}
+  .bye-badge{margin-left:auto;background:var(--badge-warning-bg);color:var(--badge-warning-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:700}
 
   table{width:100%;border-collapse:collapse;font-size:.9rem}
-  th{text-align:left;padding:.75rem 1rem .5rem;font-weight:600;color:#334155;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-size:.75rem;text-transform:uppercase;white-space:nowrap}
-  td{padding:.65rem 1rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+  th{text-align:left;padding:.78rem 1rem .55rem;font-weight:700;color:var(--muted);background:var(--table-head);border-bottom:1px solid var(--line);font-size:.72rem;text-transform:uppercase;white-space:nowrap;letter-spacing:.3px}
+  td{padding:.68rem 1rem;border-bottom:1px solid var(--row-border);vertical-align:middle}
   tr:last-child td{border-bottom:none}
-  .rank{font-weight:700;color:#1e3a8a}
-  .points{font-weight:700}
-  .game-points{font-weight:600;color:#1e40af}
-  .empty{padding:1.5rem;text-align:center;color:#64748b;font-style:italic}
+  .rank{font-weight:800;color:var(--brand)}
+  .points{font-weight:800}
+  .game-points{font-weight:700;color:var(--brand2)}
+  .empty{padding:1.5rem;text-align:center;color:var(--muted);font-style:italic}
 
   .bracket{display:flex;flex-direction:column;gap:1rem;padding:1.2rem}
   .bracket-round{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
-  .bracket-match{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:.9rem 1rem;min-width:240px;text-align:center}
-  .bracket-match .label{font-size:.7rem;color:#64748b;text-transform:uppercase;margin-bottom:.4rem}
-  .bracket-player{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-weight:500;gap:.5rem}
-  .winner{color:#16a34a;font-weight:700}
-  .loser{color:#94a3b8}
-  .champion{text-align:center;padding:1.2rem;background:#fef9e7;border-radius:16px;border:2px solid #eab308;margin-top:.8rem}
-  .champion .title{font-size:.85rem;color:#92400e;font-weight:600}
-  .champion .name{font-size:1.4rem;font-weight:700;color:#0f172a;margin-top:.2rem}
+  .bracket-match{background:var(--card-soft);border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;min-width:240px;text-align:center}
+  .bracket-match .label{font-size:.7rem;color:var(--muted);text-transform:uppercase;margin-bottom:.4rem;font-weight:700}
+  .bracket-player{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-weight:600;gap:.5rem}
+  .winner{color:#16a34a;font-weight:800}
+  .loser{color:var(--muted)}
+  .champion{text-align:center;padding:1.2rem;background:var(--champ-bg);border-radius:16px;border:2px solid var(--champ-border);margin-top:.8rem}
+  .champion .title{font-size:.85rem;color:var(--bye-text);font-weight:700}
+  .champion .name{font-size:1.4rem;font-weight:800;color:var(--text);margin-top:.2rem}
 
   .swiss-detail-table{width:100%;border-collapse:collapse;font-size:.8rem}
-  .swiss-detail-table th{text-align:left;padding:.6rem .8rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;color:#334155;font-size:.7rem;text-transform:uppercase;white-space:nowrap}
-  .swiss-detail-table td{padding:.5rem .8rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+  .swiss-detail-table th{text-align:left;padding:.6rem .8rem;background:var(--table-head);border-bottom:1px solid var(--line);font-weight:700;color:var(--muted);font-size:.7rem;text-transform:uppercase;white-space:nowrap}
+  .swiss-detail-table td{padding:.52rem .8rem;border-bottom:1px solid var(--row-border);vertical-align:middle}
   .swiss-detail-table tr:last-child td{border-bottom:none}
-  .swiss-detail-table .result-win{color:#16a34a;font-weight:600}
-  .swiss-detail-table .result-loss{color:#dc2626;font-weight:600}
-  .swiss-detail-table .result-draw{color:#d97706;font-weight:600}
-  .swiss-detail-table .result-bye{color:#92400e;font-weight:600}
-  .swiss-detail-table .rank-cell{font-weight:700;color:#1e3a8a;font-size:.85rem}
-  .swiss-detail-table .playoff-cell{font-size:.75rem;color:#334155;line-height:1.5}
-  .swiss-detail-table .final-rank-cell{font-weight:700;color:#0f172a}
+  .swiss-detail-table .result-win{color:#16a34a;font-weight:700}
+  .swiss-detail-table .result-loss{color:#dc2626;font-weight:700}
+  .swiss-detail-table .result-draw{color:#d97706;font-weight:700}
+  .swiss-detail-table .result-bye{color:var(--bye-text);font-weight:700}
+  .swiss-detail-table .rank-cell{font-weight:800;color:var(--brand);font-size:.85rem}
+  .swiss-detail-table .playoff-cell{font-size:.75rem;color:var(--muted);line-height:1.5}
+  .swiss-detail-table .final-rank-cell{font-weight:800;color:var(--text)}
 
-  .footer{margin-top:2rem;text-align:center;color:#94a3b8;font-size:.8rem}
-  @media(max-width:700px){.topbar-inner{padding:.7rem .8rem}.main{padding:1rem .8rem 2rem}.bracket-round{gap:1rem}}
+  .footer{margin-top:2rem;text-align:center;color:var(--muted);font-size:.8rem}
+  @media(max-width:700px){
+    .topbar-inner{padding:.7rem .8rem}
+    .main{padding:1rem .8rem 2rem}
+    .hero{padding:1.4rem}
+    .hero h1{font-size:1.45rem}
+    .bracket-round{gap:1rem}
+  }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#home">🏆 “扩军杯”编排系统 <span>查询网站</span></a>
+    <div class="brand" onclick="switchTab('home')" title="返回首页">
+      <span class="logo">🏆</span>
+      <span>“扩军杯”编排系统</span>
+      <small>查询网站</small>
+    </div>
     <nav class="nav" id="mainNav">
       <button data-tab="home" class="active">首页</button>
       <button data-tab="public">报名</button>
@@ -112,79 +324,83 @@
       <button data-tab="history">历史</button>
       <a href="./admin.html">后台编排</a>
     </nav>
+    <div class="theme-switch" id="themeSwitch">
+      <button data-theme="light" class="active">浅色</button>
+      <button data-theme="sakura">樱粉</button>
+      <button data-theme="dark">深色</button>
+    </div>
   </div>
 </header>
 
 <main class="main">
 
-  <!-- 首页 -->
   <section class="panel active" id="panel-home">
     <div class="hero">
-      <h1>🏆 “扩军杯”编排系统 <span class="badge badge-info">入口</span></h1>
-      <p>多届赛事 · 瑞士轮 / 瑞士+前4单败 · 反黑白棋 / 黑白棋 · 报名、直播、历史一站式查询</p>
+      <div class="hero-top">
+        <div>
+          <h1>🏆 “扩军杯”编排系统</h1>
+          <p>多届赛事 · 瑞士轮 / 瑞士+前4单败 · 反黑白棋 / 黑白棋 · 报名、直播、历史一站式查询</p>
+          <div class="hero-tags">
+            <span class="hero-tag">多届管理</span>
+            <span class="hero-tag">实时同步</span>
+            <span class="hero-tag">报名开关</span>
+            <span class="hero-tag">淘汰赛选色</span>
+            <span class="hero-tag">历史回看</span>
+          </div>
+        </div>
+        <span class="badge badge-info">入口</span>
+      </div>
+
       <div class="card-grid">
-        <a class="entry-card" href="#public">
+        <div class="entry-card">
           <div class="icon">📝</div>
           <div class="title">报名</div>
           <div class="desc">按届报名，填写账号名与姓名，提交后进入该届后台报名列表。</div>
           <div class="tag">选手入口</div>
-        </a>
-        <a class="entry-card" href="#live">
+        </div>
+        <div class="entry-card">
           <div class="icon">📡</div>
           <div class="title">直播</div>
           <div class="desc">实时查看每轮对阵、比分、排名与淘汰赛进程，自动刷新。</div>
           <div class="tag">公开观看</div>
-        </a>
-        <a class="entry-card" href="#history">
+        </div>
+        <div class="entry-card">
           <div class="icon">📚</div>
           <div class="title">历史</div>
-          <div class="desc">按届查询最终排名、淘汰赛结果与瑞士轮每轮明细。</div>
+          <div class="desc">仅展示已结束的比赛，查看最终排名、淘汰赛结果与瑞士轮每轮明细。</div>
           <div class="tag">数据查询</div>
-        </a>
-        <a class="entry-card" href="./admin.html">
+        </div>
+        <div class="entry-card">
           <div class="icon">🛠️</div>
           <div class="title">后台编排</div>
           <div class="desc">管理员登录后创建比赛、控制报名开关、编排瑞士轮与淘汰赛。</div>
           <div class="tag">管理员入口</div>
-        </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 报名 -->
   <section class="panel" id="panel-public">
     <div class="section-card">
       <div class="section-title">📝 “扩军杯”报名 <span class="badge badge-info" style="margin-left:auto;">仅显示已开放报名的届次</span></div>
       <div style="padding:1.2rem">
         <div class="form-grid">
-          <div>
-            <label>选择届次</label>
-            <select id="pubTournamentSelect"></select>
-          </div>
-          <div>
-            <label>账号名</label>
-            <input id="pubAccount" placeholder="例如：player01" autocomplete="off">
-          </div>
-          <div>
-            <label>姓名</label>
-            <input id="pubName" placeholder="例如：张三" autocomplete="off">
-          </div>
-          <div>
-            <button class="btn primary" id="pubSubmitBtn" style="width:100%">提交报名</button>
-          </div>
+          <div><label>选择届次</label><select id="pubTournamentSelect"></select></div>
+          <div><label>账号名</label><input id="pubAccount" placeholder="例如：player01" autocomplete="off"></div>
+          <div><label>姓名</label><input id="pubName" placeholder="例如：张三" autocomplete="off"></div>
+          <div><button class="btn primary" id="pubSubmitBtn" style="width:100%">提交报名</button></div>
         </div>
         <div class="msg" id="pubMsg"></div>
-        <div style="margin-top:1rem;font-size:.78rem;color:#94a3b8;line-height:1.6">
+        <div style="margin-top:1rem;font-size:.78rem;color:var(--muted);line-height:1.6">
           提交后写入 Supabase 报名表，后台可按届导入。如无可选届次，说明后台已关闭报名或尚未创建比赛。
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 直播 -->
   <section class="panel" id="panel-live">
     <div class="toolbar">
-      <label style="font-size:.85rem;color:#334155;">选择届次
+      <label style="font-size:.85rem;color:var(--muted);font-weight:600;">选择届次
         <select id="liveTournamentSelect"></select>
       </label>
       <button class="btn primary" id="liveRefreshBtn">立即刷新</button>
@@ -194,10 +410,9 @@
     <div id="liveApp"></div>
   </section>
 
-  <!-- 历史 -->
   <section class="panel" id="panel-history">
     <div class="toolbar">
-      <label style="font-size:.85rem;color:#334155;">选择届次
+      <label style="font-size:.85rem;color:var(--muted);font-weight:600;">选择届次
         <select id="histTournamentSelect"></select>
       </label>
     </div>
@@ -214,6 +429,18 @@ const SUPABASE_URL = 'https://vyixmoddzcxahmjzsahw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_HXrlt_3XdvSLo1HRdx8Lyg_NBcN04B9';
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// ==================== 主题 ====================
+const THEME_KEY = 'kuojunbei_theme';
+const themeButtons = document.querySelectorAll('#themeSwitch button[data-theme]');
+function setTheme(theme){
+  if(!['light','sakura','dark'].includes(theme)) theme = 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem(THEME_KEY, theme);
+  themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+}
+themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
+setTheme(localStorage.getItem(THEME_KEY) || 'light');
+
 // ==================== Tab 切换 ====================
 const navButtons = document.querySelectorAll('#mainNav button[data-tab]');
 const panels = {
@@ -222,15 +449,51 @@ const panels = {
   live: document.getElementById('panel-live'),
   history: document.getElementById('panel-history')
 };
+let livePollTimer = null;
+
 function switchTab(tab){
+  if(!panels[tab]) return;
   navButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === tab));
   if(tab === 'public') loadPublicTournaments();
-  if(tab === 'live') loadLiveTournaments();
+  if(tab === 'live'){
+    loadLiveTournaments();
+    startLivePolling();
+  } else {
+    stopLivePolling();
+  }
   if(tab === 'history') loadHistTournaments();
-  history.replaceState(null, '', '#' + tab);
+}
+window.switchTab = switchTab;
+
+function startLivePolling(){
+  stopLivePolling();
+  livePollTimer = setInterval(async () => {
+    if(panels.live.classList.contains('active') && liveTournament?.id){
+      await loadLiveState(liveTournament.id);
+    }
+  }, 5000);
+}
+function stopLivePolling(){
+  if(livePollTimer){ clearInterval(livePollTimer); livePollTimer = null; }
 }
 navButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+// ==================== 公共 ====================
+let liveState = null;
+let liveTournament = null;
+let liveRedirectTimer = null;
+let liveCountdownTimer = null;
+let liveFinishTs = null;
+let histState = null;
+
+function getPlayerDisplay(id, state = null){
+  const src = state || liveState || histState;
+  const players = src?.players || [];
+  const p = players.find(x => x.id === id);
+  if(!p) return id;
+  return p.account ? `${p.name} (@${p.account})` : p.name;
+}
 
 // ==================== 报名 ====================
 const pubSelect = document.getElementById('pubTournamentSelect');
@@ -288,21 +551,6 @@ pubBtn.addEventListener('click', async () => {
   }
 });
 
-// ==================== 公共工具 ====================
-let liveState = null;
-let liveTournament = null;
-let liveTimer = null;
-let liveRedirectTimer = null;
-let liveCountdownTimer = null;
-let liveFinishTs = null;
-
-function getPlayerDisplay(id){
-  const players = liveState?.players || [];
-  const p = players.find(x => x.id === id);
-  if(!p) return id;
-  return p.account ? `${p.name} (@${p.account})` : p.name;
-}
-
 // ==================== 直播 ====================
 const liveSelect = document.getElementById('liveTournamentSelect');
 const liveStatus = document.getElementById('liveStatus');
@@ -344,7 +592,7 @@ async function loadLiveState(tournamentId){
   setupLiveAutoClose(tournamentId, liveState, liveTournament);
 }
 
-function setupLiveAutoClose(tournamentId, state, tournament){
+function isTournamentFinished(state, tournament){
   const totalRounds = state.totalRounds || 3;
   const rounds = state.rounds || [];
   const playoffEnabled = !!state.playoffEnabled;
@@ -352,8 +600,11 @@ function setupLiveAutoClose(tournamentId, state, tournament){
   const finishedInState = (playoffEnabled && playoffStage === 'done') ||
                           (!playoffEnabled && rounds.some(r => r.round === totalRounds && r.completed));
   const finishedInTournament = tournament && tournament.status === 'finished';
+  return finishedInState || finishedInTournament;
+}
 
-  if(!finishedInState && !finishedInTournament){
+function setupLiveAutoClose(tournamentId, state, tournament){
+  if(!isTournamentFinished(state, tournament)){
     liveFinishTs = null;
     if(liveRedirectTimer) clearTimeout(liveRedirectTimer);
     if(liveCountdownTimer) clearInterval(liveCountdownTimer);
@@ -374,8 +625,6 @@ function setupLiveAutoClose(tournamentId, state, tournament){
     if(liveRedirectTimer) clearTimeout(liveRedirectTimer);
     if(liveCountdownTimer) clearInterval(liveCountdownTimer);
     switchTab('history');
-    const histSel = document.getElementById('histTournamentSelect');
-    if(histSel){ histSel.value = tournamentId; loadHistResult(tournamentId); }
     return;
   }
 
@@ -388,22 +637,29 @@ function setupLiveAutoClose(tournamentId, state, tournament){
     if(r <= 0){
       clearInterval(liveCountdownTimer);
       switchTab('history');
-      const histSel = document.getElementById('histTournamentSelect');
-      if(histSel){ histSel.value = tournamentId; loadHistResult(tournamentId); }
     } else updateLiveCloseHint(r);
   }, 1000);
 
   if(liveRedirectTimer) clearTimeout(liveRedirectTimer);
   liveRedirectTimer = setTimeout(() => {
     switchTab('history');
-    const histSel = document.getElementById('histTournamentSelect');
-    if(histSel){ histSel.value = tournamentId; loadHistResult(tournamentId); }
   }, remain);
 }
 
 function updateLiveCloseHint(remainMs){
   const m = Math.ceil(remainMs / 60000);
   liveCloseHint.textContent = `比赛已结束，${m} 分钟后自动转入历史页面`;
+}
+
+function renderMatchCard(label, m, state){
+  const blackId = m.black || m.p1;
+  const whiteId = m.white || m.p2;
+  const bw = m.winner === blackId ? 'winner' : (m.winner ? 'loser' : '');
+  const ww = m.winner === whiteId ? 'winner' : (m.winner ? 'loser' : '');
+  return `<div class="bracket-match"><div class="label">${label}</div>
+    <div class="bracket-player ${bw}"><span>⬛ ${getPlayerDisplay(blackId, state)}</span><span>${m.score1 ?? '—'}</span></div>
+    <div class="bracket-player ${ww}"><span>⬜ ${getPlayerDisplay(whiteId, state)}</span><span>${m.score2 ?? '—'}</span></div>
+  </div>`;
 }
 
 function renderLive(state){
@@ -419,7 +675,6 @@ function renderLive(state){
   const standings = state.standings || [];
 
   let html = '';
-
   const rd = rounds.find(r => r.round === currentRound) || rounds[rounds.length - 1];
   html += `<div class="section-card"><div class="section-title">⚔️ 第 ${rd?.round || currentRound} 轮对阵 / 共 ${totalRounds} 轮
     <span class="badge badge-info" style="margin-left:auto;">${format === 'swiss_single' ? '瑞士+前4单败' : '瑞士轮'} · ${rule === 'anti' ? '反黑白棋' : '黑白棋'}</span></div>`;
@@ -427,9 +682,9 @@ function renderLive(state){
   else {
     rd.pairings.forEach(([blackId, whiteId], idx) => {
       const score = rd.scores?.[idx] || ['', ''];
-      html += `<div class="pairing-row"><div class="board-number">#${idx+1}</div><div class="player-cell black"><span class="color-badge">黑</span><span class="player-name">${getPlayerDisplay(blackId)}</span></div><div class="score">${score[0] !== '' ? score[0] : '—'}</div><div class="vs">vs</div><div class="score">${score[1] !== '' ? score[1] : '—'}</div><div class="player-cell white"><span class="player-name">${getPlayerDisplay(whiteId)}</span><span class="color-badge">白</span></div></div>`;
+      html += `<div class="pairing-row"><div class="board-number">#${idx+1}</div><div class="player-cell black"><span class="color-badge">黑</span><span class="player-name">${getPlayerDisplay(blackId, state)}</span></div><div class="score">${score[0] !== '' ? score[0] : '—'}</div><div class="vs">vs</div><div class="score">${score[1] !== '' ? score[1] : '—'}</div><div class="player-cell white"><span class="player-name">${getPlayerDisplay(whiteId, state)}</span><span class="color-badge">白</span></div></div>`;
     });
-    if(rd.bye){ html += `<div class="bye-row"><span>🔄</span><span>${getPlayerDisplay(rd.bye)} 轮空</span><span class="bye-badge">场分 +1 · 小分 +${rule === 'anti' ? 31 : 33}</span></div>`; }
+    if(rd.bye){ html += `<div class="bye-row"><span>🔄</span><span>${getPlayerDisplay(rd.bye, state)} 轮空</span><span class="bye-badge">场分 +1 · 小分 +${rule === 'anti' ? 31 : 33}</span></div>`; }
   }
   html += `</div>`;
 
@@ -441,24 +696,24 @@ function renderLive(state){
 
   if(playoffEnabled && playoffStage !== 'none' && playoffData && playoffData.semis){
     html += `<div class="section-card"><div class="section-title">🏅 淘汰赛（前4单败）</div><div class="bracket"><div class="bracket-round">`;
-    playoffData.semis.forEach((m, idx) => { html += renderMatchCard(`半决赛 ${idx+1}`, m); });
+    playoffData.semis.forEach((m, idx) => { html += renderMatchCard(`半决赛 ${idx+1}`, m, state); });
     html += `</div>`;
     if(playoffData.final){
       html += `<div class="bracket-round">`;
-      if(playoffData.third) html += renderMatchCard('🥉 季军赛', playoffData.third);
-      html += renderMatchCard('🏆 决赛', playoffData.final);
+      if(playoffData.third) html += renderMatchCard('🥉 季军赛', playoffData.third, state);
+      html += renderMatchCard('🏆 决赛', playoffData.final, state);
       html += `</div>`;
     }
-    if(playoffData.champion){ html += `<div class="champion"><div class="title">🏆 冠军</div><div class="name">${getPlayerDisplay(playoffData.champion)}</div></div>`; }
-    if(playoffData.thirdPlace){ html += `<div class="champion" style="border-color:#94a3b8;background:#f1f5f9;margin-top:.5rem;"><div class="title" style="color:#475569;">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace)}</div></div>`; }
+    if(playoffData.champion){ html += `<div class="champion"><div class="title">🏆 冠军</div><div class="name">${getPlayerDisplay(playoffData.champion, state)}</div></div>`; }
+    if(playoffData.thirdPlace){ html += `<div class="champion" style="border-color:#94a3b8;background:var(--card-soft);margin-top:.5rem;"><div class="title" style="color:var(--muted);">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace, state)}</div></div>`; }
     html += `</div></div>`;
   }
 
-  html += renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled);
+  html += renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled, state);
   liveApp.innerHTML = html;
 }
 
-function renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled){
+function renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled, state){
   if(!standings || standings.length === 0) return '';
   const ranked = [...standings].map((p, idx) => ({ ...p, swissRank: idx + 1 }));
   let finalRanked = ranked;
@@ -503,7 +758,7 @@ function renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, p
         for(const [blackId, whiteId] of rd.pairings){
           if(blackId === p.id || whiteId === p.id){
             const oppId = (blackId === p.id) ? whiteId : blackId;
-            oppName = getPlayerDisplay(oppId);
+            oppName = getPlayerDisplay(oppId, state);
             const idx = rd.pairings.findIndex(pair => (pair[0] === blackId && pair[1] === whiteId));
             const score = rd.scores[idx]; if(!score){ resultHtml = '未赛'; break; }
             let bs = parseFloat(score[0]); let ws = parseFloat(score[1]); if(isNaN(bs)) bs = 0; if(isNaN(ws)) ws = 0;
@@ -526,37 +781,43 @@ function renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, p
   return html;
 }
 
-function renderMatchCard(label, m){
-  const blackId = m.black || m.p1; const whiteId = m.white || m.p2;
-  const bw = m.winner === blackId ? 'winner' : (m.winner ? 'loser' : '');
-  const ww = m.winner === whiteId ? 'winner' : (m.winner ? 'loser' : '');
-  return `<div class="bracket-match"><div class="label">${label}</div><div class="bracket-player ${bw}"><span>⬛ ${getPlayerDisplay(blackId)}</span><span>${m.score1 ?? '—'}</span></div><div class="bracket-player ${ww}"><span>⬜ ${getPlayerDisplay(whiteId)}</span><span>${m.score2 ?? '—'}</span></div></div>`;
-}
-
 liveSelect.addEventListener('change', async () => { const id = parseInt(liveSelect.value); if(!id) return; liveTournament = { id }; await loadLiveState(id); });
 document.getElementById('liveRefreshBtn').addEventListener('click', async () => { if(liveTournament?.id) await loadLiveState(liveTournament.id); });
 
-// ==================== 历史 ====================
+// ==================== 历史（只显示已结束比赛） ====================
 const histSelect = document.getElementById('histTournamentSelect');
 const histApp = document.getElementById('histApp');
 let allHistTournaments = [];
-let histState = null;
 
 async function loadHistTournaments(){
   const { data, error } = await supabase.from('tournaments').select('*').order('created_at', { ascending: false });
   if(error){ histApp.innerHTML = '<div class="empty">加载届次失败：' + error.message + '</div>'; return; }
-  allHistTournaments = data || [];
+
+  const finishedTournaments = [];
+  for(const t of (data || [])){
+    const { data: roundsData } = await supabase.from('rounds').select('*').eq('tournament_id', t.id).order('round_number', { ascending: true });
+    if(roundsData && roundsData.length > 0){
+      const state = roundsData[roundsData.length - 1].data || {};
+      if(isTournamentFinished(state, t)) finishedTournaments.push(t);
+    } else if(t.status === 'finished'){
+      finishedTournaments.push(t);
+    }
+  }
+
+  allHistTournaments = finishedTournaments;
   histSelect.innerHTML = '';
-  if(allHistTournaments.length === 0){ histSelect.innerHTML = '<option value="">暂无比赛</option>'; histApp.innerHTML = '<div class="empty">暂无历史数据</div>'; return; }
+  if(allHistTournaments.length === 0){
+    histSelect.innerHTML = '<option value="">暂无已结束比赛</option>';
+    histApp.innerHTML = '<div class="empty">暂无已结束比赛的历史数据</div>';
+    return;
+  }
   allHistTournaments.forEach(t => {
     const opt = document.createElement('option');
     opt.value = t.id;
-    opt.textContent = `${t.edition || ''} ${t.name}（${t.status}）`;
+    opt.textContent = `${t.edition || ''} ${t.name}`;
     histSelect.appendChild(opt);
   });
-  const target = allHistTournaments[0];
-  histSelect.value = target.id;
-  await loadHistResult(target.id);
+  await loadHistResult(allHistTournaments[0].id);
 }
 
 async function loadHistResult(tournamentId){
@@ -567,6 +828,29 @@ async function loadHistResult(tournamentId){
   const latest = data[data.length - 1].data || {};
   histState = latest;
   renderHist(latest);
+}
+
+function buildFinalRanked(standings, playoffData, playoffStage, playoffEnabled){
+  const ranked = [...standings].map((p, idx) => ({ ...p, swissRank: idx + 1 }));
+  if(!playoffEnabled || playoffStage !== 'done'){
+    return ranked.map(p => ({ ...p, finalRank: p.swissRank, playoffInfo: '\\' }));
+  }
+  const champ = playoffData.champion;
+  const runner = playoffData.final ? (playoffData.final.winner === playoffData.final.p1 ? playoffData.final.p2 : playoffData.final.p1) : null;
+  const third = playoffData.thirdPlace;
+  const fourth = playoffData.third ? (playoffData.third.winner === playoffData.third.p1 ? playoffData.third.p2 : playoffData.third.p1) : null;
+  const map = new Map();
+  if(champ) map.set(champ, { finalRank: 1, playoffInfo: '🏆 冠军' });
+  if(runner) map.set(runner, { finalRank: 2, playoffInfo: '🥈 亚军' });
+  if(third) map.set(third, { finalRank: 3, playoffInfo: '🥉 季军' });
+  if(fourth) map.set(fourth, { finalRank: 4, playoffInfo: '第4名（殿军）' });
+  const others = ranked.filter(p => !map.has(p.id));
+  others.forEach((p, idx) => { map.set(p.id, { finalRank: 5 + idx, playoffInfo: '\\' }); });
+  return ranked.map(p => ({
+    ...p,
+    finalRank: map.get(p.id)?.finalRank || p.swissRank,
+    playoffInfo: map.get(p.id)?.playoffInfo || '\\'
+  })).sort((a,b) => a.finalRank - b.finalRank);
 }
 
 function renderHist(state){
@@ -596,54 +880,27 @@ function renderHist(state){
 
   if(playoffEnabled && playoffStage !== 'none' && playoffData && playoffData.semis){
     html += `<div class="section-card"><div class="section-title">🏅 淘汰赛（前4单败）</div><div class="bracket"><div class="bracket-round">`;
-    playoffData.semis.forEach((m, idx) => { html += renderMatchCard(`半决赛 ${idx+1}`, m); });
+    playoffData.semis.forEach((m, idx) => { html += renderMatchCard(`半决赛 ${idx+1}`, m, state); });
     html += `</div>`;
-    if(playoffData.final){ html += `<div class="bracket-round">`; if(playoffData.third) html += renderMatchCard('🥉 季军赛', playoffData.third); html += renderMatchCard('🏆 决赛', playoffData.final); html += `</div>`; }
-    if(playoffData.champion){ html += `<div class="champion"><div class="title">🏆 冠军</div><div class="name">${getPlayerDisplay(playoffData.champion)}</div></div>`; }
-    if(playoffData.thirdPlace){ html += `<div class="champion" style="border-color:#94a3b8;background:#f1f5f9;margin-top:.5rem;"><div class="title" style="color:#475569;">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace)}</div></div>`; }
+    if(playoffData.final){
+      html += `<div class="bracket-round">`;
+      if(playoffData.third) html += renderMatchCard('🥉 季军赛', playoffData.third, state);
+      html += renderMatchCard('🏆 决赛', playoffData.final, state);
+      html += `</div>`;
+    }
+    if(playoffData.champion){ html += `<div class="champion"><div class="title">🏆 冠军</div><div class="name">${getPlayerDisplay(playoffData.champion, state)}</div></div>`; }
+    if(playoffData.thirdPlace){ html += `<div class="champion" style="border-color:#94a3b8;background:var(--card-soft);margin-top:.5rem;"><div class="title" style="color:var(--muted);">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace, state)}</div></div>`; }
     html += `</div></div>`;
   }
 
-  html += renderSwissDetails(finalRanked, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled);
+  html += renderSwissDetails(standings, rounds, totalRounds, rule, playoffData, playoffStage, playoffEnabled, state);
   histApp.innerHTML = html;
-}
-
-function buildFinalRanked(standings, playoffData, playoffStage, playoffEnabled){
-  const ranked = [...standings].map((p, idx) => ({ ...p, swissRank: idx + 1 }));
-  if(!playoffEnabled || playoffStage !== 'done'){
-    return ranked.map(p => ({ ...p, finalRank: p.swissRank, playoffInfo: '\\' }));
-  }
-  const champ = playoffData.champion;
-  const runner = playoffData.final ? (playoffData.final.winner === playoffData.final.p1 ? playoffData.final.p2 : playoffData.final.p1) : null;
-  const third = playoffData.thirdPlace;
-  const fourth = playoffData.third ? (playoffData.third.winner === playoffData.third.p1 ? playoffData.third.p2 : playoffData.third.p1) : null;
-  const map = new Map();
-  if(champ) map.set(champ, { finalRank: 1, playoffInfo: '🏆 冠军' });
-  if(runner) map.set(runner, { finalRank: 2, playoffInfo: '🥈 亚军' });
-  if(third) map.set(third, { finalRank: 3, playoffInfo: '🥉 季军' });
-  if(fourth) map.set(fourth, { finalRank: 4, playoffInfo: '第4名（殿军）' });
-  const others = ranked.filter(p => !map.has(p.id));
-  others.forEach((p, idx) => { map.set(p.id, { finalRank: 5 + idx, playoffInfo: '\\' }); });
-  return ranked.map(p => ({
-    ...p,
-    finalRank: map.get(p.id)?.finalRank || p.swissRank,
-    playoffInfo: map.get(p.id)?.playoffInfo || '\\'
-  })).sort((a,b) => a.finalRank - b.finalRank);
 }
 
 histSelect.addEventListener('change', () => { loadHistResult(parseInt(histSelect.value)); });
 
-// ==================== 初始化 ====================
-const hash = location.hash.replace('#','');
-if(['home','public','live','history'].includes(hash)) switchTab(hash);
-else switchTab('home');
-
-// 直播页自动 5 秒刷新
-liveTimer = setInterval(async () => {
-  if(panels.live.classList.contains('active') && liveTournament?.id){
-    await loadLiveState(liveTournament.id);
-  }
-}, 5000);
+// ==================== 启动 ====================
+switchTab('home');
 </script>
 </body>
 </html>

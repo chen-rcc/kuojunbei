@@ -95,7 +95,8 @@ let currentTournament = null;
 let currentState = null;
 let timer = null;
 let redirectTimer = null;
-let finishedAt = null;
+let countdownTimer = null;
+let finishTs = null;
 
 const appEl = document.getElementById('app');
 const selectEl = document.getElementById('tournamentSelect');
@@ -109,7 +110,12 @@ async function loadTournaments(){
   if(error){ setStatus('加载失败', 'warning'); console.error(error); return; }
   selectEl.innerHTML = '';
   if(!data || data.length === 0){ selectEl.innerHTML = '<option value="">暂无比赛</option>'; appEl.innerHTML = '<div class="empty">请先在后台创建比赛</div>'; return; }
-  data.forEach(t => { const opt = document.createElement('option'); opt.value = t.id; opt.textContent = `${t.edition || ''} ${t.name}（${t.status}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}）`; selectEl.appendChild(opt); });
+  data.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id;
+    opt.textContent = `${t.edition || ''} ${t.name}（${t.status}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}）`;
+    selectEl.appendChild(opt);
+  });
   if(!currentTournament){ currentTournament = data[0]; selectEl.value = currentTournament.id; }
   await loadState(currentTournament.id);
 }
@@ -117,40 +123,80 @@ async function loadTournaments(){
 async function loadState(tournamentId){
   if(!tournamentId){ appEl.innerHTML = '<div class="empty">请选择届次</div>'; return; }
   setStatus('加载中…', 'info');
+
+  const { data: tourn, error: tErr } = await supabase.from('tournaments').select('*').eq('id', tournamentId).maybeSingle();
+  if(tErr){ setStatus('加载届次失败', 'warning'); console.error(tErr); return; }
+
   const { data, error } = await supabase.from('rounds').select('*').eq('tournament_id', tournamentId).order('round_number', { ascending: true });
   if(error){ setStatus('加载失败', 'warning'); console.error(error); return; }
   if(!data || data.length === 0){ appEl.innerHTML = '<div class="empty">该届尚未同步任何轮次数据</div>'; setStatus('暂无数据', 'info'); return; }
+
+  currentTournament = tourn || currentTournament;
   currentState = data[data.length - 1].data || {};
   render(currentState);
   setStatus('已同步 · ' + new Date().toLocaleTimeString(), 'success');
-  checkAutoClose(tournamentId);
+  setupAutoClose(tournamentId, currentState, currentTournament);
 }
 
-function checkAutoClose(tournamentId){
-  const state = currentState;
-  if(!state) return;
+function setupAutoClose(tournamentId, state, tournament){
   const totalRounds = state.totalRounds || 3;
   const rounds = state.rounds || [];
   const playoffEnabled = !!state.playoffEnabled;
   const playoffStage = state.playoffStage || 'none';
-  const finished = (playoffEnabled && playoffStage === 'done') ||
-                   (!playoffEnabled && rounds.some(r => r.round === totalRounds && r.completed));
-  if(!finished){ finishedAt = null; closeHintEl.style.display = 'none'; return; }
-  if(!finishedAt) finishedAt = Date.now();
-  const elapsed = Date.now() - finishedAt;
+  const finishedInState = (playoffEnabled && playoffStage === 'done') ||
+                          (!playoffEnabled && rounds.some(r => r.round === totalRounds && r.completed));
+  const finishedInTournament = tournament && tournament.status === 'finished';
+
+  if(!finishedInState && !finishedInTournament){
+    finishTs = null;
+    if(redirectTimer) clearTimeout(redirectTimer);
+    if(countdownTimer) clearInterval(countdownTimer);
+    closeHintEl.style.display = 'none';
+    return;
+  }
+
+  // 确定结束时间：优先 state.finishedAt，其次 tournament.updated_at / created_at
+  let ts = null;
+  if(state.finishedAt) ts = new Date(state.finishedAt).getTime();
+  else if(tournament?.updated_at) ts = new Date(tournament.updated_at).getTime();
+  else if(tournament?.created_at) ts = new Date(tournament.created_at).getTime();
+  else ts = Date.now();
+
+  if(!finishTs) finishTs = ts;
+
   const oneHour = 60 * 60 * 1000;
-  const remain = oneHour - elapsed;
+  const remain = finishTs + oneHour - Date.now();
+
   if(remain <= 0){
     if(redirectTimer) clearTimeout(redirectTimer);
+    if(countdownTimer) clearInterval(countdownTimer);
     window.location.href = `./history.html?id=${tournamentId}`;
     return;
   }
+
   closeHintEl.style.display = 'inline-block';
-  closeHintEl.textContent = `比赛已结束，${Math.ceil(remain / 60000)} 分钟后自动转入历史页面`;
+  updateCloseHint(remain);
+
+  if(countdownTimer) clearInterval(countdownTimer);
+  countdownTimer = setInterval(() => {
+    const r = finishTs + oneHour - Date.now();
+    if(r <= 0){
+      clearInterval(countdownTimer);
+      window.location.href = `./history.html?id=${tournamentId}`;
+    } else {
+      updateCloseHint(r);
+    }
+  }, 1000);
+
   if(redirectTimer) clearTimeout(redirectTimer);
   redirectTimer = setTimeout(() => {
     window.location.href = `./history.html?id=${tournamentId}`;
   }, remain);
+}
+
+function updateCloseHint(remainMs){
+  const m = Math.ceil(remainMs / 60000);
+  closeHintEl.textContent = `比赛已结束，${m} 分钟后自动转入历史页面`;
 }
 
 function getPlayerDisplay(id){
@@ -169,7 +215,7 @@ function render(state){
   const totalRounds = state.totalRounds || rounds.length || 3;
   const playoffData = state.playoffData || {};
   const playoffStage = state.playoffStage || 'none';
-  const playoffEnabled = state.playoffEnabled || false;
+  const playoffEnabled = !!state.playoffEnabled;
   const standings = state.standings || [];
 
   let html = '';

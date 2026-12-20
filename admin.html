@@ -159,7 +159,7 @@
   <div class="login-sub">使用 Supabase Auth 邮箱与密码登录</div>
   <div class="form-group">
     <label>邮箱</label>
-    <input type="email" id="loginEmail" placeholder="管理员邮箱" autocomplete="username">
+    <input type="email" id="loginEmail" placeholder="chenrcc@126.com" autocomplete="username">
   </div>
   <div class="form-group">
     <label>密码</label>
@@ -168,7 +168,7 @@
   <button class="login-btn" id="loginBtn">登录</button>
   <div class="login-error" id="loginError"></div>
   <div class="login-hint">
-    管理员注册：<code>联系chen-rcc</code><br>
+    管理员邮箱：<code>chenrcc@126.com</code><br>
     登录状态由 Supabase Auth 维护。
   </div>
 </div>
@@ -361,7 +361,6 @@ window.dispatchEvent(new Event('supabase-ready'));
     else setTimeout(() => { if(sb()) loadTournaments(); }, 500);
   }
 
-  // ==================== 届次管理 + 报名开关 ====================
   async function loadTournaments(){
     if(!sb()) return;
     const { data, error } = await sb().from('tournaments').select('*').order('created_at', { ascending: false });

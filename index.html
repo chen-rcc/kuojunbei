@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>“扩军杯”编排系统</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
+    background:linear-gradient(135deg,#eef4ff 0%,#f0f4fa 50%,#e8f0fe 100%);
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;
+    color:#1e293b;
+  }
+  .wrap{max-width:860px;width:100%}
+  .hero{text-align:center;margin-bottom:2.2rem}
+  .hero h1{font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.6rem;color:#0f172a}
+  .hero h1 span{background:#1e3a8a;color:#fff;font-size:.85rem;font-weight:500;padding:.25rem .8rem;border-radius:40px}
+  .hero p{color:#64748b;font-size:1rem;margin-top:.6rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+  .card{
+    background:#fff;border-radius:24px;padding:1.8rem 1.5rem;text-decoration:none;color:inherit;
+    box-shadow:0 12px 30px -10px rgba(30,58,138,.18);border:1px solid #e9eef3;
+    transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column;gap:.5rem;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -12px rgba(30,58,138,.28)}
+  .card .icon{font-size:2rem;line-height:1}
+  .card .title{font-size:1.15rem;font-weight:700;color:#0f172a}
+  .card .desc{font-size:.85rem;color:#64748b;line-height:1.6}
+  .card .tag{margin-top:.4rem;font-size:.72rem;font-weight:600;color:#1e40af;background:#dbeafe;padding:.2rem .7rem;border-radius:20px;align-self:flex-start}
+  .footer{margin-top:2rem;text-align:center;color:#94a3b8;font-size:.8rem}
+  @media(max-width:600px){.hero h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🏆 “扩军杯”编排系统 <span>入口</span></h1>
+    <p>请选择要进入的页面</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="./public.html">
+      <div class="icon">📝</div>
+      <div class="title">报名</div>
+      <div class="desc">按届报名，填写账号名与姓名，提交后进入该届后台报名列表。</div>
+      <div class="tag">选手入口</div>
+    </a>
+
+    <a class="card" href="./live.html">
+      <div class="icon">📡</div>
+      <div class="title">直播</div>
+      <div class="desc">实时查看每轮对阵、比分、排名与淘汰赛进程，每 5 秒自动刷新。</div>
+      <div class="tag">公开观看</div>
+    </a>
+
+    <a class="card" href="./history.html">
+      <div class="icon">📚</div>
+      <div class="title">历史</div>
+      <div class="desc">按届查询最终排名、瑞士轮明细与淘汰赛结果。</div>
+      <div class="tag">数据查询</div>
+    </a>
+
+    <a class="card" href="./admin.html">
+      <div class="icon">🛠️</div>
+      <div class="title">后台编排</div>
+      <div class="desc">管理员登录后创建比赛、控制报名开关、编排瑞士轮与淘汰赛。</div>
+      <div class="tag">管理员入口</div>
+    </a>
+  </div>
+
+  <div class="footer">“扩军杯”编排系统 · 瑞士 / 瑞士+前4单败 · 反黑白棋 / 黑白棋</div>
+</div>
+</body>
+</html>

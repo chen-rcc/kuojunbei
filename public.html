@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>“扩军杯”报名</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:#f0f4fa;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+  .card{background:#fff;border-radius:28px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);padding:2rem;max-width:460px;width:100%}
+  h1{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;color:#0f172a}
+  h1 span{background:#1e3a8a;color:#fff;font-size:.8rem;font-weight:500;padding:.2rem .7rem;border-radius:40px}
+  .sub{color:#64748b;font-size:.9rem;margin-bottom:1.6rem}
+  .form-group{margin-bottom:1rem}
+  label{display:block;font-size:.85rem;font-weight:600;color:#334155;margin-bottom:.35rem}
+  input,select{width:100%;padding:.7rem .9rem;border:1.5px solid #e2e8f0;border-radius:14px;font-size:.95rem;background:#f8fafc;transition:all .15s}
+  input:focus,select:focus{outline:none;border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  button{width:100%;padding:.75rem;border:none;border-radius:40px;background:#1e3a8a;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:all .15s;box-shadow:0 4px 12px rgba(30,58,138,.3);margin-top:.4rem}
+  button:hover{background:#1e40af}
+  button:active{transform:scale(.98)}
+  .msg{margin-top:.9rem;font-size:.9rem;min-height:1.2em;font-weight:500}
+  .hint{margin-top:1.2rem;font-size:.78rem;color:#94a3b8;text-align:center;line-height:1.6;border-top:1px solid #e9eef3;padding-top:1rem}
+  .loading{opacity:.6;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🏆 “扩军杯”报名 <span>按届登记</span></h1>
+  <div class="sub">仅显示后台已开放报名的届次</div>
+
+  <div class="form-group">
+    <label>选择届次</label>
+    <select id="tournamentSelect"></select>
+  </div>
+  <div class="form-group">
+    <label>账号名</label>
+    <input id="account" placeholder="例如：player01" autocomplete="off">
+  </div>
+  <div class="form-group">
+    <label>姓名</label>
+    <input id="name" placeholder="例如：张三" autocomplete="off">
+  </div>
+  <button id="submitBtn">提交报名</button>
+  <div class="msg" id="msg"></div>
+
+  <div class="hint">
+    提交后写入 Supabase 报名表，后台可按届导入。<br>
+    如无可选届次，说明后台已关闭报名或尚未创建比赛。
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://你的项目ID.supabase.co';
+const SUPABASE_ANON_KEY = '你的 anon public key';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const selectEl = document.getElementById('tournamentSelect');
+const btn = document.getElementById('submitBtn');
+const msg = document.getElementById('msg');
+
+async function loadTournaments(){
+  const { data, error } = await supabase
+    .from('tournaments')
+    .select('id,name,edition,status,registration_open')
+    .in('status', ['draft','ongoing'])
+    .eq('registration_open', true)
+    .order('created_at', { ascending: false });
+  if(error){ msg.textContent = '加载届次失败：' + error.message; msg.style.color = '#dc2626'; return; }
+  selectEl.innerHTML = '';
+  if(!data || data.length === 0){
+    selectEl.innerHTML = '<option value="">暂无开放报名的届次</option>';
+    return;
+  }
+  data.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = t.id;
+    opt.textContent = `${t.edition || ''} ${t.name}`;
+    selectEl.appendChild(opt);
+  });
+}
+
+btn.addEventListener('click', async () => {
+  const tid = parseInt(selectEl.value);
+  const account = document.getElementById('account').value.trim();
+  const name = document.getElementById('name').value.trim();
+  if(!tid){ msg.textContent = '请选择届次'; msg.style.color = '#dc2626'; return; }
+  if(!account || !name){ msg.textContent = '请填写账号名和姓名'; msg.style.color = '#dc2626'; return; }
+
+  btn.classList.add('loading'); btn.textContent = '提交中…';
+
+  const { data: exist } = await supabase.from('registrations').select('id')
+    .eq('tournament_id', tid).eq('account', account).limit(1);
+  if(exist && exist.length > 0){
+    msg.textContent = '该届该账号已报名，请勿重复提交';
+    msg.style.color = '#d97706';
+    btn.classList.remove('loading'); btn.textContent = '提交报名';
+    return;
+  }
+
+  const { error } = await supabase.from('registrations').insert({ tournament_id: tid, account, name });
+  btn.classList.remove('loading'); btn.textContent = '提交报名';
+  if(error){ msg.textContent = '提交失败：' + error.message; msg.style.color = '#dc2626'; }
+  else {
+    msg.textContent = '✅ 报名成功，已发送到该届后台';
+    msg.style.color = '#16a34a';
+    document.getElementById('account').value = '';
+    document.getElementById('name').value = '';
+  }
+});
+
+loadTournaments();
+</script>
+</body>
+</html>

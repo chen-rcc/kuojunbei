@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>“扩军杯”历史数据</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,sans-serif;background:#f0f4fa;padding:2rem;display:flex;justify-content:center}
+  .container{max-width:1100px;width:100%;background:#fff;border-radius:28px;padding:2rem;box-shadow:0 20px 35px -8px rgba(0,0,0,.15)}
+  h1{font-size:1.7rem;margin-bottom:.4rem}
+  .sub{color:#64748b;font-size:.9rem;margin-bottom:1.4rem}
+  select{padding:.45rem .7rem;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:.85rem;margin-bottom:1.2rem}
+  .card{border:1px solid #e9eef3;border-radius:20px;overflow:hidden;margin-bottom:1.4rem}
+  .card-title{padding:.9rem 1.2rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th{text-align:left;padding:.7rem 1rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-size:.75rem;text-transform:uppercase;color:#334155}
+  td{padding:.65rem 1rem;border-bottom:1px solid #f1f5f9}
+  tr:last-child td{border-bottom:none}
+  .rank{font-weight:700;color:#1e3a8a}
+  .points{font-weight:700}
+  .game-points{font-weight:600;color:#1e40af}
+  .empty{padding:1.5rem;text-align:center;color:#64748b;font-style:italic}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🏆 “扩军杯”历史数据</h1>
+  <div class="sub">按届查询最终排名、瑞士轮明细与淘汰赛结果</div>
+  <select id="tournamentSelect"></select>
+  <div id="app"></div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://你的项目ID.supabase.co';
+const SUPABASE_ANON_KEY = '你的 anon public key';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const appEl = document.getElementById('app');
+const selectEl = document.getElementById('tournamentSelect');
+
+async function loadTournaments(){
+  const { data } = await supabase.from('tournaments').select('*').order('created_at', { ascending: false });
+  selectEl.innerHTML = '';
+  (data || []).forEach(t => { const opt = document.createElement('option'); opt.value = t.id; opt.textContent = `${t.edition || ''} ${t.name}（${t.status}）`; selectEl.appendChild(opt); });
+  if(data && data.length) loadResult(data[0].id);
+}
+
+async function loadResult(tournamentId){
+  appEl.innerHTML = '<div class="empty">加载中…</div>';
+  const { data: result, error } = await supabase.from('tournament_results').select('*').eq('tournament_id', tournamentId).maybeSingle();
+  if(error || !result){ appEl.innerHTML = '<div class="empty">该届尚未生成最终结果</div>'; return; }
+  const ranking = result.final_ranking || [];
+  const playoff = result.playoff_data || {};
+  let html = `<div class="card"><div class="card-title">🏆 最终排名</div><table><thead><tr><th>最终排名</th><th>瑞士轮名次</th><th>选手</th><th>账号</th><th>场分</th><th>小分</th><th>淘汰赛</th></tr></thead><tbody>`;
+  ranking.forEach(p => { html += `<tr><td class="rank">${p.finalRank}</td><td>${p.swissRank}</td><td><strong>${p.name}</strong></td><td>@${p.account}</td><td class="points">${p.points}</td><td class="game-points">${p.gamePoints}</td><td>${p.playoffInfo || '\\'}</td></tr>`; });
+  html += `</tbody></table></div>`;
+  if(playoff && playoff.champion){
+    html += `<div class="card"><div class="card-title">🏅 淘汰赛结果</div><table><tbody><tr><td>冠军</td><td><strong>${getDisplay(ranking, playoff.champion)}</strong></td></tr><tr><td>亚军</td><td>${getDisplay(ranking, playoff.final ? (playoff.final.winner === playoff.final.p1 ? playoff.final.p2 : playoff.final.p1) : '')}</td></tr><tr><td>季军</td><td>${getDisplay(ranking, playoff.thirdPlace || '')}</td></tr></tbody></table></div>`;
+  }
+  appEl.innerHTML = html;
+}
+
+function getDisplay(ranking, id){ const p = ranking.find(x => x.id === id); return p ? `${p.name} (@${p.account})` : id; }
+
+selectEl.addEventListener('change', () => loadResult(parseInt(selectEl.value)));
+loadTournaments();
+</script>
+</body>
+</html>

@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>“扩军杯”编排系统 · 后台</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;background:#f0f4fa;color:#1e293b;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+  .login-wrapper{width:100%;max-width:420px;background:#fff;border-radius:28px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);padding:2.2rem 2rem}
+  .login-wrapper h1{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;color:#0f172a}
+  .login-wrapper h1 span{background:#1e3a8a;color:#fff;font-size:.8rem;font-weight:500;padding:.2rem .7rem;border-radius:40px}
+  .login-sub{color:#64748b;font-size:.9rem;margin-bottom:1.6rem}
+  .form-group{margin-bottom:1rem}
+  .form-group label{display:block;font-size:.85rem;font-weight:600;color:#334155;margin-bottom:.35rem}
+  .form-group input{width:100%;padding:.7rem .9rem;border:1.5px solid #e2e8f0;border-radius:14px;font-size:.95rem;background:#f8fafc;transition:all .15s}
+  .form-group input:focus{outline:none;border-color:#3b82f6;background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+  .login-btn{width:100%;padding:.75rem;border:none;border-radius:40px;background:#1e3a8a;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;transition:all .15s;margin-top:.5rem;box-shadow:0 4px 12px rgba(30,58,138,.3)}
+  .login-btn:hover{background:#1e40af}
+  .login-btn:active{transform:scale(.98)}
+  .login-error{color:#dc2626;font-size:.85rem;margin-top:.5rem;min-height:1.2em;font-weight:500}
+  .login-hint{margin-top:1.2rem;font-size:.78rem;color:#94a3b8;text-align:center;line-height:1.6;border-top:1px solid #e9eef3;padding-top:1rem}
+  .login-hint code{background:#f1f5f9;padding:.1rem .4rem;border-radius:6px;font-size:.78rem;color:#334155}
+  #appContainer{display:none;width:100%;max-width:1280px;background:#fff;border-radius:28px;box-shadow:0 20px 35px -8px rgba(0,0,0,.15);padding:2rem;margin:2rem auto}
+  .app-header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.2rem}
+  .app-header-bar h1{font-size:1.8rem;font-weight:600;display:flex;align-items:center;gap:.75rem;margin:0}
+  .app-header-bar h1 span{background:#1e3a8a;color:#fff;font-size:.95rem;font-weight:500;padding:.25rem .9rem;border-radius:40px}
+  .user-bar{display:flex;align-items:center;gap:.6rem;background:#f8fafc;padding:.4rem .9rem;border-radius:40px;font-size:.85rem;color:#334155}
+  .user-bar .avatar{width:28px;height:28px;border-radius:50%;background:#1e3a8a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+  .logout-btn{background:#fff;border:1px solid #cbd5e1;padding:.35rem .9rem;border-radius:40px;font-size:.8rem;font-weight:500;cursor:pointer;color:#475569}
+  .logout-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+  .subhead{color:#475569;margin-bottom:1.2rem;border-left:4px solid #3b82f6;padding-left:1rem;font-size:1rem}
+  .setup-panel{background:#f8fafc;border-radius:20px;border:1px solid #e2e8f0;padding:1.5rem;margin-bottom:1.5rem}
+  .setup-panel h2{font-size:1.05rem;font-weight:600;margin-bottom:.9rem;color:#0f172a;display:flex;align-items:center;gap:.5rem}
+  .create-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
+  .create-row label{display:flex;align-items:center;gap:.35rem;font-size:.85rem;color:#334155}
+  .create-row input,.create-row select{padding:.4rem .6rem;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-size:.85rem}
+  .player-inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.75rem;margin-bottom:1rem}
+  .player-input-row{display:flex;align-items:center;gap:.5rem;background:#fff;padding:.5rem .75rem;border-radius:12px;border:1px solid #e2e8f0}
+  .player-input-row .idx{font-weight:600;color:#64748b;font-size:.8rem;width:1.5rem;flex-shrink:0}
+  .player-input-row input{border:none;border-bottom:1px solid #cbd5e1;padding:.3rem .2rem;font-size:.85rem;background:transparent;flex:1;min-width:0}
+  .player-input-row input:focus{outline:none;border-bottom-color:#3b82f6}
+  .player-input-row input.account-input{flex:0 0 6.5rem;width:6.5rem;text-align:center}
+  .player-input-row .remove-btn{background:none;border:none;color:#ef4444;cursor:pointer;font-size:1rem;padding:.2rem;line-height:1;flex-shrink:0}
+  .setup-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:.5rem}
+  .setup-actions .hint{font-size:.8rem;color:#64748b;margin-left:auto}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;background:#f8fafc;padding:1rem 1.5rem;border-radius:60px}
+  .round-info{display:flex;align-items:center;gap:1rem}
+  .round-badge{background:#dbeafe;color:#1e40af;padding:.4rem 1.1rem;border-radius:30px;font-weight:600;font-size:.9rem;white-space:nowrap}
+  .btn-group{display:flex;gap:.6rem;flex-wrap:wrap}
+  button{background:#fff;border:1px solid #cbd5e1;padding:.55rem 1.2rem;border-radius:40px;font-weight:500;font-size:.85rem;cursor:pointer;transition:all .15s ease;color:#1e293b;display:inline-flex;align-items:center;gap:.4rem;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+  button:hover{background:#f1f5f9;border-color:#94a3b8}
+  button.primary{background:#1e3a8a;border-color:#1e3a8a;color:#fff;box-shadow:0 4px 8px rgba(30,58,138,.2)}
+  button.primary:hover{background:#1e40af;border-color:#1e40af}
+  button.success{background:#16a34a;border-color:#16a34a;color:#fff;box-shadow:0 4px 8px rgba(22,163,74,.2)}
+  button.success:hover{background:#15803d;border-color:#15803d}
+  button.warning{background:#d97706;border-color:#d97706;color:#fff}
+  button.warning:hover{background:#b45309;border-color:#b45309}
+  button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
+  button.danger:hover{background:#b91c1c;border-color:#b91c1c}
+  button:disabled{opacity:.4;pointer-events:none;filter:grayscale(.6)}
+  .tournament-grid{display:flex;flex-direction:column;gap:1.8rem}
+  .section-card{background:#fff;border-radius:20px;border:1px solid #e9eef3;overflow:hidden}
+  .section-title{padding:.9rem 1.3rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:.5rem;color:#0f172a}
+  .pairings-list{padding:.25rem 0}
+  .pairing-row{display:flex;align-items:center;padding:.7rem 1.3rem;border-bottom:1px solid #f1f5f9;gap:.5rem;flex-wrap:wrap}
+  .pairing-row:last-child{border-bottom:none}
+  .pairing-row:hover{background:#fafcff}
+  .board-number{width:2rem;font-weight:600;color:#64748b;font-size:.85rem;flex-shrink:0}
+  .player-cell{flex:1;display:flex;align-items:center;gap:.45rem;font-weight:500;min-width:0}
+  .player-cell.black{justify-content:flex-start}
+  .player-cell.white{justify-content:flex-end;text-align:right}
+  .player-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .player-account{font-size:.7rem;color:#64748b;margin-left:.2rem}
+  .color-badge{font-size:.6rem;background:#e2e8f0;padding:.05rem .4rem;border-radius:12px;color:#334155;flex-shrink:0}
+  .vs-badge{color:#94a3b8;font-weight:400;font-size:.75rem;background:#f1f5f9;padding:.1rem .5rem;border-radius:20px;flex-shrink:0}
+  .score-inputs{display:flex;align-items:center;gap:.25rem;margin-left:.4rem;flex-shrink:0}
+  .score-inputs input{width:3rem;padding:.25rem .15rem;border:1px solid #cbd5e1;border-radius:8px;text-align:center;font-size:.85rem;font-weight:500;background:#fff}
+  .score-inputs input:focus{outline:2px solid #3b82f6;border-color:transparent}
+  .score-inputs input:disabled{background:#f1f5f9;color:#64748b}
+  .score-sep{color:#94a3b8;font-weight:500}
+  .bye-row{background:#fef9e7;border-left:4px solid #eab308;padding:.7rem 1.3rem;color:#854d0e;display:flex;align-items:center;gap:.8rem;font-weight:500;flex-wrap:wrap}
+  .bye-row .player-name{font-weight:700;color:#92400e}
+  .bye-badge{margin-left:auto;background:#fde68a;color:#92400e;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600;white-space:nowrap}
+  .standings-table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .standings-table th{text-align:left;padding:.8rem 1rem .55rem 1rem;font-weight:600;color:#334155;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-size:.75rem;text-transform:uppercase;letter-spacing:.3px}
+  .standings-table td{padding:.7rem 1rem;border-bottom:1px solid #f1f5f9;color:#1e293b}
+  .standings-table tr:last-child td{border-bottom:none}
+  .standings-table .rank{font-weight:600;color:#1e3a8a}
+  .standings-table .points{font-weight:700;color:#0f172a}
+  .standings-table .game-points{font-weight:600;color:#1e40af}
+  .standings-table .opponents{font-size:.75rem;color:#64748b;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tiebreak-note{font-size:.65rem;color:#94a3b8;margin-left:.2rem}
+  .tiebreak-pending{font-size:.65rem;color:#d97706;margin-left:.2rem;font-weight:600}
+  .empty-message{padding:1.3rem;color:#64748b;text-align:center;font-style:italic}
+  .footer-note{margin-top:1.3rem;color:#94a3b8;font-size:.8rem;text-align:center;border-top:1px solid #e9eef3;padding-top:1rem}
+  .badge-warning{background:#fef3c7;color:#92400e;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500;margin-left:.4rem}
+  .badge-info{background:#dbeafe;color:#1e40af;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
+  .badge-success{background:#dcfce7;color:#166534;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
+  .badge-danger{background:#fee2e2;color:#b91c1c;padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
+  .bracket{display:flex;flex-direction:column;gap:1.3rem;padding:1.3rem}
+  .bracket-round{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+  .bracket-match{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:.9rem 1rem;min-width:280px;text-align:center}
+  .bracket-match .match-label{font-size:.7rem;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.45rem}
+  .bracket-match .bracket-player{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;font-weight:500;gap:.4rem}
+  .bracket-match .winner{color:#16a34a;font-weight:700}
+  .bracket-match .loser{color:#94a3b8}
+  .bracket-vs{font-size:.75rem;color:#94a3b8;margin:.2rem 0}
+  .bracket-match input.playoff-score{width:3rem;padding:.25rem .15rem;border:1px solid #cbd5e1;border-radius:8px;text-align:center;font-size:.85rem;font-weight:500;background:#fff}
+  .bracket-match input.playoff-score:focus{outline:2px solid #3b82f6;border-color:transparent}
+  .bracket-match input.playoff-score:disabled{background:#f1f5f9;color:#64748b}
+  .bracket-match .confirm-row{margin-top:.5rem;display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap}
+  .bracket-match .confirm-row button{padding:.35rem .9rem;font-size:.8rem}
+  .color-picker-hint{font-size:.7rem;color:#64748b;margin-top:.25rem}
+  .champion-box{text-align:center;padding:1.3rem;background:#fef9e7;border-radius:16px;border:2px solid #eab308;margin-top:.9rem}
+  .champion-box .title{font-size:.85rem;color:#92400e;font-weight:600}
+  .champion-box .name{font-size:1.4rem;font-weight:700;color:#0f172a;margin-top:.2rem}
+  .swiss-detail-table{width:100%;border-collapse:collapse;font-size:.8rem}
+  .swiss-detail-table th{text-align:left;padding:.6rem .8rem;background:#f9fcff;border-bottom:1px solid #e2e8f0;font-weight:600;color:#334155;font-size:.7rem;text-transform:uppercase;white-space:nowrap}
+  .swiss-detail-table td{padding:.5rem .8rem;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+  .swiss-detail-table tr:last-child td{border-bottom:none}
+  .swiss-detail-table .result-win{color:#16a34a;font-weight:600}
+  .swiss-detail-table .result-loss{color:#dc2626;font-weight:600}
+  .swiss-detail-table .result-draw{color:#d97706;font-weight:600}
+  .swiss-detail-table .result-bye{color:#92400e;font-weight:600}
+  .swiss-detail-table .rank-cell{font-weight:700;color:#1e3a8a;font-size:.85rem}
+  .swiss-detail-table .playoff-cell{font-size:.75rem;color:#334155;line-height:1.5}
+  .swiss-detail-table .final-rank-cell{font-weight:700;color:#0f172a}
+  .info-banner{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:.75rem 1rem;border-radius:14px;font-size:.85rem;margin-bottom:.9rem}
+  .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+  .modal-box{background:#fff;border-radius:24px;max-width:460px;width:100%;padding:1.4rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.35)}
+  .modal-box h3{font-size:1.05rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .modal-box p{color:#475569;font-size:.85rem;margin-bottom:.9rem}
+  .modal-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.4rem}
+  .tiebreak-options{display:flex;flex-wrap:wrap;gap:.4rem}
+  .tiebreak-options button{background:#fff;border:1.5px solid #cbd5e1;padding:.5rem .9rem;border-radius:14px;font-weight:600;font-size:.85rem}
+  .tiebreak-options button.selected{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+  .tiebreak-options button:hover{border-color:#3b82f6}
+  .tiebreak-note-text{font-size:.72rem;color:#94a3b8;margin-top:.4rem}
+  .color-choice-btns{display:flex;gap:.7rem;justify-content:center;margin:.9rem 0}
+  .color-choice-btn{flex:1;padding:.9rem;border-radius:16px;font-weight:700;font-size:.95rem;border:2px solid #cbd5e1;background:#fff;cursor:pointer}
+  .color-choice-btn.black-choice{border-color:#1e293b;color:#1e293b}
+  .color-choice-btn.black-choice:hover{background:#1e293b;color:#fff}
+  .color-choice-btn.white-choice{border-color:#94a3b8;color:#475569}
+  .color-choice-btn.white-choice:hover{background:#f1f5f9;border-color:#64748b}
+  @media(max-width:750px){
+    .container{padding:1rem}
+    .player-inputs{grid-template-columns:1fr}
+    .standings-table th,.standings-table td{padding:.5rem .7rem}
+    .bracket-round{gap:1rem}
+    .swiss-detail-table th,.swiss-detail-table td{padding:.4rem .45rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="login-wrapper" id="loginPage">
+  <h1>🏆 “扩军杯”编排系统 <span>管理员登录</span></h1>
+  <div class="login-sub">使用 Supabase Auth 邮箱与密码登录</div>
+  <div class="form-group">
+    <label>邮箱</label>
+    <input type="email" id="loginEmail" placeholder="管理员邮箱" autocomplete="username">
+  </div>
+  <div class="form-group">
+    <label>密码</label>
+    <input type="password" id="loginPassword" placeholder="请输入密码" autocomplete="current-password">
+  </div>
+  <button class="login-btn" id="loginBtn">登录</button>
+  <div class="login-error" id="loginError"></div>
+  <div class="login-hint">
+    管理员注册：<code>联系chen-rcc</code><br>
+    登录状态由 Supabase Auth 维护。
+  </div>
+</div>
+
+<div id="appContainer">
+  <div class="app-header-bar">
+    <h1>🏆 “扩军杯”编排系统 <span>后台</span></h1>
+    <div class="user-bar">
+      <div class="avatar" id="userAvatar">C</div>
+      <span id="userNameDisplay">chenrcc</span>
+      <button class="logout-btn" id="logoutBtn">退出登录</button>
+    </div>
+  </div>
+
+  <div class="subhead">多届赛事 · 报名开关 · 瑞士 / 瑞士+前4单败 · 反黑白棋 / 黑白棋 · 报名导入 · Supabase Auth</div>
+
+  <div class="setup-panel" id="editionPanel">
+    <h2>🏆 赛事届次</h2>
+    <div class="create-row">
+      <label>当前届
+        <select id="tournamentSelect" style="min-width:16rem"></select>
+      </label>
+      <button id="refreshTournamentsBtn">🔄 刷新届次</button>
+      <button id="newTournamentBtn" class="primary">＋ 新建一届</button>
+      <button id="toggleRegBtn" class="warning">⏸ 关闭报名</button>
+    </div>
+    <div id="editionInfo" style="font-size:.85rem;color:#334155;"></div>
+  </div>
+
+  <div class="setup-panel" id="createPanel">
+    <h2>🏗️ 创建比赛</h2>
+    <div class="create-row">
+      <label>名称 <input id="tName" placeholder="扩军杯 2025" style="width:9rem"></label>
+      <label>届次 <input id="tEdition" placeholder="第 3 届" style="width:6rem"></label>
+      <label>赛制
+        <select id="tFormat">
+          <option value="swiss">瑞士轮</option>
+          <option value="swiss_single">瑞士 + 前4单败</option>
+        </select>
+      </label>
+      <label>规则
+        <select id="tRule">
+          <option value="anti">反黑白棋（分少者胜）</option>
+          <option value="normal">黑白棋（分大者胜）</option>
+        </select>
+      </label>
+      <label>瑞士轮数 <input id="tSwissRounds" type="number" value="3" min="1" max="9" style="width:4rem"></label>
+      <label><input type="checkbox" id="tRegOpen" checked> 开放报名</label>
+      <button id="createTournamentBtn" class="primary">创建比赛</button>
+    </div>
+  </div>
+
+  <div class="setup-panel" id="setupPanel">
+    <h2>📝 选手数据 <span class="badge-info" id="playerCountBadge">0 人</span></h2>
+    <div class="player-inputs" id="playerInputsContainer"></div>
+    <div class="setup-actions">
+      <button id="addPlayerBtn" class="primary">＋ 添加选手</button>
+      <button id="importRegBtn" class="primary">📥 从报名表导入</button>
+      <button id="startTournamentBtn" class="success">▶ 开始比赛</button>
+      <span class="hint" id="ruleHint">至少 2 人；瑞士+前4单败需 ≥4 人</span>
+    </div>
+  </div>
+
+  <div class="controls" id="controlBar" style="display:none;">
+    <div class="round-info">
+      <div class="round-badge" id="roundDisplay">第 1 轮 / 共 3 轮</div>
+      <span id="roundStatus" class="badge-warning">⏳ 瑞士轮进行中</span>
+    </div>
+    <div class="btn-group">
+      <button id="prevRoundBtn">◀ 上一轮</button>
+      <button id="nextRoundBtn" class="success">完成本轮 → 下一轮 ▶</button>
+      <button id="resetBtn">⟲ 重置比赛</button>
+    </div>
+  </div>
+
+  <div class="tournament-grid" id="mainContent" style="display:none;">
+    <div id="playoffInfoBanner" class="info-banner" style="display:none;"></div>
+    <div class="section-card">
+      <div class="section-title">⚔️ 本轮对阵 · 实时比分（黑左白右）</div>
+      <div id="pairingsContainer" class="pairings-list"></div>
+    </div>
+    <div class="section-card">
+      <div class="section-title">🏆 当前排名
+        <span class="badge-info" id="rankRuleBadge" style="margin-left:auto;">场分 → 小分 → 直胜 → 裁判加赛</span>
+      </div>
+      <div id="standingsContainer"></div>
+    </div>
+    <div class="section-card" id="playoffSection" style="display:none;">
+      <div class="section-title">🏅 淘汰赛（瑞士轮前4）
+        <span class="badge-success" id="playoffStatusBadge" style="margin-left:auto;">半决赛 → 决赛 / 季军赛</span>
+      </div>
+      <div id="playoffContainer"></div>
+    </div>
+    <div class="section-card" id="swissDetailSection" style="display:none;">
+      <div class="section-title">📋 瑞士轮每轮对手及积分明细</div>
+      <div id="swissDetailContainer"></div>
+    </div>
+  </div>
+
+  <div class="footer-note" id="footerNote" style="display:none;"></div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://你的项目ID.supabase.co';
+const SUPABASE_ANON_KEY = '你的 anon public key';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.__supabase = supabase;
+window.dispatchEvent(new Event('supabase-ready'));
+</script>
+
+<script>
+(function(){
+  let PLAYERS = [];
+  let TOTAL_ROUNDS = 3;
+  let currentRound = 1;
+  let rounds = [];
+  let pointsHistory = {};
+  let gamePointsHistory = {};
+  let opponents = {};
+  let tournamentStarted = false;
+  let playoffStage = 'none';
+  let playoffData = { semis: [], final: null, third: null, champion: null, thirdPlace: null };
+  let playoffEnabled = false;
+  let tiebreakDecisions = {};
+  let colorChoices = {};
+
+  let format = 'swiss';
+  let rule = 'anti';
+  let currentTournament = null;
+  let allTournaments = [];
+  let currentUser = null;
+
+  const SCORE_SUM = 64;
+  let BYE_GAME_POINTS = 31;
+
+  function sb(){ return window.__supabase; }
+  function fmtLabel(f){ return f === 'swiss_single' ? '瑞士+前4单败' : '瑞士轮'; }
+  function ruleLabel(r){ return r === 'anti' ? '反黑白棋' : '黑白棋'; }
+
+  async function checkSession(){
+    if(!sb()){ setTimeout(checkSession, 300); return; }
+    const { data: { session } } = await sb().auth.getSession();
+    if(session && session.user){ currentUser = session.user; showApp(session.user.email); }
+    else { showLoginPage(); }
+  }
+
+  async function login(){
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const errEl = document.getElementById('loginError');
+    if(!email || !password){ errEl.textContent = '请输入邮箱和密码'; return; }
+    if(!sb()){ errEl.textContent = 'Supabase 尚未初始化'; return; }
+    errEl.textContent = '';
+    const { data, error } = await sb().auth.signInWithPassword({ email, password });
+    if(error){ errEl.textContent = error.message; return; }
+    currentUser = data.user;
+    showApp(data.user.email);
+  }
+
+  async function logout(){
+    if(sb()) await sb().auth.signOut();
+    currentUser = null;
+    closeColorModal(); closeTiebreakModal();
+    showLoginPage();
+  }
+
+  function showLoginPage(){
+    document.getElementById('loginPage').style.display = 'block';
+    document.getElementById('appContainer').style.display = 'none';
+    document.getElementById('loginError').textContent = '';
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPassword').value = '';
+  }
+
+  function showApp(email){
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('appContainer').style.display = 'block';
+    const name = email ? email.split('@')[0] : 'admin';
+    document.getElementById('userNameDisplay').textContent = name;
+    document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+    initAfterLogin();
+  }
+
+  function initAfterLogin(){
+    resetTournamentState(true);
+    if(sb()) loadTournaments();
+    else setTimeout(() => { if(sb()) loadTournaments(); }, 500);
+  }
+
+  // ==================== 届次管理 + 报名开关 ====================
+  async function loadTournaments(){
+    if(!sb()) return;
+    const { data, error } = await sb().from('tournaments').select('*').order('created_at', { ascending: false });
+    if(error){ console.error(error); return; }
+    allTournaments = data || [];
+    const sel = document.getElementById('tournamentSelect');
+    sel.innerHTML = '';
+    if(allTournaments.length === 0){
+      sel.innerHTML = '<option value="">暂无比赛，请先创建</option>';
+    } else {
+      allTournaments.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = `${t.edition || ''} ${t.name}（${fmtLabel(t.format)} / ${ruleLabel(t.rule)}）${t.status === 'finished' ? ' · 已结束' : ''}${t.registration_open ? ' · 报名开放' : ' · 报名关闭'}`;
+        sel.appendChild(opt);
+      });
+      if(currentTournament){ sel.value = currentTournament.id; }
+      else {
+        currentTournament = allTournaments[0];
+        sel.value = currentTournament.id;
+        await loadTournamentById(currentTournament.id);
+      }
+    }
+    updateEditionInfo();
+    updateToggleRegButton();
+  }
+
+  function updateEditionInfo(){
+    const el = document.getElementById('editionInfo');
+    if(!currentTournament){ el.textContent = '尚未选择届次。请先创建或选择一届比赛。'; return; }
+    const regBadge = currentTournament.registration_open
+      ? '<span class="badge-success">报名开放</span>'
+      : '<span class="badge-danger">报名关闭</span>';
+    el.innerHTML = `当前届：<strong>${currentTournament.edition || ''} ${currentTournament.name}</strong> · 赛制：${fmtLabel(currentTournament.format)} · 规则：${ruleLabel(currentTournament.rule)} · 瑞士轮数：${currentTournament.swiss_rounds} · 状态：${currentTournament.status} ${regBadge}`;
+  }
+
+  function updateToggleRegButton(){
+    const btn = document.getElementById('toggleRegBtn');
+    if(!btn) return;
+    if(!currentTournament){ btn.disabled = true; btn.textContent = '⏸ 关闭报名'; return; }
+    btn.disabled = false;
+    btn.textContent = currentTournament.registration_open ? '⏸ 关闭报名' : '▶ 开放报名';
+    btn.className = currentTournament.registration_open ? 'danger' : 'success';
+  }
+
+  async function toggleRegistration(){
+    if(!sb() || !currentTournament) return;
+    const newVal = !currentTournament.registration_open;
+    const { error } = await sb().from('tournaments')
+      .update({ registration_open: newVal })
+      .eq('id', currentTournament.id);
+    if(error){ alert('操作失败：' + error.message); return; }
+    currentTournament.registration_open = newVal;
+    await loadTournaments();
+    updateEditionInfo();
+    updateToggleRegButton();
+    alert(newVal ? '✅ 已开放报名' : '⏸ 已关闭报名');
+  }
+
+  async function loadTournamentById(id){
+    if(!sb()) return;
+    const t = allTournaments.find(x => x.id === id);
+    if(!t) return;
+    currentTournament = t;
+    format = t.format; rule = t.rule; TOTAL_ROUNDS = t.swiss_rounds;
+    BYE_GAME_POINTS = (rule === 'anti') ? 31 : 33;
+
+    const { data: roundsData, error } = await sb().from('rounds')
+      .select('*').eq('tournament_id', id).order('round_number', { ascending: true });
+    if(error){ console.error(error); }
+
+    if(roundsData && roundsData.length > 0){ restoreState(roundsData[roundsData.length - 1].data); }
+    else { resetTournamentState(true); }
+    updateEditionInfo();
+    updateToggleRegButton();
+    updateRuleHint();
+    render();
+  }
+
+  function restoreState(state){
+    if(!state) return;
+    PLAYERS = state.players || [];
+    rounds = state.rounds || [];
+    currentRound = state.currentRound || 1;
+    TOTAL_ROUNDS = state.totalRounds || TOTAL_ROUNDS;
+    format = state.format || format;
+    rule = state.rule || rule;
+    playoffEnabled = !!state.playoffEnabled;
+    playoffStage = state.playoffStage || 'none';
+    playoffData = state.playoffData || { semis:[], final:null, third:null, champion:null, thirdPlace:null };
+    BYE_GAME_POINTS = (rule === 'anti') ? 31 : 33;
+
+    pointsHistory = {}; gamePointsHistory = {}; opponents = {};
+    PLAYERS.forEach(p => { pointsHistory[p.id] = []; gamePointsHistory[p.id] = []; opponents[p.id] = new Set(); });
+
+    rounds.forEach(rd => {
+      if(rd.completed){
+        PLAYERS.forEach(p => { while(pointsHistory[p.id].length < rd.round){ pointsHistory[p.id].push(0); gamePointsHistory[p.id].push(0); } });
+        rd.pairings.forEach(([blackId, whiteId], idx) => {
+          const score = rd.scores[idx];
+          if(!score) return;
+          let b = parseFloat(score[0]); let w = parseFloat(score[1]);
+          if(isNaN(b)) b = 0; if(isNaN(w)) w = 0;
+          gamePointsHistory[blackId][rd.round-1] = b; gamePointsHistory[whiteId][rd.round-1] = w;
+          if(rule === 'anti'){
+            if(b < w){ pointsHistory[blackId][rd.round-1]=1; pointsHistory[whiteId][rd.round-1]=0; }
+            else if(w < b){ pointsHistory[blackId][rd.round-1]=0; pointsHistory[whiteId][rd.round-1]=1; }
+            else { pointsHistory[blackId][rd.round-1]=0.5; pointsHistory[whiteId][rd.round-1]=0.5; }
+          } else {
+            if(b > w){ pointsHistory[blackId][rd.round-1]=1; pointsHistory[whiteId][rd.round-1]=0; }
+            else if(w > b){ pointsHistory[blackId][rd.round-1]=0; pointsHistory[whiteId][rd.round-1]=1; }
+            else { pointsHistory[blackId][rd.round-1]=0.5; pointsHistory[whiteId][rd.round-1]=0.5; }
+          }
+          opponents[blackId].add(whiteId); opponents[whiteId].add(blackId);
+        });
+        if(rd.bye){ pointsHistory[rd.bye][rd.round-1] = 1; gamePointsHistory[rd.bye][rd.round-1] = BYE_GAME_POINTS; }
+      }
+    });
+
+    tournamentStarted = PLAYERS.length > 0 && rounds.length > 0;
+    document.getElementById('setupPanel').style.display = tournamentStarted ? 'none' : 'block';
+    document.getElementById('controlBar').style.display = tournamentStarted ? 'flex' : 'none';
+    document.getElementById('mainContent').style.display = tournamentStarted ? 'flex' : 'none';
+    document.getElementById('footerNote').style.display = tournamentStarted ? 'block' : 'none';
+    document.getElementById('playoffInfoBanner').style.display = tournamentStarted ? 'block' : 'none';
+    renderPlayerInputs();
+  }
+
+  async function createTournament(){
+    if(!sb()){ alert('Supabase 尚未初始化'); return; }
+    const name = document.getElementById('tName').value.trim() || '未命名比赛';
+    const edition = document.getElementById('tEdition').value.trim();
+    const fmt = document.getElementById('tFormat').value;
+    const rl = document.getElementById('tRule').value;
+    const swissR = parseInt(document.getElementById('tSwissRounds').value) || 3;
+    const regOpen = document.getElementById('tRegOpen').checked;
+
+    const { data, error } = await sb().from('tournaments').insert({
+      name, edition, format: fmt, rule: rl, swiss_rounds: swissR, status: 'draft', registration_open: regOpen
+    }).select().single();
+    if(error){ alert('创建失败：' + error.message); return; }
+
+    currentTournament = data;
+    format = fmt; rule = rl; TOTAL_ROUNDS = swissR;
+    BYE_GAME_POINTS = (rule === 'anti') ? 31 : 33;
+    await loadTournaments();
+    document.getElementById('tournamentSelect').value = data.id;
+    resetTournamentState(true);
+    updateEditionInfo(); updateToggleRegButton(); updateRuleHint();
+    alert('✅ 已创建：' + name);
+  }
+
+  async function importRegistrations(){
+    if(!sb() || !currentTournament){ alert('请先选择或创建一届比赛'); return; }
+    const { data, error } = await sb().from('registrations')
+      .select('account,name').eq('tournament_id', currentTournament.id)
+      .order('created_at', { ascending: true });
+    if(error){ alert('读取报名失败：' + error.message); return; }
+    if(!data || data.length === 0){ alert('该届暂无报名记录'); return; }
+    PLAYERS = data.map((r, i) => ({ id: 'p' + (i + 1), account: r.account, name: r.name }));
+    renderPlayerInputs();
+    alert(`已导入 ${PLAYERS.length} 名报名选手`);
+  }
+
+  function getPlayer(id){ return PLAYERS.find(p => p.id === id); }
+  function getPlayerName(id){ const p = getPlayer(id); return p ? p.name : id; }
+  function getPlayerDisplay(id){ const p = getPlayer(id); if(!p) return id; return p.account ? `${p.name} (@${p.account})` : p.name; }
+  function getTotalPoints(id){ return (pointsHistory[id]||[]).reduce((s,v)=>s+(v||0),0); }
+  function getTotalGamePoints(id){ return (gamePointsHistory[id]||[]).reduce((s,v)=>s+(v||0),0); }
+
+  function renderPlayerInputs(){
+    const c = document.getElementById('playerInputsContainer');
+    if(!c) return;
+    c.innerHTML = '';
+    PLAYERS.forEach((p, idx) => {
+      const row = document.createElement('div');
+      row.className = 'player-input-row';
+      row.innerHTML = `
+        <span class="idx">${idx+1}</span>
+        <input type="text" class="account-input" placeholder="账号名" value="${p.account||''}" data-idx="${idx}">
+        <input type="text" class="name-input" placeholder="姓名" value="${p.name||''}" data-idx="${idx}">
+        <button class="remove-btn" title="删除该选手" data-idx="${idx}">✕</button>`;
+      c.appendChild(row);
+    });
+    document.getElementById('playerCountBadge').innerText = PLAYERS.filter(p => (p.name||'').trim() !== '').length + ' 人';
+    bindInputEvents();
+  }
+
+  function bindInputEvents(){
+    const c = document.getElementById('playerInputsContainer');
+    c.querySelectorAll('.name-input, .account-input').forEach(inp => {
+      inp.addEventListener('input', function(){
+        const idx = parseInt(this.dataset.idx);
+        if(this.classList.contains('name-input')) PLAYERS[idx].name = this.value;
+        else PLAYERS[idx].account = this.value;
+        document.getElementById('playerCountBadge').innerText = PLAYERS.filter(p => (p.name||'').trim() !== '').length + ' 人';
+      });
+    });
+    c.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', function(){ PLAYERS.splice(parseInt(this.dataset.idx), 1); renderPlayerInputs(); });
+    });
+  }
+
+  function addPlayer(){
+    PLAYERS.push({ id: 'temp_'+Date.now()+'_'+PLAYERS.length, account:'', name:'' });
+    renderPlayerInputs();
+    const c = document.getElementById('playerInputsContainer');
+    const last = c.lastElementChild;
+    if(last){ const n = last.querySelector('.name-input'); if(n) n.focus(); }
+  }
+
+  function startTournament(){
+    if(!currentTournament){ alert('请先创建或选择一届比赛！'); return; }
+    const valid = PLAYERS.filter(p => (p.name||'').trim() !== '');
+    const min = (format === 'swiss_single') ? 4 : 2;
+    if(valid.length < min){ alert(`至少需要 ${min} 名有效选手！`); return; }
+
+    PLAYERS = valid.map((p, idx) => ({ id: 'p' + (idx + 1), account: (p.account||'').trim() || `user${idx+1}`, name: p.name.trim() }));
+    currentRound = 1; rounds = []; pointsHistory = {}; gamePointsHistory = {}; opponents = {};
+    playoffStage = 'none';
+    playoffData = { semis:[], final:null, third:null, champion:null, thirdPlace:null };
+    playoffEnabled = (format === 'swiss_single' && PLAYERS.length >= 4);
+    tiebreakDecisions = {}; colorChoices = {};
+
+    PLAYERS.forEach(p => { pointsHistory[p.id] = []; gamePointsHistory[p.id] = []; opponents[p.id] = new Set(); });
+    tournamentStarted = true;
+
+    document.getElementById('setupPanel').style.display = 'none';
+    document.getElementById('controlBar').style.display = 'flex';
+    document.getElementById('mainContent').style.display = 'flex';
+    document.getElementById('footerNote').style.display = 'block';
+
+    const banner = document.getElementById('playoffInfoBanner');
+    banner.style.display = 'block';
+    if(playoffEnabled) banner.innerText = `✅ 当前 ${PLAYERS.length} 人，瑞士轮结束后将举行 4 人单败淘汰赛（前4名）+ 三四名决赛。`;
+    else if(format === 'swiss_single') banner.innerText = `ℹ️ 当前 ${PLAYERS.length} 人（＜4），仅进行瑞士轮，不举行淘汰赛。`;
+    else banner.innerText = `ℹ️ 当前赛制为纯瑞士轮，不举行淘汰赛。`;
+
+    updateFooterNote();
+    generateRound(1);
+    render();
+    syncStateToSupabase();
+  }
+
+  function updateRuleHint(){
+    const h = document.getElementById('ruleHint');
+    if(!h) return;
+    h.textContent = (format === 'swiss_single') ? '至少 4 人；比分和参考 64，不强制，不能超 64' : '至少 2 人；比分和参考 64，不强制，不能超 64';
+  }
+
+  function updateFooterNote(){
+    const fn = document.getElementById('footerNote');
+    if(!fn) return;
+    const ruleText = (rule === 'anti') ? '反黑白棋：分数少者胜，分数相等平局；轮空场分+1、小分+31。' : '黑白棋：分数大者胜，分数相等平局；轮空场分+1、小分+33。';
+    const formatText = (format === 'swiss_single') ? '瑞士+前4单败：瑞士轮前4进入单败淘汰赛（半决赛1v4、2v3，胜者决赛，负者季军赛）。' : '纯瑞士轮：不举行淘汰赛。';
+    fn.innerText = `⚡ 规则：${ruleText} ${formatText} 每场比分和参考64，可改但不超过64；自动填充。黑左白右；同分同小分比直胜，仍相同由裁判一键加赛。淘汰赛每场填完比分点“确定”；淘汰赛平局按瑞士轮排名高者胜；排名高者有选色权。`;
+  }
+
+  function generatePairingsForRound(roundNum){
+    const scored = PLAYERS.map(p => ({ id: p.id, account: p.account, name: p.name, points: getTotalPoints(p.id), gamePoints: getTotalGamePoints(p.id) }));
+    scored.sort((a,b) => {
+      if(b.points !== a.points) return b.points - a.points;
+      if(a.gamePoints !== b.gamePoints) return a.gamePoints - b.gamePoints;
+      return a.account.localeCompare(b.account);
+    });
+
+    let byeId = null;
+    let available = [...scored];
+    if(available.length % 2 === 1){
+      if(roundNum === 1){
+        const ri = Math.floor(Math.random() * available.length);
+        byeId = available[ri].id; available.splice(ri, 1);
+      } else {
+        const hadBye = new Set(); rounds.forEach(r => { if(r.bye) hadBye.add(r.bye); });
+        for(let i = available.length - 1; i >= 0; i--){ if(!hadBye.has(available[i].id)){ byeId = available[i].id; available.splice(i, 1); break; } }
+        if(byeId === null && available.length > 0){ byeId = available[available.length - 1].id; available.pop(); }
+      }
+    }
+
+    const allowed = new Map();
+    available.forEach(p => {
+      const set = new Set();
+      available.forEach(q => { if(q.id !== p.id && !opponents[p.id].has(q.id)) set.add(q.id); });
+      allowed.set(p.id, set);
+    });
+
+    const ids = available.map(p => p.id);
+    function findMatching(remaining){
+      if(remaining.length === 0) return [];
+      if(remaining.length % 2 !== 0) return null;
+      const first = remaining[0];
+      const candidates = remaining.slice(1).filter(id => allowed.get(first).has(id));
+      for(const opp of candidates){ const next = remaining.filter(id => id !== first && id !== opp); const sub = findMatching(next); if(sub !== null) return [[first, opp], ...sub]; }
+      return null;
+    }
+
+    let raw = findMatching(ids);
+    if(raw === null){ raw = []; for(let i = 0; i < ids.length; i += 2){ if(i + 1 < ids.length) raw.push([ids[i], ids[i+1]]); } }
+
+    const finalPairings = raw.map(([id1, id2]) => Math.random() < 0.5 ? [id1, id2] : [id2, id1]);
+    return { pairings: finalPairings, bye: byeId };
+  }
+
+  function generateRound(roundNum){
+    if(rounds.some(r => r.round === roundNum)) return;
+    const { pairings, bye } = generatePairingsForRound(roundNum);
+    rounds.push({ round: roundNum, pairings, bye, completed: false, scores: {} });
+    rounds.sort((a,b) => a.round - b.round);
+    PLAYERS.forEach(p => {
+      while(pointsHistory[p.id].length < roundNum - 1){ pointsHistory[p.id].push(0); gamePointsHistory[p.id].push(0); }
+      if(pointsHistory[p.id].length === roundNum - 1){ pointsHistory[p.id].push(0); gamePointsHistory[p.id].push(0); }
+    });
+  }
+
+  function updateScore(roundNum, pairIndex, blackScore, whiteScore){
+    const rd = rounds.find(r => r.round === roundNum); if(!rd) return;
+    rd.scores[pairIndex] = [blackScore, whiteScore];
+    recalcRoundPoints(rd); renderStandings(); debounceSync();
+  }
+
+  function recalcRoundPoints(roundData){
+    const rn = roundData.round;
+    PLAYERS.forEach(p => { while(pointsHistory[p.id].length < rn){ pointsHistory[p.id].push(0); gamePointsHistory[p.id].push(0); } pointsHistory[p.id][rn-1] = 0; gamePointsHistory[p.id][rn-1] = 0; });
+
+    roundData.pairings.forEach(([blackId, whiteId], idx) => {
+      const score = roundData.scores[idx]; if(!score) return;
+      let b = parseFloat(score[0]); let w = parseFloat(score[1]); if(isNaN(b)) b = 0; if(isNaN(w)) w = 0;
+      gamePointsHistory[blackId][rn-1] = b; gamePointsHistory[whiteId][rn-1] = w;
+      if(rule === 'anti'){
+        if(b < w){ pointsHistory[blackId][rn-1]=1; pointsHistory[whiteId][rn-1]=0; }
+        else if(w < b){ pointsHistory[blackId][rn-1]=0; pointsHistory[whiteId][rn-1]=1; }
+        else { pointsHistory[blackId][rn-1]=0.5; pointsHistory[whiteId][rn-1]=0.5; }
+      } else {
+        if(b > w){ pointsHistory[blackId][rn-1]=1; pointsHistory[whiteId][rn-1]=0; }
+        else if(w > b){ pointsHistory[blackId][rn-1]=0; pointsHistory[whiteId][rn-1]=1; }
+        else { pointsHistory[blackId][rn-1]=0.5; pointsHistory[whiteId][rn-1]=0.5; }
+      }
+    });
+    if(roundData.bye){ pointsHistory[roundData.bye][rn-1] = 1; gamePointsHistory[roundData.bye][rn-1] = BYE_GAME_POINTS; }
+  }
+
+  function headToHead(playerA, playerB){
+    for(const rd of rounds){
+      if(!rd.completed) continue;
+      for(const [blackId, whiteId] of rd.pairings){
+        if((blackId === playerA && whiteId === playerB) || (blackId === playerB && whiteId === playerA)){
+          const idx = rd.pairings.findIndex(p => (p[0] === blackId && p[1] === whiteId));
+          const score = rd.scores[idx]; if(!score) continue;
+          let bs = parseFloat(score[0]); let ws = parseFloat(score[1]); if(isNaN(bs)) bs = 0; if(isNaN(ws)) ws = 0;
+          let winnerId = null;
+          if(rule === 'anti'){ if(bs < ws) winnerId = blackId; else if(ws < bs) winnerId = whiteId; }
+          else { if(bs > ws) winnerId = blackId; else if(ws > bs) winnerId = whiteId; }
+          if(winnerId === playerA) return 1; if(winnerId === playerB) return -1; return 0;
+        }
+      }
+    }
+    return 0;
+  }
+
+  function completeCurrentRound(){
+    const rd = rounds.find(r => r.round === currentRound); if(!rd) return false;
+    let allFilled = true;
+    rd.pairings.forEach((_, idx) => {
+      const score = rd.scores[idx];
+      if(!score || isNaN(parseFloat(score[0])) || isNaN(parseFloat(score[1]))) allFilled = false;
+      if(score){ let b = parseFloat(score[0]); let w = parseFloat(score[1]); if(!isNaN(b) && !isNaN(w) && (b + w > SCORE_SUM + 0.001)) allFilled = false; }
+    });
+    if(!allFilled){ alert('请填写完本轮所有对局比分，且双方比分之和不能超过 64！'); return false; }
+
+    rd.completed = true;
+    rd.pairings.forEach(([blackId, whiteId]) => { opponents[blackId].add(whiteId); opponents[whiteId].add(blackId); });
+    recalcRoundPoints(rd);
+
+    if(currentRound < TOTAL_ROUNDS){ currentRound++; generateRound(currentRound); }
+    else {
+      if(playoffEnabled) startPlayoffs();
+      else { document.getElementById('swissDetailSection').style.display = 'block'; renderSwissDetails(); saveFinalResults(); }
+    }
+    render(); syncStateToSupabase();
+    return true;
+  }
+
+  function startPlayoffs(){
+    if(!playoffEnabled) return;
+    const ranked = getSwissRanking(); const top4 = ranked.slice(0, 4);
+    if(top4.length < 4){ alert('有效选手不足 4 人，无法进行淘汰赛。'); return; }
+    playoffStage = 'semi';
+    playoffData = {
+      semis: [
+        { p1: top4[0].id, p2: top4[3].id, score1:null, score2:null, winner:null, loser:null, pending:false, seed1:1, seed2:4 },
+        { p1: top4[1].id, p2: top4[2].id, score1:null, score2:null, winner:null, loser:null, pending:false, seed1:2, seed2:3 }
+      ],
+      final:null, third:null, champion:null, thirdPlace:null
+    };
+    document.getElementById('playoffSection').style.display = 'block';
+    renderPlayoffs();
+  }
+
+  function getPendingTiebreakGroups(){
+    const pp = PLAYERS.map(p => ({ ...p, points: getTotalPoints(p.id), gamePoints: getTotalGamePoints(p.id) }));
+    pp.sort((a,b) => { if(b.points !== a.points) return b.points - a.points; if(a.gamePoints !== b.gamePoints) return a.gamePoints - b.gamePoints; return a.account.localeCompare(b.account); });
+
+    const groups = []; let i = 0;
+    while(i < pp.length){
+      let j = i;
+      while(j < pp.length && pp[j].points === pp[i].points && pp[j].gamePoints === pp[i].gamePoints) j++;
+      if(j - i > 1){
+        const group = pp.slice(i, j);
+        const sorted = [...group].sort((a,b) => { const h2h = headToHead(a.id, b.id); if(h2h !== 0) return -h2h; return a.account.localeCompare(b.account); });
+        let need = false;
+        for(let k = 0; k < sorted.length - 1; k++){ if(headToHead(sorted[k].id, sorted[k+1].id) === 0){ need = true; break; } }
+        if(need){
+          const key = group.map(p => p.id).sort().join('|') + '|' + group[0].points + '|' + group[0].gamePoints;
+          groups.push({ key, points: group[0].points, gamePoints: group[0].gamePoints, players: group.map(p => ({ id:p.id, name:p.name, account:p.account })) });
+        }
+      }
+      i = j;
+    }
+    return groups;
+  }
+
+  function getSwissRanking(){
+    const pp = PLAYERS.map(p => ({ ...p, points: getTotalPoints(p.id), gamePoints: getTotalGamePoints(p.id) }));
+    pp.sort((a,b) => { if(b.points !== a.points) return b.points - a.points; if(a.gamePoints !== b.gamePoints) return a.gamePoints - b.gamePoints; return a.account.localeCompare(b.account); });
+
+    let i = 0;
+    while(i < pp.length){
+      let j = i;
+      while(j < pp.length && pp[j].points === pp[i].points && pp[j].gamePoints === pp[i].gamePoints) j++;
+      if(j - i > 1){
+        const group = pp.slice(i, j);
+        const key = group.map(p => p.id).sort().join('|') + '|' + group[0].points + '|' + group[0].gamePoints;
+        let sorted = [...group];
+        sorted.sort((a,b) => { const h2h = headToHead(a.id, b.id); if(h2h !== 0) return -h2h; return a.account.localeCompare(b.account); });
+        let needDecision = false;
+        for(let k = 0; k < sorted.length - 1; k++){ if(headToHead(sorted[k].id, sorted[k+1].id) === 0){ needDecision = true; break; } }
+        if(needDecision && tiebreakDecisions[key]){
+          const order = tiebreakDecisions[key];
+          sorted.sort((a,b) => { const ia = order.indexOf(a.id); const ib = order.indexOf(b.id); if(ia === -1) return 1; if(ib === -1) return -1; return ia - ib; });
+          sorted.forEach(p => p.tiebreak = '裁判加赛');
+        } else if(needDecision){ sorted.forEach(p => p.tiebreak = '待加赛'); }
+        else { sorted.forEach(p => p.tiebreak = '直胜'); }
+        pp.splice(i, j - i, ...sorted);
+      }
+      i = j;
+    }
+    return pp;
+  }
+
+  function getSwissRankOf(playerId){ const ranked = getSwissRanking(); const idx = ranked.findIndex(p => p.id === playerId); return idx === -1 ? 999 : idx + 1; }
+
+  function decideWinnerByScoreOrRank(s1, s2, blackId, whiteId){
+    if(rule === 'anti'){ if(s1 < s2) return blackId; if(s2 < s1) return whiteId; }
+    else { if(s1 > s2) return blackId; if(s2 > s1) return whiteId; }
+    const rb = getSwissRankOf(blackId); const rw = getSwissRankOf(whiteId);
+    return rb <= rw ? blackId : whiteId;
+  }
+
+  function getFinalRanking(){
+    const swissRanked = getSwissRanking();
+    if(!playoffEnabled || playoffStage !== 'done'){ return swissRanked.map((p, idx) => ({ ...p, swissRank: idx + 1, finalRank: idx + 1, playoffInfo: '\\' })); }
+    const champ = playoffData.champion;
+    const runner = playoffData.final ? (playoffData.final.winner === playoffData.final.p1 ? playoffData.final.p2 : playoffData.final.p1) : null;
+    const third = playoffData.thirdPlace;
+    const fourth = playoffData.third ? (playoffData.third.winner === playoffData.third.p1 ? playoffData.third.p2 : playoffData.third.p1) : null;
+    const map = new Map();
+    if(champ) map.set(champ, { finalRank: 1, playoffInfo: '🏆 冠军' });
+    if(runner) map.set(runner, { finalRank: 2, playoffInfo: '🥈 亚军' });
+    if(third) map.set(third, { finalRank: 3, playoffInfo: '🥉 季军' });
+    if(fourth) map.set(fourth, { finalRank: 4, playoffInfo: '第4名（殿军）' });
+    const others = swissRanked.filter(p => !map.has(p.id));
+    others.forEach((p, idx) => { map.set(p.id, { finalRank: 5 + idx, playoffInfo: '\\' }); });
+    return swissRanked.map((p, idx) => ({ ...p, swissRank: idx + 1, finalRank: map.get(p.id)?.finalRank || (idx + 1), playoffInfo: map.get(p.id)?.playoffInfo || '\\' })).sort((a,b) => a.finalRank - b.finalRank);
+  }
+
+  function getMatchSeedOrder(matchType, index){
+    if(matchType === 'semi'){ const m = playoffData.semis[index]; const key = `semi_${index}`; if(m.seed1 < m.seed2) return { highId: m.p1, lowId: m.p2, key }; return { highId: m.p2, lowId: m.p1, key }; }
+    else if(matchType === 'final'){ const f = playoffData.final; const key = 'final'; const r1 = getSwissRankOf(f.p1); const r2 = getSwissRankOf(f.p2); if(r1 <= r2) return { highId: f.p1, lowId: f.p2, key }; return { highId: f.p2, lowId: f.p1, key }; }
+    else if(matchType === 'third'){ const t = playoffData.third; const key = 'third'; const r1 = getSwissRankOf(t.p1); const r2 = getSwissRankOf(t.p2); if(r1 <= r2) return { highId: t.p1, lowId: t.p2, key }; return { highId: t.p2, lowId: t.p1, key }; }
+    return null;
+  }
+
+  function getMatchColorOrder(matchType, index, p1Id, p2Id){
+    const info = getMatchSeedOrder(matchType, index); if(!info) return [p1Id, p2Id];
+    const choice = colorChoices[info.key];
+    if(choice === 'black') return [info.highId, info.lowId];
+    if(choice === 'white') return [info.lowId, info.highId];
+    return [p1Id, p2Id];
+  }
+
+  function openColorPicker(matchType, index){
+    const info = getMatchSeedOrder(matchType, index); if(!info) return;
+    const highName = getPlayerDisplay(info.highId); const lowName = getPlayerDisplay(info.lowId);
+    const root = document.getElementById('modalRoot');
+    root.innerHTML = `
+      <div class="modal-overlay" id="colorModalOverlay">
+        <div class="modal-box">
+          <h3>🎨 选择颜色</h3>
+          <p><strong>${highName}</strong>（瑞士轮排名较高）拥有选色权，对手：${lowName}。</p>
+          <div class="color-choice-btns">
+            <button class="color-choice-btn black-choice" id="chooseBlackBtn">执黑（左）</button>
+            <button class="color-choice-btn white-choice" id="chooseWhiteBtn">执白（右）</button>
+          </div>
+          <div class="modal-actions"><button id="colorCancelBtn">取消</button></div>
+        </div>
+      </div>`;
+    document.getElementById('chooseBlackBtn').addEventListener('click', () => { colorChoices[info.key] = 'black'; closeColorModal(); renderPlayoffs(); });
+    document.getElementById('chooseWhiteBtn').addEventListener('click', () => { colorChoices[info.key] = 'white'; closeColorModal(); renderPlayoffs(); });
+    document.getElementById('colorCancelBtn').addEventListener('click', closeColorModal);
+    document.getElementById('colorModalOverlay').addEventListener('click', function(e){ if(e.target === this) closeColorModal(); });
+  }
+  function closeColorModal(){ document.getElementById('modalRoot').innerHTML = ''; }
+
+  let activeTiebreakGroup = null; let selectedOrder = [];
+  function openTiebreakModal(groupKey){
+    const groups = getPendingTiebreakGroups(); const g = groups.find(x => x.key === groupKey); if(!g) return;
+    activeTiebreakGroup = g; selectedOrder = []; renderTiebreakModal();
+  }
+
+  function renderTiebreakModal(){
+    const root = document.getElementById('modalRoot'); if(!activeTiebreakGroup){ root.innerHTML = ''; return; }
+    const g = activeTiebreakGroup; let optionsHtml = '';
+    g.players.forEach(p => { const sel = selectedOrder.includes(p.id); optionsHtml += `<button class="tiebreak-option ${sel?'selected':''}" data-id="${p.id}">${p.name} (@${p.account})</button>`; });
+    root.innerHTML = `
+      <div class="modal-overlay" id="tiebreakOverlay">
+        <div class="modal-box">
+          <h3>⚖️ 裁判加赛判定</h3>
+          <p>以下选手<strong>场分 ${g.points}、小分 ${g.gamePoints}</strong>相同，且直胜无法区分。请依次点击选手确定先后顺序（先点者为前）。</p>
+          <div class="tiebreak-options" id="tiebreakOptions">${optionsHtml}</div>
+          <div class="tiebreak-note-text">提示：再次点击已选选手可取消选择。</div>
+          <div class="modal-actions">
+            <button id="tiebreakCancelBtn">取消</button>
+            <button id="tiebreakConfirmBtn" class="primary" ${selectedOrder.length !== g.players.length ? 'disabled' : ''}>确认顺序</button>
+          </div>
+        </div>
+      </div>`;
+    document.querySelectorAll('.tiebreak-option').forEach(btn => {
+      btn.addEventListener('click', function(){ const id = this.dataset.id; const idx = selectedOrder.indexOf(id); if(idx === -1) selectedOrder.push(id); else selectedOrder.splice(idx, 1); renderTiebreakModal(); });
+    });
+    document.getElementById('tiebreakCancelBtn').addEventListener('click', closeTiebreakModal);
+    document.getElementById('tiebreakConfirmBtn').addEventListener('click', function(){ if(selectedOrder.length !== g.players.length) return; tiebreakDecisions[g.key] = [...selectedOrder]; closeTiebreakModal(); render(); });
+    document.getElementById('tiebreakOverlay').addEventListener('click', function(e){ if(e.target === this) closeTiebreakModal(); });
+  }
+  function closeTiebreakModal(){ activeTiebreakGroup = null; selectedOrder = []; document.getElementById('modalRoot').innerHTML = ''; }
+
+  function updatePlayoffScore(matchType, index, s1, s2){
+    if(matchType === 'semi'){ const m = playoffData.semis[index]; m.score1 = s1; m.score2 = s2; m.pending = true; }
+    else if(matchType === 'final'){ const m = playoffData.final; if(!m) return; m.score1 = s1; m.score2 = s2; m.pending = true; }
+    else if(matchType === 'third'){ const m = playoffData.third; if(!m) return; m.score1 = s1; m.score2 = s2; m.pending = true; }
+    renderPlayoffs();
+  }
+
+  function confirmPlayoffMatch(matchType, index){
+    if(matchType === 'semi'){
+      const m = playoffData.semis[index]; const s1 = m.score1, s2 = m.score2;
+      const both = (s1 !== null && s1 !== '' && !isNaN(s1)) && (s2 !== null && s2 !== '' && !isNaN(s2));
+      if(!both){ alert('请填写双方比分后再确定！'); return; }
+      if(s1 + s2 > SCORE_SUM + 0.001){ alert('双方比分之和不能超过 64！'); return; }
+      const [blackId, whiteId] = getMatchColorOrder('semi', index, m.p1, m.p2);
+      const winner = decideWinnerByScoreOrRank(s1, s2, blackId, whiteId);
+      m.winner = winner; m.loser = (winner === blackId) ? whiteId : blackId; m.pending = false;
+      if(playoffData.semis.every(x => x.winner)){
+        playoffData.final = { p1: playoffData.semis[0].winner, p2: playoffData.semis[1].winner, score1:null, score2:null, winner:null, pending:false };
+        playoffData.third = { p1: playoffData.semis[0].loser, p2: playoffData.semis[1].loser, score1:null, score2:null, winner:null, pending:false };
+        playoffStage = 'final';
+      }
+    } else if(matchType === 'final'){
+      const m = playoffData.final; if(!m) return;
+      const s1 = m.score1, s2 = m.score2;
+      const both = (s1 !== null && s1 !== '' && !isNaN(s1)) && (s2 !== null && s2 !== '' && !isNaN(s2));
+      if(!both){ alert('请填写双方比分后再确定！'); return; }
+      if(s1 + s2 > SCORE_SUM + 0.001){ alert('双方比分之和不能超过 64！'); return; }
+      const [blackId, whiteId] = getMatchColorOrder('final', 0, m.p1, m.p2);
+      const winner = decideWinnerByScoreOrRank(s1, s2, blackId, whiteId);
+      m.winner = winner; m.pending = false; playoffData.champion = winner;
+      if(playoffData.third && playoffData.third.winner){ playoffStage = 'done'; document.getElementById('swissDetailSection').style.display = 'block'; renderSwissDetails(); saveFinalResults(); }
+      else if(playoffData.third){ playoffStage = 'third'; }
+    } else if(matchType === 'third'){
+      const m = playoffData.third; if(!m) return;
+      const s1 = m.score1, s2 = m.score2;
+      const both = (s1 !== null && s1 !== '' && !isNaN(s1)) && (s2 !== null && s2 !== '' && !isNaN(s2));
+      if(!both){ alert('请填写双方比分后再确定！'); return; }
+      if(s1 + s2 > SCORE_SUM + 0.001){ alert('双方比分之和不能超过 64！'); return; }
+      const [blackId, whiteId] = getMatchColorOrder('third', 0, m.p1, m.p2);
+      const winner = decideWinnerByScoreOrRank(s1, s2, blackId, whiteId);
+      m.winner = winner; m.pending = false; playoffData.thirdPlace = winner;
+      if(playoffData.final && playoffData.final.winner){ playoffStage = 'done'; document.getElementById('swissDetailSection').style.display = 'block'; renderSwissDetails(); saveFinalResults(); }
+    }
+    renderPlayoffs(); syncStateToSupabase();
+  }
+
+  function renderPlayoffs(){
+    const c = document.getElementById('playoffContainer'); if(!c) return;
+    if(playoffStage === 'none'){ c.innerHTML = ''; return; }
+    let html = '<div class="bracket">';
+    html += '<div class="bracket-round">';
+    playoffData.semis.forEach((m, idx) => {
+      const [blackId, whiteId] = getMatchColorOrder('semi', idx, m.p1, m.p2);
+      const blackName = getPlayerDisplay(blackId); const whiteName = getPlayerDisplay(whiteId);
+      const bw = m.winner === blackId ? 'winner' : (m.winner ? 'loser' : '');
+      const ww = m.winner === whiteId ? 'winner' : (m.winner ? 'loser' : '');
+      const info = getMatchSeedOrder('semi', idx); const hasChoice = colorChoices[info.key]; const highName = getPlayerDisplay(info.highId);
+      html += `
+        <div class="bracket-match">
+          <div class="match-label">半决赛 ${idx+1}</div>
+          <div class="bracket-player ${bw}">
+            <span>⬛ ${blackName}</span>
+            <input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="semi" data-idx="${idx}" data-side="1" value="${m.score1 !== null && m.score1 !== undefined ? m.score1 : ''}" placeholder="0" ${m.winner ? 'disabled' : ''}>
+          </div>
+          <div class="bracket-vs">vs</div>
+          <div class="bracket-player ${ww}">
+            <span>⬜ ${whiteName}</span>
+            <input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="semi" data-idx="${idx}" data-side="2" value="${m.score2 !== null && m.score2 !== undefined ? m.score2 : ''}" placeholder="0" ${m.winner ? 'disabled' : ''}>
+          </div>
+          <div class="confirm-row">
+            <button class="primary confirm-playoff-btn" data-match="semi" data-idx="${idx}" ${m.winner ? 'disabled' : ''}>确定</button>
+            <button class="warning color-picker-btn" data-match="semi" data-idx="${idx}" ${m.winner ? 'disabled' : ''}>选色</button>
+          </div>
+          <div class="color-picker-hint">${highName} 拥有选色权${hasChoice ? '（已选：' + (hasChoice === 'black' ? '执黑' : '执白') + '）' : ''}</div>
+        </div>`;
+    });
+    html += '</div>';
+    if(playoffData.final){
+      html += '<div class="bracket-round">';
+      if(playoffData.third){
+        const t = playoffData.third;
+        const [blackId, whiteId] = getMatchColorOrder('third', 0, t.p1, t.p2);
+        const blackName = getPlayerDisplay(blackId); const whiteName = getPlayerDisplay(whiteId);
+        const bw = t.winner === blackId ? 'winner' : (t.winner ? 'loser' : '');
+        const ww = t.winner === whiteId ? 'winner' : (t.winner ? 'loser' : '');
+        const info = getMatchSeedOrder('third', 0); const hasChoice = colorChoices[info.key]; const highName = getPlayerDisplay(info.highId);
+        html += `
+          <div class="bracket-match" style="border-color:#94a3b8;">
+            <div class="match-label">🥉 季军赛（三四名决赛）</div>
+            <div class="bracket-player ${bw}"><span>⬛ ${blackName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="third" data-idx="0" data-side="1" value="${t.score1 !== null && t.score1 !== undefined ? t.score1 : ''}" placeholder="0" ${t.winner ? 'disabled' : ''}></div>
+            <div class="bracket-vs">vs</div>
+            <div class="bracket-player ${ww}"><span>⬜ ${whiteName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="third" data-idx="0" data-side="2" value="${t.score2 !== null && t.score2 !== undefined ? t.score2 : ''}" placeholder="0" ${t.winner ? 'disabled' : ''}></div>
+            <div class="confirm-row">
+              <button class="primary confirm-playoff-btn" data-match="third" data-idx="0" ${t.winner ? 'disabled' : ''}>确定</button>
+              <button class="warning color-picker-btn" data-match="third" data-idx="0" ${t.winner ? 'disabled' : ''}>选色</button>
+            </div>
+            <div class="color-picker-hint">${highName} 拥有选色权${hasChoice ? '（已选：' + (hasChoice === 'black' ? '执黑' : '执白') + '）' : ''}</div>
+          </div>`;
+      }
+      const f = playoffData.final;
+      const [blackId, whiteId] = getMatchColorOrder('final', 0, f.p1, f.p2);
+      const blackName = getPlayerDisplay(blackId); const whiteName = getPlayerDisplay(whiteId);
+      const bw = f.winner === blackId ? 'winner' : (f.winner ? 'loser' : '');
+      const ww = f.winner === whiteId ? 'winner' : (f.winner ? 'loser' : '');
+      const info = getMatchSeedOrder('final', 0); const hasChoice = colorChoices[info.key]; const highName = getPlayerDisplay(info.highId);
+      html += `
+        <div class="bracket-match" style="border-color:#eab308;">
+          <div class="match-label">🏆 决赛</div>
+          <div class="bracket-player ${bw}"><span>⬛ ${blackName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="final" data-idx="0" data-side="1" value="${f.score1 !== null && f.score1 !== undefined ? f.score1 : ''}" placeholder="0" ${f.winner ? 'disabled' : ''}></div>
+          <div class="bracket-vs">vs</div>
+          <div class="bracket-player ${ww}"><span>⬜ ${whiteName}</span><input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="playoff-score" data-match="final" data-idx="0" data-side="2" value="${f.score2 !== null && f.score2 !== undefined ? f.score2 : ''}" placeholder="0" ${f.winner ? 'disabled' : ''}></div>
+          <div class="confirm-row">
+            <button class="primary confirm-playoff-btn" data-match="final" data-idx="0" ${f.winner ? 'disabled' : ''}>确定</button>
+            <button class="warning color-picker-btn" data-match="final" data-idx="0" ${f.winner ? 'disabled' : ''}>选色</button>
+          </div>
+          <div class="color-picker-hint">${highName} 拥有选色权${hasChoice ? '（已选：' + (hasChoice === 'black' ? '执黑' : '执白') + '）' : ''}</div>
+        </div>`;
+      html += '</div>';
+    }
+    if(playoffData.champion){ html += `<div class="champion-box"><div class="title">🏆 冠军</div><div class="name">${getPlayerDisplay(playoffData.champion)}</div></div>`; }
+    if(playoffData.thirdPlace){ html += `<div class="champion-box" style="border-color:#94a3b8;background:#f1f5f9;margin-top:.5rem;"><div class="title" style="color:#475569;">🥉 季军</div><div class="name">${getPlayerDisplay(playoffData.thirdPlace)}</div></div>`; }
+    html += '</div>';
+    c.innerHTML = html;
+
+    c.querySelectorAll('.playoff-score').forEach(inp => {
+      inp.addEventListener('input', function(){
+        const parent = this.closest('.bracket-match'); const inputs = parent.querySelectorAll('.playoff-score');
+        const side = this.dataset.side; const val = this.value.trim();
+        if(val !== '' && !isNaN(parseFloat(val))){
+          const num = parseFloat(val); const otherIdx = side === '1' ? 1 : 0; const otherVal = SCORE_SUM - num;
+          if(otherVal >= 0 && otherVal <= SCORE_SUM) inputs[otherIdx].value = otherVal;
+        }
+      });
+      inp.addEventListener('change', function(){
+        const mt = this.dataset.match; const idx = parseInt(this.dataset.idx);
+        const parent = this.closest('.bracket-match'); const inputs = parent.querySelectorAll('.playoff-score');
+        const r1 = inputs[0].value.trim(); const r2 = inputs[1].value.trim();
+        const s1 = r1 === '' ? null : parseFloat(r1); const s2 = r2 === '' ? null : parseFloat(r2);
+        if(mt === 'semi') updatePlayoffScore('semi', idx, s1, s2);
+        else if(mt === 'final') updatePlayoffScore('final', 0, s1, s2);
+        else if(mt === 'third') updatePlayoffScore('third', 0, s1, s2);
+      });
+    });
+    c.querySelectorAll('.confirm-playoff-btn').forEach(btn => { btn.addEventListener('click', function(){ confirmPlayoffMatch(this.dataset.match, parseInt(this.dataset.idx)); }); });
+    c.querySelectorAll('.color-picker-btn').forEach(btn => { btn.addEventListener('click', function(){ openColorPicker(this.dataset.match, parseInt(this.dataset.idx)); }); });
+
+    const badge = document.getElementById('playoffStatusBadge');
+    if(playoffStage === 'semi') badge.innerText = '半决赛进行中（填比分后点确定）';
+    else if(playoffStage === 'final') badge.innerText = '决赛 / 季军赛进行中';
+    else if(playoffStage === 'third') badge.innerText = '决赛已完成，等待季军赛确定';
+    else if(playoffStage === 'done') badge.innerText = '淘汰赛结束';
+  }
+
+  function renderSwissDetails(){
+    const c = document.getElementById('swissDetailContainer'); if(!c) return;
+    const ranked = getSwissRanking(); const finalRanked = getFinalRanking();
+    let html = '<table class="swiss-detail-table"><thead><tr><th>最终排名</th><th>瑞士轮名次</th><th>选手</th>';
+    for(let r = 1; r <= TOTAL_ROUNDS; r++) html += `<th>第${r}轮</th>`;
+    html += '<th>总场分</th><th>总小分</th><th>淘汰赛</th></tr></thead><tbody>';
+
+    finalRanked.forEach(p => {
+      const swissRank = ranked.findIndex(x => x.id === p.id) + 1;
+      let playoffInfo = p.playoffInfo || '\\';
+      if(playoffEnabled && playoffStage === 'done'){
+        if(p.id === playoffData.champion){ const f = playoffData.final; playoffInfo = `🏆 冠军（决赛 ${f.score1}-${f.score2}）`; }
+        else if(playoffData.final && ((p.id === playoffData.final.p1 && playoffData.final.winner !== p.id) || (p.id === playoffData.final.p2 && playoffData.final.winner !== p.id))){ const f = playoffData.final; playoffInfo = `🥈 亚军（决赛 ${f.score1}-${f.score2}）`; }
+        else if(p.id === playoffData.thirdPlace){ const t = playoffData.third; playoffInfo = `🥉 季军（季军赛 ${t.score1}-${t.score2}）`; }
+        else if(playoffData.third && ((p.id === playoffData.third.p1 && playoffData.third.winner !== p.id) || (p.id === playoffData.third.p2 && playoffData.third.winner !== p.id))){ const t = playoffData.third; playoffInfo = `第4名（季军赛 ${t.score1}-${t.score2}）`; }
+      }
+      html += `<tr><td class="final-rank-cell">${p.finalRank}</td><td class="rank-cell">${swissRank}</td><td><strong>${getPlayerDisplay(p.id)}</strong></td>`;
+      for(let r = 1; r <= TOTAL_ROUNDS; r++){
+        const rd = rounds.find(x => x.round === r);
+        if(!rd){ html += '<td>—</td>'; continue; }
+        let oppName = '—'; let resultHtml = '';
+        if(rd.bye === p.id){ oppName = '轮空'; resultHtml = '<span class="result-bye">胜 (bye) +1/' + (rule === 'anti' ? '+31' : '+33') + '</span>'; }
+        else {
+          for(const [blackId, whiteId] of rd.pairings){
+            if(blackId === p.id || whiteId === p.id){
+              const oppId = (blackId === p.id) ? whiteId : blackId; oppName = getPlayerDisplay(oppId);
+              const idx = rd.pairings.findIndex(pair => (pair[0] === blackId && pair[1] === whiteId));
+              const score = rd.scores[idx]; if(!score){ resultHtml = '未赛'; break; }
+              let bs = parseFloat(score[0]); let ws = parseFloat(score[1]); if(isNaN(bs)) bs = 0; if(isNaN(ws)) ws = 0;
+              const myScore = (blackId === p.id) ? bs : ws; const oppScore = (blackId === p.id) ? ws : bs;
+              const myColor = (blackId === p.id) ? '黑' : '白';
+              let win = false, draw = false;
+              if(rule === 'anti'){ win = myScore < oppScore; draw = myScore === oppScore; } else { win = myScore > oppScore; draw = myScore === oppScore; }
+              if(draw) resultHtml = `<span class="result-draw">平 (${myColor} ${myScore}-${oppScore})</span>`;
+              else if(win) resultHtml = `<span class="result-win">胜 (${myColor} ${myScore}-${oppScore})</span>`;
+              else resultHtml = `<span class="result-loss">负 (${myColor} ${myScore}-${oppScore})</span>`;
+              break;
+            }
+          }
+        }
+        html += `<td>${oppName} ${resultHtml}</td>`;
+      }
+      html += `<td>${p.points}</td><td>${p.gamePoints}</td><td class="playoff-cell">${playoffInfo}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    c.innerHTML = html;
+  }
+
+  function render(){
+    if(!tournamentStarted) return;
+    const rd = rounds.find(r => r.round === currentRound);
+    const roundDisplay = document.getElementById('roundDisplay'); if(roundDisplay) roundDisplay.innerText = `第 ${currentRound} 轮 / 共 ${TOTAL_ROUNDS} 轮`;
+    const prevBtn = document.getElementById('prevRoundBtn'); const nextBtn = document.getElementById('nextRoundBtn');
+    if(prevBtn) prevBtn.disabled = (currentRound <= 1);
+    const isLast = (currentRound >= TOTAL_ROUNDS);
+    if(nextBtn){
+      if(isLast && rd && rd.completed){ nextBtn.disabled = true; nextBtn.innerText = (playoffEnabled && playoffStage === 'none') ? '🏁 进入淘汰赛' : '🏁 比赛结束'; nextBtn.className = 'primary'; }
+      else { nextBtn.disabled = false; nextBtn.innerText = '完成本轮 → 下一轮 ▶'; nextBtn.className = 'success'; }
+    }
+    const statusEl = document.getElementById('roundStatus'); if(statusEl) statusEl.style.display = (rd && rd.completed) ? 'none' : 'inline-block';
+
+    const c = document.getElementById('pairingsContainer');
+    if(c){
+      if(!rd){ c.innerHTML = '<div class="empty-message">暂无对阵数据</div>'; }
+      else {
+        const completed = rd.completed; let html = '';
+        rd.pairings.forEach(([blackId, whiteId], idx) => {
+          const blackName = getPlayerName(blackId); const whiteName = getPlayerName(whiteId);
+          const bAcc = getPlayer(blackId)?.account || ''; const wAcc = getPlayer(whiteId)?.account || '';
+          const score = rd.scores[idx] || ['', '']; const disabled = completed ? 'disabled' : '';
+          html += `
+            <div class="pairing-row">
+              <div class="board-number">#${idx+1}</div>
+              <div class="player-cell black"><span class="color-badge">黑</span><span class="player-name">${blackName}</span>${bAcc ? `<span class="player-account">@${bAcc}</span>` : ''}</div>
+              <div class="score-inputs">
+                <input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="score-black" data-pair="${idx}" data-color="black" value="${score[0] !== '' ? score[0] : ''}" placeholder="0" ${disabled}>
+                <span class="score-sep">-</span>
+                <input type="number" step="0.5" min="0" max="${SCORE_SUM}" class="score-white" data-pair="${idx}" data-color="white" value="${score[1] !== '' ? score[1] : ''}" placeholder="0" ${disabled}>
+              </div>
+              <div class="vs-badge">vs</div>
+              <div class="player-cell white"><span class="player-name">${whiteName}</span>${wAcc ? `<span class="player-account">@${wAcc}</span>` : ''}<span class="color-badge">白</span></div>
+            </div>`;
+        });
+        if(rd.bye){
+          const bName = getPlayerName(rd.bye); const bAcc = getPlayer(rd.bye)?.account || '';
+          html += `<div class="bye-row"><span>🔄</span><span class="player-name">${bName}</span>${bAcc ? `<span class="player-account">@${bAcc}</span>` : ''}<span>轮空（bye）</span><span class="bye-badge">场分 +1 · 小分 +${BYE_GAME_POINTS}</span></div>`;
+        }
+        c.innerHTML = html;
+
+        if(!completed){
+          c.querySelectorAll('.score-inputs input').forEach(inp => {
+            inp.addEventListener('input', function(){
+              const parent = this.closest('.score-inputs'); const bInp = parent.querySelector('.score-black'); const wInp = parent.querySelector('.score-white');
+              const val = this.value.trim();
+              if(val !== '' && !isNaN(parseFloat(val))){
+                const num = parseFloat(val); const clamped = Math.min(SCORE_SUM, Math.max(0, num)); this.value = clamped;
+                const other = SCORE_SUM - clamped;
+                if(this.classList.contains('score-black')) wInp.value = other; else bInp.value = other;
+              }
+            });
+            inp.addEventListener('change', function(){
+              const pairIdx = parseInt(this.dataset.pair);
+              const parent = this.closest('.score-inputs'); const bInp = parent.querySelector('.score-black'); const wInp = parent.querySelector('.score-white');
+              const rB = bInp.value.trim(); const rW = wInp.value.trim(); if(rB === '' || rW === '') return;
+              let b = parseFloat(rB); let w = parseFloat(rW); if(isNaN(b) || isNaN(w)) return;
+              if(b + w > SCORE_SUM + 0.001) return;
+              updateScore(currentRound, pairIdx, b, w);
+            });
+          });
+        }
+      }
+    }
+    renderStandings();
+    if(playoffStage !== 'none') renderPlayoffs();
+    if(playoffStage === 'done' || (!playoffEnabled && currentRound === TOTAL_ROUNDS && rd && rd.completed)){
+      const s = document.getElementById('swissDetailSection'); if(s) s.style.display = 'block';
+      renderSwissDetails();
+    }
+  }
+
+  function renderStandings(){
+    const c = document.getElementById('standingsContainer'); if(!c) return;
+    const ranked = getSwissRanking(); const pending = getPendingTiebreakGroups();
+    let html = `<table class="standings-table"><thead><tr><th>排名</th><th>选手</th><th>账号名</th><th>场分</th><th>小分</th><th>已对阵</th></tr></thead><tbody>`;
+    ranked.forEach((p, idx) => {
+      const oppStr = Array.from(opponents[p.id] || []).map(id => getPlayerName(id)).join(', ') || '—';
+      let tieNote = '';
+      if(p.tiebreak === '待加赛') tieNote = `<span class="tiebreak-pending">(待加赛)</span>`;
+      else if(p.tiebreak) tieNote = `<span class="tiebreak-note">(${p.tiebreak})</span>`;
+      html += `<tr><td class="rank">${idx+1}</td><td><strong>${p.name}</strong>${tieNote}</td><td>@${p.account}</td><td class="points">${p.points}</td><td class="game-points">${p.gamePoints}</td><td class="opponents">${oppStr}</td></tr>`;
+    });
+    html += `</tbody></table>`;
+    if(pending.length > 0){
+      html += `<div style="padding:.9rem 1.3rem;background:#fffbeb;border-top:1px solid #fde68a;">`;
+      pending.forEach(g => {
+        const names = g.players.map(p => `${p.name} (@${p.account})`).join(' / ');
+        html += `<div style="display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:.4rem;"><span style="font-weight:600;color:#92400e;">⚖️ 待加赛：${names}（场分 ${g.points} / 小分 ${g.gamePoints}）</span><button class="warning tiebreak-btn" data-key="${g.key}">一键加赛判定</button></div>`;
+      });
+      html += `</div>`;
+    }
+    c.innerHTML = html;
+    document.querySelectorAll('.tiebreak-btn').forEach(btn => { btn.addEventListener('click', function(){ openTiebreakModal(this.dataset.key); }); });
+  }
+
+  let syncTimer = null;
+  function debounceSync(){ clearTimeout(syncTimer); syncTimer = setTimeout(syncStateToSupabase, 800); }
+
+  async function syncStateToSupabase(){
+    if(!sb() || !currentTournament) return;
+    const standings = getSwissRanking().map(p => ({ id: p.id, account: p.account, name: p.name, points: p.points, gamePoints: p.gamePoints }));
+    const payload = { format, rule, totalRounds: TOTAL_ROUNDS, currentRound, playoffEnabled, playoffStage, playoffData, rounds, players: PLAYERS.map(p => ({ id: p.id, account: p.account, name: p.name })), standings };
+    await sb().from('rounds').upsert({ tournament_id: currentTournament.id, round_number: currentRound, data: payload, updated_at: new Date().toISOString() }, { onConflict: 'tournament_id,round_number' });
+    const finished = (playoffStage === 'done') || (!playoffEnabled && currentRound === TOTAL_ROUNDS && rounds.some(r => r.round === TOTAL_ROUNDS && r.completed));
+    await sb().from('tournaments').update({ status: finished ? 'finished' : 'ongoing' }).eq('id', currentTournament.id);
+  }
+
+  async function saveFinalResults(){
+    if(!sb() || !currentTournament) return;
+    const finalRanking = getFinalRanking().map(p => ({ id: p.id, account: p.account, name: p.name, swissRank: p.swissRank, finalRank: p.finalRank, points: p.points, gamePoints: p.gamePoints, playoffInfo: p.playoffInfo }));
+    const swissDetails = rounds.map(rd => ({ round: rd.round, pairings: rd.pairings, bye: rd.bye, scores: rd.scores, completed: rd.completed }));
+    await sb().from('tournament_results').upsert({ tournament_id: currentTournament.id, final_ranking: finalRanking, swiss_details: swissDetails, playoff_data: playoffData }, { onConflict: 'tournament_id' });
+  }
+
+  function resetTournamentState(silent){
+    if(!silent && !confirm('确定重置比赛吗？所有比分和配对将被清空。')) return;
+    tournamentStarted = false; currentRound = 1; rounds = []; pointsHistory = {}; gamePointsHistory = {}; opponents = {};
+    playoffStage = 'none'; playoffData = { semis:[], final:null, third:null, champion:null, thirdPlace:null }; playoffEnabled = false;
+    tiebreakDecisions = {}; colorChoices = {};
+    document.getElementById('setupPanel').style.display = 'block';
+    document.getElementById('controlBar').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('footerNote').style.display = 'none';
+    document.getElementById('playoffSection').style.display = 'none';
+    document.getElementById('swissDetailSection').style.display = 'none';
+    document.getElementById('playoffInfoBanner').style.display = 'none';
+    closeColorModal(); closeTiebreakModal();
+    PLAYERS = [];
+    for(let i = 0; i < 4; i++) PLAYERS.push({ id: 'init_'+i, account:'', name:'' });
+    renderPlayerInputs();
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', login);
+  document.getElementById('loginPassword').addEventListener('keydown', function(e){ if(e.key === 'Enter') login(); });
+  document.getElementById('loginEmail').addEventListener('keydown', function(e){ if(e.key === 'Enter') document.getElementById('loginPassword').focus(); });
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+  document.getElementById('createTournamentBtn').addEventListener('click', createTournament);
+  document.getElementById('addPlayerBtn').addEventListener('click', addPlayer);
+  document.getElementById('importRegBtn').addEventListener('click', importRegistrations);
+  document.getElementById('startTournamentBtn').addEventListener('click', startTournament);
+  document.getElementById('prevRoundBtn').addEventListener('click', () => { if(currentRound > 1){ currentRound--; render(); } });
+  document.getElementById('nextRoundBtn').addEventListener('click', () => {
+    const rd = rounds.find(r => r.round === currentRound);
+    if(rd && rd.completed){
+      if(currentRound < TOTAL_ROUNDS){ currentRound++; if(!rounds.some(r => r.round === currentRound)) generateRound(currentRound); render(); syncStateToSupabase(); }
+      else { if(playoffEnabled && playoffStage === 'none'){ startPlayoffs(); render(); syncStateToSupabase(); } }
+      return;
+    }
+    completeCurrentRound();
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => resetTournamentState(false));
+  document.getElementById('refreshTournamentsBtn').addEventListener('click', loadTournaments);
+  document.getElementById('newTournamentBtn').addEventListener('click', () => { document.getElementById('createPanel').scrollIntoView({ behavior: 'smooth' }); });
+  document.getElementById('toggleRegBtn').addEventListener('click', toggleRegistration);
+  document.getElementById('tournamentSelect').addEventListener('change', async function(){ const id = parseInt(this.value); if(!id) return; await loadTournamentById(id); });
+
+  for(let i = 0; i < 4; i++) PLAYERS.push({ id: 'init_'+i, account:'', name:'' });
+  renderPlayerInputs();
+  updateRuleHint();
+  checkSession();
+})();
+</script>
+</body>
+</html>

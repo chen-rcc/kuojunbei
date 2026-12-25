@@ -92,7 +92,14 @@
   .section-card{background:var(--card);border-radius:22px;border:1px solid var(--line);overflow:hidden;margin-bottom:1.4rem;box-shadow:var(--card-shadow)}
   .section-title{padding:.95rem 1.2rem;background:var(--table-head);border-bottom:1px solid var(--line);font-weight:700;font-size:1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
   .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.1rem;background:var(--card);border:1px solid var(--line);padding:.75rem 1rem;border-radius:40px;box-shadow:var(--card-shadow)}
-  select{padding:.42rem .7rem;border-radius:10px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text);font-size:.85rem}
+  select{
+    padding:.45rem .8rem;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--card-soft);color:var(--text);font-size:.85rem;font-weight:600;
+    min-width:16rem;max-width:100%;cursor:pointer;transition:all .15s;
+    box-shadow:0 1px 2px rgba(0,0,0,.02);
+  }
+  select:hover{border-color:var(--brand2);background:var(--card)}
+  select:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(59,130,246,.15);background:var(--card)}
   input{padding:.58rem .85rem;border:1.5px solid var(--line);border-radius:12px;font-size:.9rem;background:var(--card-soft);width:100%;color:var(--text)}
   input:focus{outline:none;border-color:var(--brand2);background:var(--card);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
   .btn{background:var(--btn-bg);border:1px solid var(--btn-border);padding:.5rem 1.1rem;border-radius:40px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--text);transition:.15s}
@@ -155,6 +162,7 @@
     .hero{padding:1.4rem}
     .hero h1{font-size:1.45rem}
     .bracket-round{gap:1rem}
+    select{min-width:0;width:100%}
   }
 </style>
 </head>
@@ -202,42 +210,22 @@
       </div>
 
       <div class="card-grid">
-        <div class="entry-card">
-          <div class="icon">📝</div>
-          <div class="title">报名</div>
-          <div class="desc">按届报名，填写账号名与圈名，提交后进入该届后台报名列表。</div>
-          <div class="tag">选手入口</div>
-        </div>
-        <div class="entry-card">
-          <div class="icon">📡</div>
-          <div class="title">直播</div>
-          <div class="desc">实时查看每轮对阵、比分、排名与淘汰赛进程，自动刷新。</div>
-          <div class="tag">公开观看</div>
-        </div>
-        <div class="entry-card">
-          <div class="icon">📚</div>
-          <div class="title">历史</div>
-          <div class="desc">仅展示已结束的比赛，查看最终排名、淘汰赛结果与瑞士轮每轮明细。</div>
-          <div class="tag">数据查询</div>
-        </div>
-        <div class="entry-card">
-          <div class="icon">🛠️</div>
-          <div class="title">后台编排</div>
-          <div class="desc">管理员登录后创建比赛、控制报名开关、编排瑞士轮与淘汰赛。</div>
-          <div class="tag">管理员入口</div>
-        </div>
+        <div class="entry-card"><div class="icon">📝</div><div class="title">报名</div><div class="desc">按届报名，填写账号名与姓名，提交后进入该届后台报名列表。</div><div class="tag">选手入口</div></div>
+        <div class="entry-card"><div class="icon">📡</div><div class="title">直播</div><div class="desc">仅显示进行中的赛事；已结束的比赛请到“历史”查看。</div><div class="tag">公开观看</div></div>
+        <div class="entry-card"><div class="icon">📚</div><div class="title">历史</div><div class="desc">仅展示已结束的比赛，查看最终排名、淘汰赛结果与瑞士轮每轮明细。</div><div class="tag">数据查询</div></div>
+        <div class="entry-card"><div class="icon">🛠️</div><div class="title">后台编排</div><div class="desc">管理员登录后创建比赛、控制报名开关、编排瑞士轮与淘汰赛。</div><div class="tag">管理员入口</div></div>
       </div>
     </div>
   </section>
 
   <section class="panel" id="panel-public">
     <div class="section-card">
-      <div class="section-title">📝 报名比赛 <span class="badge badge-info" style="margin-left:auto;">仅显示已开放报名的届次</span></div>
+      <div class="section-title">📝 月安自研报名 <span class="badge badge-info" style="margin-left:auto;">仅显示已开放报名的届次</span></div>
       <div style="padding:1.2rem">
         <div class="form-grid">
           <div><label>选择届次</label><select id="pubTournamentSelect"></select></div>
           <div><label>账号名</label><input id="pubAccount" placeholder="例如：player01" autocomplete="off"></div>
-          <div><label>圈名</label><input id="pubName" placeholder="例如：张三" autocomplete="off"></div>
+          <div><label>姓名</label><input id="pubName" placeholder="例如：张三" autocomplete="off"></div>
           <div><button class="btn primary" id="pubSubmitBtn" style="width:100%">提交报名</button></div>
         </div>
         <div class="msg" id="pubMsg"></div>
@@ -250,19 +238,18 @@
 
   <section class="panel" id="panel-live">
     <div class="toolbar">
-      <label style="font-size:.85rem;color:var(--muted);font-weight:600;">选择届次
+      <label style="font-size:.85rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:.5rem;">选择届次
         <select id="liveTournamentSelect"></select>
       </label>
       <button class="btn primary" id="liveRefreshBtn">立即刷新</button>
       <span id="liveStatus" class="badge badge-info">加载中…</span>
-      <span id="liveCloseHint" class="badge badge-warning" style="display:none;"></span>
     </div>
     <div id="liveApp"></div>
   </section>
 
   <section class="panel" id="panel-history">
     <div class="toolbar">
-      <label style="font-size:.85rem;color:var(--muted);font-weight:600;">选择届次
+      <label style="font-size:.85rem;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:.5rem;">选择届次
         <select id="histTournamentSelect"></select>
       </label>
     </div>
@@ -300,9 +287,11 @@ const panels = {
   history: document.getElementById('panel-history')
 };
 let livePollTimer = null;
+let currentTab = 'home';
 
 function switchTab(tab){
   if(!panels[tab]) return;
+  currentTab = tab;
   navButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === tab));
   if(tab === 'public') loadPublicTournaments();
@@ -315,14 +304,14 @@ window.switchTab = switchTab;
 function startLivePolling(){
   stopLivePolling();
   livePollTimer = setInterval(async () => {
-    if(panels.live.classList.contains('active') && liveTournament?.id) await loadLiveState(liveTournament.id);
+    if(currentTab === 'live' && liveTournament?.id) await loadLiveState(liveTournament.id);
   }, 5000);
 }
 function stopLivePolling(){ if(livePollTimer){ clearInterval(livePollTimer); livePollTimer = null; } }
 navButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
 // 公共
-let liveState = null, liveTournament = null, liveRedirectTimer = null, liveCountdownTimer = null, liveFinishTs = null, histState = null;
+let liveState = null, liveTournament = null, histState = null;
 
 function getPlayerDisplay(id, state = null){
   const src = state || liveState || histState;
@@ -330,6 +319,16 @@ function getPlayerDisplay(id, state = null){
   const p = players.find(x => x.id === id);
   if(!p) return id;
   return p.account ? `${p.name} (@${p.account})` : p.name;
+}
+
+function isTournamentFinished(state, tournament){
+  const totalRounds = state.totalRounds || 3;
+  const rounds = state.rounds || [];
+  const playoffEnabled = !!state.playoffEnabled;
+  const playoffStage = state.playoffStage || 'none';
+  const finishedInState = (playoffEnabled && playoffStage === 'done') || (!playoffEnabled && rounds.some(r => r.round === totalRounds && r.completed));
+  const finishedInTournament = tournament && tournament.status === 'finished';
+  return finishedInState || finishedInTournament;
 }
 
 // 报名
@@ -360,7 +359,7 @@ pubBtn.addEventListener('click', async () => {
   const account = document.getElementById('pubAccount').value.trim();
   const name = document.getElementById('pubName').value.trim();
   if(!tid){ pubMsg.textContent = '请选择届次'; pubMsg.style.color = '#dc2626'; return; }
-  if(!account || !name){ pubMsg.textContent = '请填写账号名和圈名'; pubMsg.style.color = '#dc2626'; return; }
+  if(!account || !name){ pubMsg.textContent = '请填写账号名和姓名'; pubMsg.style.color = '#dc2626'; return; }
   pubBtn.disabled = true; pubBtn.textContent = '提交中…';
   const { data: exist } = await supabase.from('registrations').select('id').eq('tournament_id', tid).eq('account', account).limit(1);
   if(exist && exist.length > 0){
@@ -379,7 +378,6 @@ pubBtn.addEventListener('click', async () => {
 // 直播
 const liveSelect = document.getElementById('liveTournamentSelect');
 const liveStatus = document.getElementById('liveStatus');
-const liveCloseHint = document.getElementById('liveCloseHint');
 const liveApp = document.getElementById('liveApp');
 
 function setLiveStatus(text, type = 'info'){ liveStatus.textContent = text; liveStatus.className = 'badge badge-' + type; }
@@ -387,16 +385,40 @@ function setLiveStatus(text, type = 'info'){ liveStatus.textContent = text; live
 async function loadLiveTournaments(){
   const { data, error } = await supabase.from('tournaments').select('*').order('created_at', { ascending: false });
   if(error){ setLiveStatus('加载失败', 'warning'); console.error(error); return; }
+
+  const ongoing = [];
+  for(const t of (data || [])){
+    const { data: roundsData } = await supabase.from('rounds').select('*').eq('tournament_id', t.id).order('round_number', { ascending: true });
+    let finished = false;
+    if(roundsData && roundsData.length > 0){
+      const state = roundsData[roundsData.length - 1].data || {};
+      finished = isTournamentFinished(state, t);
+    } else if(t.status === 'finished'){
+      finished = true;
+    }
+    if(!finished) ongoing.push(t);
+  }
+
   liveSelect.innerHTML = '';
-  if(!data || data.length === 0){ liveSelect.innerHTML = '<option value="">暂无比赛</option>'; liveApp.innerHTML = '<div class="empty">请先在后台创建比赛</div>'; return; }
-  data.forEach(t => {
+  if(ongoing.length === 0){
+    liveSelect.innerHTML = '<option value="">暂无进行中的比赛</option>';
+    liveApp.innerHTML = '<div class="empty">暂无可直播的进行中比赛，已结束的比赛请前往“历史”查看</div>';
+    setLiveStatus('暂无进行中比赛', 'info');
+    return;
+  }
+
+  ongoing.forEach(t => {
     const opt = document.createElement('option');
     opt.value = t.id;
     const creator = t.created_by ? ` · 创建者 ${t.created_by}` : '';
     opt.textContent = `${t.edition || ''} ${t.name}（${t.status}${creator}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}）`;
     liveSelect.appendChild(opt);
   });
-  if(!liveTournament){ liveTournament = data[0]; liveSelect.value = liveTournament.id; }
+
+  if(!liveTournament || !ongoing.some(t => t.id === liveTournament.id)){
+    liveTournament = ongoing[0];
+    liveSelect.value = liveTournament.id;
+  }
   await loadLiveState(liveTournament.id);
 }
 
@@ -408,56 +430,19 @@ async function loadLiveState(tournamentId){
   const { data, error } = await supabase.from('rounds').select('*').eq('tournament_id', tournamentId).order('round_number', { ascending: true });
   if(error){ setLiveStatus('加载失败', 'warning'); return; }
   if(!data || data.length === 0){ liveApp.innerHTML = '<div class="empty">该届尚未同步任何轮次数据</div>'; setLiveStatus('暂无数据', 'info'); return; }
+
   liveTournament = tourn || liveTournament;
   liveState = data[data.length - 1].data || {};
-  renderLive(liveState, liveTournament);
-  setLiveStatus('已同步 · ' + new Date().toLocaleTimeString(), 'success');
-  setupLiveAutoClose(tournamentId, liveState, liveTournament);
-}
 
-function isTournamentFinished(state, tournament){
-  const totalRounds = state.totalRounds || 3;
-  const rounds = state.rounds || [];
-  const playoffEnabled = !!state.playoffEnabled;
-  const playoffStage = state.playoffStage || 'none';
-  const finishedInState = (playoffEnabled && playoffStage === 'done') || (!playoffEnabled && rounds.some(r => r.round === totalRounds && r.completed));
-  const finishedInTournament = tournament && tournament.status === 'finished';
-  return finishedInState || finishedInTournament;
-}
-
-function setupLiveAutoClose(tournamentId, state, tournament){
-  if(!isTournamentFinished(state, tournament)){
-    liveFinishTs = null;
-    if(liveRedirectTimer) clearTimeout(liveRedirectTimer);
-    if(liveCountdownTimer) clearInterval(liveCountdownTimer);
-    liveCloseHint.style.display = 'none';
+  if(isTournamentFinished(liveState, liveTournament)){
+    liveApp.innerHTML = '<div class="empty">该届比赛已结束，直播已关闭；请前往“历史”查看完整结果</div>';
+    setLiveStatus('该届已结束', 'warning');
     return;
   }
-  let ts = null;
-  if(state.finishedAt) ts = new Date(state.finishedAt).getTime();
-  else if(tournament?.updated_at) ts = new Date(tournament.updated_at).getTime();
-  else if(tournament?.created_at) ts = new Date(tournament.created_at).getTime();
-  else ts = Date.now();
-  if(!liveFinishTs) liveFinishTs = ts;
-  const oneHour = 60 * 60 * 1000;
-  const remain = liveFinishTs + oneHour - Date.now();
-  if(remain <= 0){
-    if(liveRedirectTimer) clearTimeout(liveRedirectTimer);
-    if(liveCountdownTimer) clearInterval(liveCountdownTimer);
-    switchTab('history'); return;
-  }
-  liveCloseHint.style.display = 'inline-block';
-  updateLiveCloseHint(remain);
-  if(liveCountdownTimer) clearInterval(liveCountdownTimer);
-  liveCountdownTimer = setInterval(() => {
-    const r = liveFinishTs + oneHour - Date.now();
-    if(r <= 0){ clearInterval(liveCountdownTimer); switchTab('history'); }
-    else updateLiveCloseHint(r);
-  }, 1000);
-  if(liveRedirectTimer) clearTimeout(liveRedirectTimer);
-  liveRedirectTimer = setTimeout(() => { switchTab('history'); }, remain);
+
+  renderLive(liveState, liveTournament);
+  setLiveStatus('已同步 · ' + new Date().toLocaleTimeString(), 'success');
 }
-function updateLiveCloseHint(remainMs){ liveCloseHint.textContent = `比赛已结束，${Math.ceil(remainMs / 60000)} 分钟后自动转入历史页面`; }
 
 function renderMatchCard(label, m, state){
   const blackId = m.black || m.p1; const whiteId = m.white || m.p2;

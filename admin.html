@@ -537,7 +537,14 @@ async function loadAdminAccountsFromSupabase(){
 // ==================== 用户资料 ====================
 function getUserProfile(user){
   const meta = user?.user_metadata || {};
-  const displayName = meta.display_name || meta.name || getCurrentAdminAccount() || '管理员';
+  const email = normalize(user?.email || '');
+  const remote = remoteAdminAccounts.find(a => normalize(a.email) === email);
+  const displayName =
+    (remote && remote.name) ||
+    meta.display_name ||
+    meta.name ||
+    getCurrentAdminAccount() ||
+    '管理员';
   const avatarUrl = meta.avatar_url || '';
   return { displayName, avatarUrl };
 }
@@ -571,22 +578,41 @@ async function login(){
   const account = document.getElementById('loginAccount').value.trim();
   const password = document.getElementById('loginPassword').value;
   const errEl = document.getElementById('loginError');
-  if(!account || !password){ errEl.textContent = '请输入管理员账号和密码'; return; }
-  if(!sb()){ errEl.textContent = 'Supabase 尚未初始化，请检查网络或配置'; return; }
 
-  // 登录前先确保管理员列表已加载（用于账号→邮箱映射）
-  if(remoteAdminAccounts.length === 0){
-    await loadAdminAccountsFromSupabase();
+  if(!account || !password){
+    errEl.textContent = '请输入管理员账号和密码';
+    return;
   }
 
+  if(!sb()){
+    errEl.textContent = 'Supabase 尚未初始化，请检查网络或配置';
+    return;
+  }
+
+  // 关键：每次登录前都重新拉取 admin_users，保证多个管理员都能被识别
+  await loadAdminAccountsFromSupabase();
+
   const email = resolveAdminEmail(account);
-  if(!email){ errEl.textContent = '管理员账号或密码错误'; return; }
+  if(!email){
+    errEl.textContent = '管理员账号或密码错误';
+    return;
+  }
 
   errEl.textContent = '';
-  const btn = document.getElementById('loginBtn'); btn.disabled = true; btn.textContent = '登录中…';
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.textContent = '登录中…';
+
   const { data, error } = await sb().auth.signInWithPassword({ email, password });
-  btn.disabled = false; btn.textContent = '登录';
-  if(error){ errEl.textContent = '管理员账号或密码错误'; return; }
+
+  btn.disabled = false;
+  btn.textContent = '登录';
+
+  if(error){
+    errEl.textContent = '管理员账号或密码错误';
+    return;
+  }
+
   currentUser = data.user;
   showApp();
 }
@@ -615,12 +641,17 @@ function showApp(){
 async function initAfterLogin(){
   state = Engine.createInitialState();
   state.currentUser = currentUser;
-  await loadAdminAccountsFromSupabase(); // 从 Supabase 拉管理员列表
+
+  // 关键：先强制加载 Supabase 管理员列表
+  await loadAdminAccountsFromSupabase();
+
+  // 加载完再渲染用户栏（显示 admin_users 里的 display_name）
+  renderUserBar();
+
   resetTournamentState(true);
   if(sb()) loadTournaments();
   else setTimeout(() => { if(sb()) loadTournaments(); }, 500);
 }
-
 // 显式绑定，保证退出/登录可用
 document.getElementById('logoutBtn').onclick = logout;
 document.getElementById('loginBtn').onclick = login;
@@ -717,22 +748,40 @@ function updatePermUI(){
 // 收集权限弹窗里的管理员：优先 Supabase admin_users，再补旧数据里出现过的账号
 function collectKnownAdminAccounts(){
   const accounts = new Map();
-  const list = getAdminList();
-  list.forEach(a => accounts.set(a.account, a.name || a.account));
 
+  // 关键：只以 Supabase admin_users 为主
+  if(remoteAdminAccounts.length > 0){
+    remoteAdminAccounts.forEach(a => {
+      accounts.set(a.account, a.name || a.account);
+    });
+  } else {
+    // 读不到才回退本地
+    ADMIN_ACCOUNTS.forEach(a => {
+      accounts.set(a.account, a.name || a.account);
+    });
+  }
+
+  // 再把旧比赛里出现过的账号补进来（只补不覆盖）
   state.allTournaments.forEach(t => {
     if(t.created_by && !accounts.has(t.created_by)) accounts.set(t.created_by, t.created_by);
-    if(Array.isArray(t.editable_by)) t.editable_by.forEach(acc => { if(acc && !accounts.has(acc)) accounts.set(acc, acc); });
+    if(Array.isArray(t.editable_by)) t.editable_by.forEach(acc => {
+      if(acc && !accounts.has(acc)) accounts.set(acc, acc);
+    });
   });
+
   if(state.currentTournament){
-    if(state.currentTournament.created_by && !accounts.has(state.currentTournament.created_by)) accounts.set(state.currentTournament.created_by, state.currentTournament.created_by);
-    if(Array.isArray(state.currentTournament.editable_by)) state.currentTournament.editable_by.forEach(acc => { if(acc && !accounts.has(acc)) accounts.set(acc, acc); });
+    if(state.currentTournament.created_by && !accounts.has(state.currentTournament.created_by)){
+      accounts.set(state.currentTournament.created_by, state.currentTournament.created_by);
+    }
+    if(Array.isArray(state.currentTournament.editable_by)){
+      state.currentTournament.editable_by.forEach(acc => {
+        if(acc && !accounts.has(acc)) accounts.set(acc, acc);
+      });
+    }
   }
-  const me = getCurrentAdminAccount();
-  if(me && !accounts.has(me)) accounts.set(me, getUserProfile(currentUser).displayName || me);
+
   return accounts;
 }
-
 function isAccountSuperAdmin(account){
   const list = getAdminList();
   const found = list.find(a => normalize(a.account) === normalize(account));

@@ -17,6 +17,8 @@
     --table-head:#f9fcff; --row-border:#f1f5f9;
     --bye-bg:#fef9e7; --bye-border:#eab308; --bye-text:#854d0e;
     --champ-bg:#fef9e7; --champ-border:#eab308;
+    --select-bg:#f8fafc; --select-bg-hover:#ffffff; --select-text:#0f172a;
+    --select-option-bg:#ffffff; --select-option-text:#0f172a; --select-option-selected-bg:#dbeafe;
     --shadow:0 24px 50px -20px rgba(30,58,138,.25);
     --card-shadow:0 14px 30px -22px rgba(15,23,42,.25);
   }
@@ -32,6 +34,8 @@
     --table-head:#fff8fb; --row-border:#fbe7ef;
     --bye-bg:#fff7e6; --bye-border:#f59e0b; --bye-text:#92400e;
     --champ-bg:#fff7e6; --champ-border:#f59e0b;
+    --select-bg:#fff9fb; --select-bg-hover:#ffffff; --select-text:#3b1f2b;
+    --select-option-bg:#ffffff; --select-option-text:#3b1f2b; --select-option-selected-bg:#fce7f3;
     --shadow:0 24px 50px -20px rgba(190,24,93,.22);
     --card-shadow:0 14px 30px -22px rgba(190,24,93,.22);
   }
@@ -47,6 +51,8 @@
     --table-head:#0f172a; --row-border:#1e293b;
     --bye-bg:#2b2410; --bye-border:#d97706; --bye-text:#fcd34d;
     --champ-bg:#2b2410; --champ-border:#d97706;
+    --select-bg:#0f172a; --select-bg-hover:#1e293b; --select-text:#e5edf7;
+    --select-option-bg:#0f172a; --select-option-text:#e5edf7; --select-option-selected-bg:#1e3a5f;
     --shadow:0 24px 50px -20px rgba(0,0,0,.55);
     --card-shadow:0 14px 30px -22px rgba(0,0,0,.65);
   }
@@ -59,9 +65,51 @@
     color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;
     transition:background .25s ease,color .25s ease;
   }
+
+  /* ==================== 选择框优化（含 option 颜色） ==================== */
+  select{
+    appearance:none;-webkit-appearance:none;
+    padding:.5rem 2rem .5rem .8rem;
+    border-radius:12px;
+    border:1.5px solid var(--line);
+    background-color:var(--select-bg);
+    color:var(--select-text);
+    font-size:.85rem;font-weight:600;
+    cursor:pointer;
+    transition:border-color .15s, background-color .15s, box-shadow .15s;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right .65rem center;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  select:hover{
+    background-color:var(--select-bg-hover);
+    border-color:var(--brand2);
+  }
+  select:focus{
+    outline:none;
+    border-color:var(--brand2);
+    background-color:var(--select-bg-hover);
+    box-shadow:0 0 0 3px rgba(59,130,246,.15);
+  }
+  select:disabled{
+    opacity:.55;cursor:not-allowed;filter:grayscale(.2);
+  }
+  select option{
+    background-color:var(--select-option-bg);
+    color:var(--select-option-text);
+    font-weight:600;
+  }
+  select option:checked,
+  select option:selected{
+    background-color:var(--select-option-selected-bg);
+    color:var(--select-option-text);
+  }
+
   .theme-switch{position:fixed;top:1rem;right:1rem;z-index:300;display:flex;gap:.35rem;align-items:center;background:var(--card);border:1px solid var(--line);padding:.25rem;border-radius:40px;box-shadow:var(--card-shadow)}
   .theme-switch button{border:none;background:transparent;padding:.35rem .75rem;border-radius:30px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--muted)}
   .theme-switch button.active{background:var(--btn-bg);color:var(--text);box-shadow:0 4px 10px -6px rgba(0,0,0,.25)}
+
   .login-wrapper{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:2.2rem 2rem}
   .login-wrapper h1{font-size:1.5rem;font-weight:700;display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;color:var(--text)}
   .login-wrapper h1 span{background:var(--brand);color:#fff;font-size:.8rem;font-weight:500;padding:.2rem .7rem;border-radius:40px}
@@ -80,6 +128,7 @@
   .app-header-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.2rem}
   .app-header-bar h1{font-size:1.8rem;font-weight:600;display:flex;align-items:center;gap:.75rem;margin:0;color:var(--text)}
   .app-header-bar h1 span{background:var(--brand);color:#fff;font-size:.95rem;font-weight:500;padding:.25rem .9rem;border-radius:40px}
+
   .user-bar{display:flex;align-items:center;gap:.6rem;background:var(--card-soft);padding:.35rem .7rem .35rem .4rem;border-radius:40px;font-size:.85rem;color:var(--text);border:1px solid var(--line)}
   .user-bar .avatar{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;overflow:hidden;flex-shrink:0}
   .user-bar .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -96,7 +145,8 @@
   .setup-panel h2{font-size:1.05rem;font-weight:600;margin-bottom:.9rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
   .create-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:1rem}
   .create-row label{display:flex;align-items:center;gap:.35rem;font-size:.85rem;color:var(--muted)}
-  .create-row input,.create-row select{padding:.4rem .6rem;border-radius:10px;border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text);font-size:.85rem}
+  .create-row input{border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:.85rem;padding:.42rem .6rem}
+
   .player-inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.75rem;margin-bottom:1rem}
   .player-input-row{display:flex;align-items:center;gap:.5rem;background:var(--card);padding:.5rem .75rem;border-radius:12px;border:1px solid var(--line)}
   .player-input-row .idx{font-weight:600;color:var(--muted);font-size:.8rem;width:1.5rem;flex-shrink:0}
@@ -110,6 +160,7 @@
   .round-info{display:flex;align-items:center;gap:1rem}
   .round-badge{background:var(--badge-info-bg);color:var(--badge-info-text);padding:.4rem 1.1rem;border-radius:30px;font-weight:600;font-size:.9rem;white-space:nowrap}
   .btn-group{display:flex;gap:.6rem;flex-wrap:wrap}
+
   button{background:var(--btn-bg);border:1px solid var(--btn-border);padding:.55rem 1.2rem;border-radius:40px;font-weight:500;font-size:.85rem;cursor:pointer;transition:all .15s ease;color:var(--text);display:inline-flex;align-items:center;gap:.4rem;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   button:hover{background:var(--btn-hover);border-color:#94a3b8}
   button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;box-shadow:0 4px 8px rgba(30,58,138,.2)}
@@ -142,6 +193,7 @@
   .score-inputs input:focus{outline:2px solid var(--brand2);border-color:transparent}
   .score-inputs input:disabled{background:var(--card-soft);color:var(--muted)}
   .score-sep{color:var(--muted);font-weight:500}
+
   .bye-row{background:var(--bye-bg);border-left:4px solid var(--bye-border);padding:.7rem 1.3rem;color:var(--bye-text);display:flex;align-items:center;gap:.8rem;font-weight:500;flex-wrap:wrap}
   .bye-row .player-name{font-weight:700}
   .bye-badge{margin-left:auto;background:var(--badge-warning-bg);color:var(--badge-warning-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:600;white-space:nowrap}
@@ -158,6 +210,7 @@
   .tiebreak-pending{font-size:.65rem;color:#d97706;margin-left:.2rem;font-weight:600}
   .empty-message{padding:1.3rem;color:var(--muted);text-align:center;font-style:italic}
   .footer-note{margin-top:1.3rem;color:var(--muted);font-size:.8rem;text-align:center;border-top:1px solid var(--line);padding-top:1rem}
+
   .badge-warning{background:var(--badge-warning-bg);color:var(--badge-warning-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500;margin-left:.4rem}
   .badge-info{background:var(--badge-info-bg);color:var(--badge-info-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
   .badge-success{background:var(--badge-success-bg);color:var(--badge-success-text);padding:.15rem .7rem;border-radius:20px;font-size:.75rem;font-weight:500}
@@ -206,6 +259,7 @@
   .profile-file-btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--btn-bg);border:1px solid var(--btn-border);padding:.45rem .9rem;border-radius:40px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--text)}
   .profile-file-btn:hover{background:var(--btn-hover)}
   .profile-file-input{display:none}
+
   .perm-list{display:flex;flex-direction:column;gap:.5rem;margin:1rem 0}
   .perm-item{display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:var(--card-soft);border:1px solid var(--line);padding:.55rem .8rem;border-radius:12px;font-size:.85rem}
   .perm-item label{display:flex;align-items:center;gap:.5rem;cursor:pointer;color:var(--text)}
@@ -273,7 +327,7 @@
     </div>
   </div>
 
-  <div class="subhead">多届赛事 · 大管理（邮箱）拥有全部权限 · 创建者标记 · 编辑权限 · 报名开关 · 黑白棋小分大者靠前</div>
+  <div class="subhead">多届赛事 · 大管理（邮箱）拥有全部权限 · 管理员列表从 Supabase 读取 · 创建者标记 · 黑白棋小分大者靠前</div>
 
   <div class="setup-panel" id="editionPanel">
     <h2>🏆 赛事届次</h2>
@@ -289,20 +343,20 @@
     <div id="readonlyTip" class="readonly-tip" style="display:none;">当前管理员没有该届比赛的编辑权限，仅可查看。</div>
 
     <div id="editSettingsRow" style="margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;">
-      <label style="font-size:.85rem;color:var(--muted);">编辑当前届（报名截止前可用）：
-        <select id="editFormat" style="margin-left:.35rem">
+      <label style="font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.4rem;">编辑当前届（报名截止前可用）：
+        <select id="editFormat">
           <option value="swiss">瑞士轮</option>
           <option value="swiss_single">瑞士 + 前4单败</option>
         </select>
       </label>
-      <label style="font-size:.85rem;color:var(--muted);">规则
+      <label style="font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.4rem;">规则
         <select id="editRule">
           <option value="anti">反黑白棋（分少者胜，小分少者靠前）</option>
           <option value="normal">黑白棋（分大者胜，小分大者靠前）</option>
         </select>
       </label>
-      <label style="font-size:.85rem;color:var(--muted);">瑞士轮数
-        <input id="editSwissRounds" type="number" min="1" max="9" value="3" style="width:4rem">
+      <label style="font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.4rem;">瑞士轮数
+        <input id="editSwissRounds" type="number" min="1" max="9" value="3" style="width:4.2rem">
       </label>
       <button id="saveSettingsBtn" class="primary">保存设置</button>
       <span id="editSettingsHint" style="font-size:.75rem;color:var(--muted);"></span>
@@ -326,7 +380,7 @@
           <option value="normal">黑白棋（分大者胜）</option>
         </select>
       </label>
-      <label>瑞士轮数 <input id="tSwissRounds" type="number" value="3" min="1" max="9" style="width:4rem"></label>
+      <label>瑞士轮数 <input id="tSwissRounds" type="number" value="3" min="1" max="9" style="width:4.2rem"></label>
       <label><input type="checkbox" id="tRegOpen" checked> 开放报名</label>
       <button id="createTournamentBtn" class="primary">创建比赛</button>
     </div>
@@ -400,26 +454,39 @@ import * as Engine from './admin-engine.js';
 
 // ==================== 管理员配置 ====================
 const SUPER_ADMIN_EMAILS = ['chenrcc@126.com'];
+
+// 本地兜底管理员（仅当 Supabase admin_users 读不到时使用）
 const ADMIN_ACCOUNTS = [
   { account: 'chenrcc', email: 'chenrcc@126.com', name: '大管理', superadmin: true }
 ];
 
+let remoteAdminAccounts = []; // 从 Supabase admin_users 读取的管理员列表
+
 function normalize(s){ return (s || '').trim().toLowerCase(); }
+
 function isSuperAdminUser(user){
   if(!user) return false;
   return SUPER_ADMIN_EMAILS.includes(normalize(user.email));
 }
+
+function getAdminList(){
+  return remoteAdminAccounts.length > 0 ? remoteAdminAccounts : ADMIN_ACCOUNTS;
+}
+
 function resolveAdminEmail(accountOrEmail){
   const key = normalize(accountOrEmail);
-  const found = ADMIN_ACCOUNTS.find(a => normalize(a.account) === key || normalize(a.email) === key);
+  const list = getAdminList();
+  const found = list.find(a => normalize(a.account) === key || normalize(a.email) === key);
   if(found) return found.email;
   if(key.includes('@')) return accountOrEmail.trim();
   return null;
 }
+
 function getCurrentAdminAccount(){
   if(!currentUser) return '';
   const email = normalize(currentUser.email || '');
-  const found = ADMIN_ACCOUNTS.find(a => normalize(a.email) === email);
+  const list = getAdminList();
+  const found = list.find(a => normalize(a.email) === email);
   if(found) return found.account;
   const meta = currentUser.user_metadata || {};
   if(meta.account) return meta.account;
@@ -444,6 +511,29 @@ function setTheme(theme){
 themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.theme)));
 setTheme(localStorage.getItem(THEME_KEY) || 'light');
 
+// ==================== Supabase 管理员列表 ====================
+async function loadAdminAccountsFromSupabase(){
+  if(!sb()) return [];
+  try {
+    const { data, error } = await sb().from('admin_users')
+      .select('account,email,display_name,is_super')
+      .order('is_super', { ascending: false })
+      .order('account', { ascending: true });
+    if(error || !data){ remoteAdminAccounts = []; return []; }
+    remoteAdminAccounts = data.map(a => ({
+      account: a.account,
+      email: a.email,
+      name: a.display_name || a.account,
+      superadmin: !!a.is_super
+    }));
+    return remoteAdminAccounts;
+  } catch(e){
+    console.warn('load admin_users failed, fallback to local ADMIN_ACCOUNTS', e);
+    remoteAdminAccounts = [];
+    return [];
+  }
+}
+
 // ==================== 用户资料 ====================
 function getUserProfile(user){
   const meta = user?.user_metadata || {};
@@ -467,7 +557,7 @@ function renderUserBar(){
   if(roleEl) roleEl.textContent = isSuperAdminUser(currentUser) ? '大管理' : '管理员';
 }
 
-// ==================== 登录 ====================
+// ==================== 登录 / 登出 ====================
 async function checkSession(){
   if(!sb()){ setTimeout(checkSession, 300); return; }
   try {
@@ -476,21 +566,31 @@ async function checkSession(){
     else showLoginPage();
   } catch(e){ showLoginPage(); }
 }
+
 async function login(){
   const account = document.getElementById('loginAccount').value.trim();
   const password = document.getElementById('loginPassword').value;
   const errEl = document.getElementById('loginError');
   if(!account || !password){ errEl.textContent = '请输入管理员账号和密码'; return; }
   if(!sb()){ errEl.textContent = 'Supabase 尚未初始化，请检查网络或配置'; return; }
+
+  // 登录前先确保管理员列表已加载（用于账号→邮箱映射）
+  if(remoteAdminAccounts.length === 0){
+    await loadAdminAccountsFromSupabase();
+  }
+
   const email = resolveAdminEmail(account);
   if(!email){ errEl.textContent = '管理员账号或密码错误'; return; }
+
   errEl.textContent = '';
   const btn = document.getElementById('loginBtn'); btn.disabled = true; btn.textContent = '登录中…';
   const { data, error } = await sb().auth.signInWithPassword({ email, password });
   btn.disabled = false; btn.textContent = '登录';
   if(error){ errEl.textContent = '管理员账号或密码错误'; return; }
-  currentUser = data.user; showApp();
+  currentUser = data.user;
+  showApp();
 }
+
 async function logout(){
   try { if(sb()) await sb().auth.signOut(); } catch(e){}
   currentUser = null;
@@ -498,6 +598,7 @@ async function logout(){
   closeColorModal(); closeTiebreakModal();
   showLoginPage();
 }
+
 function showLoginPage(){
   document.getElementById('loginPage').style.display = 'block';
   document.getElementById('appContainer').style.display = 'none';
@@ -508,11 +609,13 @@ function showLoginPage(){
 function showApp(){
   document.getElementById('loginPage').style.display = 'none';
   document.getElementById('appContainer').style.display = 'block';
-  renderUserBar(); initAfterLogin();
+  renderUserBar();
+  initAfterLogin();
 }
-function initAfterLogin(){
+async function initAfterLogin(){
   state = Engine.createInitialState();
   state.currentUser = currentUser;
+  await loadAdminAccountsFromSupabase(); // 从 Supabase 拉管理员列表
   resetTournamentState(true);
   if(sb()) loadTournaments();
   else setTimeout(() => { if(sb()) loadTournaments(); }, 500);
@@ -566,7 +669,8 @@ function openProfileModal(){
     const { data, error } = await sb().auth.updateUser({ data: { display_name: newName, avatar_url: pendingAvatarDataUrl || '' } });
     btn.disabled = false; btn.textContent = '保存';
     if(error){ errEl.textContent = '保存失败：' + error.message; return; }
-    currentUser = data.user || currentUser; renderUserBar(); closeProfileModal();
+    currentUser = data.user || currentUser;
+    renderUserBar(); closeProfileModal();
   });
 }
 function closeProfileModal(){ document.getElementById('modalRoot').innerHTML = ''; }
@@ -600,6 +704,7 @@ function canEditTournament(t){
   const editable = Array.isArray(t.editable_by) ? t.editable_by : [];
   return editable.some(acc => normalize(acc) === me);
 }
+
 function updatePermUI(){
   const tip = document.getElementById('readonlyTip');
   const permBtn = document.getElementById('permBtn');
@@ -608,9 +713,13 @@ function updatePermUI(){
   if(tip) tip.style.display = canEdit ? 'none' : 'block';
   if(permBtn) permBtn.disabled = !canEdit;
 }
+
+// 收集权限弹窗里的管理员：优先 Supabase admin_users，再补旧数据里出现过的账号
 function collectKnownAdminAccounts(){
   const accounts = new Map();
-  ADMIN_ACCOUNTS.forEach(a => accounts.set(a.account, a.name || a.account));
+  const list = getAdminList();
+  list.forEach(a => accounts.set(a.account, a.name || a.account));
+
   state.allTournaments.forEach(t => {
     if(t.created_by && !accounts.has(t.created_by)) accounts.set(t.created_by, t.created_by);
     if(Array.isArray(t.editable_by)) t.editable_by.forEach(acc => { if(acc && !accounts.has(acc)) accounts.set(acc, acc); });
@@ -623,6 +732,14 @@ function collectKnownAdminAccounts(){
   if(me && !accounts.has(me)) accounts.set(me, getUserProfile(currentUser).displayName || me);
   return accounts;
 }
+
+function isAccountSuperAdmin(account){
+  const list = getAdminList();
+  const found = list.find(a => normalize(a.account) === normalize(account));
+  if(found) return SUPER_ADMIN_EMAILS.includes(normalize(found.email));
+  return false;
+}
+
 function openPermissionModal(){
   if(!state.currentTournament || !canEditTournament(state.currentTournament)) return;
   const editable = Array.isArray(state.currentTournament.editable_by) ? state.currentTournament.editable_by : [];
@@ -632,29 +749,35 @@ function openPermissionModal(){
     <h3>👥 编辑权限</h3>
     <p>勾选可以编辑当前届「${state.currentTournament.edition || ''} ${state.currentTournament.name}」的管理员。</p>
     <div class="perm-list">`;
+
   accountsMap.forEach((displayName, acc) => {
-    const adminMeta = ADMIN_ACCOUNTS.find(a => normalize(a.account) === normalize(acc));
-    const isSuper = adminMeta && adminMeta.superadmin;
-    const checked = isSuper || (state.currentTournament.created_by === acc) || editable.includes(acc);
-    const disabled = (isSuper || state.currentTournament.created_by === acc) ? 'disabled' : '';
+    const superFlag = isAccountSuperAdmin(acc);
+    const checked = superFlag || (state.currentTournament.created_by === acc) || editable.includes(acc);
+    const disabled = (superFlag || state.currentTournament.created_by === acc) ? 'disabled' : '';
     html += `<div class="perm-item">
       <label><input type="checkbox" class="perm-checkbox" value="${acc}" ${checked ? 'checked' : ''} ${disabled}>
       <span><span class="perm-account">${acc}</span> <span class="perm-name">${displayName || acc}</span></span></label>
       ${state.currentTournament.created_by === acc ? '<span class="badge-info">创建者</span>' : ''}
-      ${isSuper ? '<span class="badge-danger">大管理</span>' : ''}
+      ${superFlag ? '<span class="badge-danger">大管理</span>' : ''}
     </div>`;
   });
+
   html += `</div><div class="login-error" id="permError"></div>
     <div class="modal-actions"><button id="permCancelBtn">取消</button><button class="primary" id="permSaveBtn">保存权限</button></div>
   </div></div>`;
+
   root.innerHTML = html;
   document.getElementById('permCancelBtn').addEventListener('click', closePermModal);
   document.getElementById('permOverlay').addEventListener('click', function(e){ if(e.target === this) closePermModal(); });
+
   document.getElementById('permSaveBtn').addEventListener('click', async () => {
     const checks = document.querySelectorAll('.perm-checkbox:checked');
     const selected = Array.from(checks).map(c => c.value);
     if(state.currentTournament.created_by && !selected.includes(state.currentTournament.created_by)) selected.push(state.currentTournament.created_by);
-    ADMIN_ACCOUNTS.filter(a => a.superadmin).forEach(a => { if(!selected.includes(a.account)) selected.push(a.account); });
+    // 大管理始终保留
+    const superList = getAdminList().filter(a => SUPER_ADMIN_EMAILS.includes(normalize(a.email)));
+    superList.forEach(a => { if(!selected.includes(a.account)) selected.push(a.account); });
+
     const { error } = await sb().from('tournaments').update({ editable_by: selected }).eq('id', state.currentTournament.id);
     if(error){ document.getElementById('permError').textContent = '保存失败：' + error.message; return; }
     state.currentTournament.editable_by = selected;
@@ -695,6 +818,7 @@ async function loadTournaments(){
       opt.textContent = `${t.edition || ''} ${t.name}（${Engine.fmtLabel(t.format)} / ${Engine.ruleLabel(t.rule)}）${creator}${t.status === 'finished' ? ' · 已结束' : ''}${t.registration_open ? ' · 报名开放' : ' · 报名截止'}`;
       sel.appendChild(opt);
     });
+
     if(state.currentTournament && state.allTournaments.some(x => x.id === state.currentTournament.id)){
       sel.value = state.currentTournament.id;
     } else {
@@ -824,6 +948,7 @@ function restoreState(snapshot){
 
   state.pointsHistory = {}; state.gamePointsHistory = {}; state.opponents = {};
   state.PLAYERS.forEach(p => { state.pointsHistory[p.id] = []; state.gamePointsHistory[p.id] = []; state.opponents[p.id] = new Set(); });
+
   state.rounds.forEach(rd => {
     if(rd.completed){
       state.PLAYERS.forEach(p => { while(state.pointsHistory[p.id].length < rd.round){ state.pointsHistory[p.id].push(0); state.gamePointsHistory[p.id].push(0); } });
@@ -865,8 +990,10 @@ async function createTournament(){
   const swissR = parseInt(document.getElementById('tSwissRounds').value) || 3;
   const regOpen = document.getElementById('tRegOpen').checked;
   const creator = getCurrentAdminAccount();
+
+  // 默认把大管理和其他已登记管理员加入 editable_by（如需只默认大管理，改成 filter superadmin）
   const editableBy = [creator];
-  ADMIN_ACCOUNTS.filter(a => a.superadmin).forEach(a => { if(!editableBy.includes(a.account)) editableBy.push(a.account); });
+  getAdminList().forEach(a => { if(!editableBy.includes(a.account)) editableBy.push(a.account); });
 
   const { data, error } = await sb().from('tournaments').insert({
     name, edition, format: fmt, rule: rl, swiss_rounds: swissR,
